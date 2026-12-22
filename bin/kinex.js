@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { runCli } from "../src/cli.js";
-import { KinexError } from "../src/errors.js";
+import { runCli } from "../CLI/cli.js";
+import { KinexError } from "../CLI/errors.js";
 
 try {
   await runCli(process.argv);

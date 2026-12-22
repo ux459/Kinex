@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { runCli } from "../src/motion/cli.js";
+import { runCli } from "../CLI/motion/cli.js";
 
 try {
   process.exitCode = await runCli(process.argv.slice(2));
