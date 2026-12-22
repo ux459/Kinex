@@ -6,7 +6,7 @@ import { KinexError } from "../errors.js";
 import { validateThemeManifest } from "./theme-default.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const builtinThemesDir = path.resolve(here, "../../themes");
+const builtinThemesDir = path.resolve(here, "../../Theme");
 const REQUIRED_LAYOUTS = ["base", "index", "archive", "post", "page", "404"];
 
 async function readManifest(themeDir) {
