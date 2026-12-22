@@ -1,7 +1,7 @@
 {
   "name": "kinex",
-  "version": "0.1.6",
-  "description": "Kinex is a static-first site builder with installable themes, a shared design system, and an everything-is-a-plugin architecture.",
+  "version": "0.1.8",
+  "description": "Kinex 0.1.8 — Astro-mandated static site generator with scroll narrative, explanatory motion, DSL and plugin SDK.",
   "type": "module",
   "bin": {
     "kinex": "bin/kinex.js",
@@ -12,18 +12,20 @@
   },
   "files": [
     "bin",
-    "src",
-    "design",
-    "themes",
+    "CLI",
+    "Theme",
     "docs",
     "README.md"
   ],
   "scripts": {
-    "build": "node bin/kinex.js build",
-    "dev": "node bin/kinex.js dev",
+    "build": "npm run build:website",
+    "build:website": "astro build --root Theme/Website --outDir ../../dist/website",
+    "dev": "astro dev --root Theme/Website",
+    "dev:website": "astro dev --root Theme/Website",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "astro": "^7.5.3",
     "chokidar": "^6.0.1",
     "commander": "^15.1.0",
     "liquidjs": "^10.31.0",

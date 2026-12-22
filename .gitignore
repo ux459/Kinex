@@ -2,5 +2,6 @@ node_modules/
 npm-debug.log*
 .DS_Store
 
-# Generated sites
+# Generated sites & Astro caches
 dist/
+.astro/
