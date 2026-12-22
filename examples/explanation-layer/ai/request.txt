@@ -1,0 +1,3 @@
+Explain why checkout p99 tripled on Tuesday as a single validated aggregate motion.
+Show the inputs that converged on the p99 spike and the target they add up to.
+Return only the motion spec JSON, with a caption that states the claim in one sentence.

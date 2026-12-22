@@ -1,0 +1,13 @@
+<header class="site-header">
+  <a class="site-brand" href="/">
+    <span class="site-brand-mark" aria-hidden="true"></span>
+    <span class="site-brand-text">{{ settings.logoText }}</span>
+  </a>
+  {% if site.menu.size > 0 %}
+  <nav class="site-nav" aria-label="Primary">
+    {% for item in site.menu %}
+    <a href="{{ item.url }}">{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+</header>

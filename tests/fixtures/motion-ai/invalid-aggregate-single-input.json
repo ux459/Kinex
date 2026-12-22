@@ -1,0 +1,23 @@
+{
+  "name": "invalid-aggregate-single-input",
+  "valid": false,
+  "expectedError": "E_AGGREGATE_ARITY",
+  "note": "An aggregate with one input is not a composition; the schema minItems and the semantic arity rule both reject it.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "Single Input Aggregate",
+    "description": "One input cannot converge.",
+    "figures": [
+      {
+        "primitive": "aggregate",
+        "inputs": ["a"],
+        "target": "b",
+        "caption": "A single input is just a cause, not an aggregate, so the figure needs at least two inputs.",
+        "nodes": [
+          { "id": "a", "title": "Only input" },
+          { "id": "b", "title": "Target" }
+        ]
+      }
+    ]
+  }
+}

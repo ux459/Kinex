@@ -1,0 +1,27 @@
+<section class="not-found dark-band">
+  <div class="particle-stage" aria-hidden="true">
+    <canvas data-md-particles="0.6" class="particle-field"></canvas>
+  </div>
+  <div class="shell not-found-inner">
+    <p class="hero-eyebrow">{{ t.notFound.eyebrow }}</p>
+    <h1>{{ t.notFound.title }}</h1>
+    <p class="lead">{{ t.notFound.lead }}</p>
+
+    {% if menu.size > 0 %}
+    <nav class="not-found-menu" data-md-chapters aria-label="{{ t.notFound.chapters }}">
+      <p class="chapter-rail-title">{{ t.notFound.chapters }}</p>
+      <ol>
+        {% for item in menu %}
+        <li><a href="{{ item.url }}">{{ item.label }}{% if item.description %} <span class="nf-desc">{{ item.description }}</span>{% endif %}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+    {% endif %}
+
+    <div class="hero-actions">
+      <a class="s-btn s-btn--primary" href="{{ locale.prefix }}/" data-md-magnetic>{{ t.notFound.home }} <span aria-hidden="true">→</span></a>
+      <a class="s-btn s-btn--ghost-dark" href="{{ locale.prefix }}/docs/">{{ t.notFound.docs }}</a>
+    </div>
+    <p class="not-found-links">{{ t.notFound.tryPrefix }} <a href="{{ locale.prefix }}/motion/">{{ t.notFound.motion }}</a> · <a href="{{ locale.prefix }}/ai/">{{ t.notFound.ai }}</a> · <a href="{{ locale.prefix }}/docs/">{{ t.notFound.docs }}</a> · <a href="{{ locale.prefix }}/posts/">{{ t.notFound.notes }}</a>{{ t.notFound.trySuffix }}</p>
+  </div>
+</section>

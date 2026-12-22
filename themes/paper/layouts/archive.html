@@ -1,0 +1,17 @@
+<section class="archive paper-archive">
+  <header class="page-header paper-page-header">
+    <p class="eyebrow">Archive</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+  </header>
+
+  {% if posts.size > 0 %}
+  <div class="post-list paper-list">
+    {% for post in posts %}
+    {% include "post-card.html" %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No posts yet.</p>
+  {% endif %}
+</section>

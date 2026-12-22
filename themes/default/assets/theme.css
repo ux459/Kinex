@@ -1,0 +1,273 @@
+/*
+ * Kinex Default theme: layout and page patterns.
+ * Consumes the design tokens in /design/tokens.css and the shared components
+ * in /design/base.css. Edit or copy this theme to restyle it.
+ */
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100%;
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* ---- Site chrome ------------------------------------------------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.site-brand-mark {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.site-brand-text {
+  font-size: var(--text-base);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.site-nav a {
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.site-nav a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.site-main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5) var(--space-8);
+}
+
+.site-footer {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-5);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---- Reading column ---------------------------------------------- */
+
+.home,
+.archive,
+.not-found,
+.post,
+.page {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* ---- Home -------------------------------------------------------- */
+
+.home-header {
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.home-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* ---- Post list and cards ----------------------------------------- */
+
+.post-list {
+  display: grid;
+}
+
+.post-card {
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-card-meta {
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.post-card-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.post-card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-card-title a:hover {
+  color: var(--accent);
+}
+
+.post-card-summary {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-link {
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.more-link a {
+  text-decoration: none;
+}
+
+.more-link a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Article and page headers ------------------------------------ */
+
+.post-header,
+.page-header {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.post-header h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.page-header {
+  margin-bottom: var(--space-4);
+}
+
+.page-header h1 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.025em;
+}
+
+.post-header .tag-list {
+  margin-top: var(--space-5);
+}
+
+/* ---- 404 --------------------------------------------------------- */
+
+.not-found {
+  padding: var(--space-8) 0;
+  text-align: center;
+}
+
+.not-found h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-3xl);
+  letter-spacing: -0.03em;
+}
+
+.not-found .lead {
+  margin-bottom: var(--space-6);
+}
+
+/* ---- Small screens ------------------------------------------------ */
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: var(--space-4);
+  }
+
+  .site-main {
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+
+  .home-title,
+  .post-header h1,
+  .not-found h1 {
+    font-size: var(--text-2xl);
+  }
+}

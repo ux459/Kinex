@@ -1,0 +1,25 @@
+{
+  "name": "invalid-duplicate-node-id",
+  "valid": false,
+  "expectedError": "E_DUPLICATE_ID",
+  "note": "Two nodes share the id a; ids must be unique across the whole document.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "Duplicate Node Id",
+    "description": "The same id is declared twice.",
+    "figures": [
+      {
+        "primitive": "aggregate",
+        "inputs": ["a", "b"],
+        "target": "c",
+        "caption": "Two inputs and one target, but one id is declared twice, so references are ambiguous.",
+        "nodes": [
+          { "id": "a", "title": "Input A" },
+          { "id": "b", "title": "Input B" },
+          { "id": "c", "title": "Target C" },
+          { "id": "a", "title": "Input A again" }
+        ]
+      }
+    ]
+  }
+}

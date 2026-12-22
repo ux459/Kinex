@@ -1,0 +1,23 @@
+{
+  "name": "valid-flow-without-via",
+  "valid": true,
+  "note": "A two-hop flow: via is optional, so the direct path is expressed with from and to only.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "Where a Click Goes",
+    "description": "A click reaches the event queue directly.",
+    "figures": [
+      {
+        "primitive": "flow",
+        "from": "click",
+        "to": "queue",
+        "duration": 900,
+        "caption": "The click reaches the event queue directly; the only delay is the server-side batch window, not a client-side detour.",
+        "nodes": [
+          { "id": "click", "title": "User click", "note": "button press" },
+          { "id": "queue", "title": "Event queue", "note": "batched server-side" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "valid-min-duration-100",
+  "valid": true,
+  "note": "The lower duration bound is accepted: 100ms is the fastest allowed animation.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "The One-Way Door",
+    "description": "A cache flush caused a cold start.",
+    "figures": [
+      {
+        "primitive": "cause",
+        "from": "flush",
+        "to": "cold-start",
+        "duration": 100,
+        "caption": "The cache flush caused the cold start: the first request after the deploy paid the full build cost.",
+        "nodes": [
+          { "id": "flush", "title": "Cache flushed", "note": "on deploy" },
+          { "id": "cold-start", "title": "Cold start", "note": "4.1s first request" }
+        ]
+      }
+    ]
+  }
+}

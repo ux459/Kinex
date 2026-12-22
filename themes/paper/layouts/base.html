@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != "" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/design/tokens.css">
+  <link rel="stylesheet" href="/design/base.css">
+  {% if theme.tokensUrl %}<link rel="stylesheet" href="{{ theme.tokensUrl }}">{% endif %}
+  <link rel="stylesheet" href="/assets/theme.css">
+  <style>
+    :root { --accent: {{ settings.accent }}; --signal: {{ settings.accent }}; }
+    @media (prefers-color-scheme: dark) {
+      :root { --accent: {{ settings.accentDark }}; --signal: {{ settings.accentDark }}; }
+    }
+  </style>
+</head>
+<body class="theme-paper">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "header.html" %}
+  <main class="site-main" id="main">
+    {{ content }}
+  </main>
+  {% include "footer.html" %}
+</body>
+</html>

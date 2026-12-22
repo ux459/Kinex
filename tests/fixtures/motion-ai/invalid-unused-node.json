@@ -1,0 +1,24 @@
+{
+  "name": "invalid-unused-node",
+  "valid": false,
+  "expectedError": "E_UNUSED_NODE",
+  "note": "Node c is declared but no reference in the figure uses it.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "Unused Node",
+    "description": "A node exists only to take up space.",
+    "figures": [
+      {
+        "primitive": "cause",
+        "from": "a",
+        "to": "b",
+        "caption": "The cause and effect are clear, but a third node is never referenced by the figure.",
+        "nodes": [
+          { "id": "a", "title": "Cause" },
+          { "id": "b", "title": "Effect" },
+          { "id": "c", "title": "Forgotten node" }
+        ]
+      }
+    ]
+  }
+}

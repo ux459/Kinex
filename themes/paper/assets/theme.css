@@ -1,0 +1,406 @@
+/*
+ * Kinex Paper theme: editorial layout and page patterns.
+ * Consumes the design tokens in /design/tokens.css and the shared components
+ * in /design/base.css. All type is set in system serif stacks; no web fonts
+ * or external assets are loaded.
+ */
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100%;
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* ---- Masthead ---------------------------------------------------- */
+
+.paper-masthead {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-4);
+  border-bottom: 0;
+  text-align: center;
+}
+
+.paper-masthead-rules {
+  height: 0.45rem;
+  margin-bottom: var(--space-4);
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  opacity: 0.85;
+}
+
+.paper-dateline {
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.paper-brand {
+  display: inline-block;
+  color: var(--ink);
+  font-size: clamp(2.1rem, 6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.paper-brand:hover {
+  color: var(--accent);
+}
+
+.paper-tagline {
+  max-width: 34rem;
+  margin: var(--space-3) auto 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-style: italic;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.paper-nav {
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.paper-nav a {
+  color: var(--ink);
+}
+
+.paper-nav a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---- Reading column ---------------------------------------------- */
+
+.site-main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}
+
+.home,
+.archive,
+.not-found,
+.post,
+.page {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* ---- Front page -------------------------------------------------- */
+
+.paper-home-header {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.home-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.paper-lead {
+  padding: var(--space-6) 0;
+  border-bottom: 3px double var(--line);
+}
+
+.paper-lead-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.paper-lead-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.paper-lead-title a:hover {
+  color: var(--accent);
+}
+
+.paper-lead .tag-list {
+  margin-top: var(--space-4);
+}
+
+/* ---- Post list and cards ----------------------------------------- */
+
+.post-list {
+  display: grid;
+}
+
+.post-card {
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-card-meta {
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.post-card-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.post-card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-card-title a:hover {
+  color: var(--accent);
+}
+
+.post-card-summary {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper-list .kx-tag {
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: var(--font-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.more-link {
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+.more-link a {
+  text-decoration: none;
+}
+
+.more-link a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Article and page headers ------------------------------------ */
+
+.post-header,
+.page-header {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.post-header h1 {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(2rem, 5.4vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.page-header h1 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.025em;
+}
+
+.post-header .tag-list {
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+.paper-prose {
+  font-size: var(--text-base);
+  line-height: 1.78;
+  overflow-wrap: break-word;
+}
+
+.paper-prose > p:first-of-type::first-letter {
+  float: left;
+  padding: 0.07em 0.12em 0 0;
+  color: var(--accent);
+  font-size: 3.35em;
+  font-weight: 700;
+  line-height: 0.82;
+}
+
+.paper-prose > h2 {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-xl);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.paper-prose blockquote {
+  margin: var(--space-6) 0;
+  padding: var(--space-2) var(--space-5);
+  border-left: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.paper-prose blockquote p {
+  margin: 0;
+}
+
+.paper-prose table {
+  font-size: var(--text-sm);
+}
+
+.paper-prose th {
+  border-bottom-color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.paper-prose--plain {
+  line-height: 1.72;
+}
+
+/* ---- 404 --------------------------------------------------------- */
+
+.not-found {
+  padding: var(--space-8) 0;
+  text-align: center;
+}
+
+.not-found h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-3xl);
+  letter-spacing: -0.03em;
+}
+
+.not-found .lead {
+  margin-bottom: var(--space-6);
+}
+
+/* ---- Colophon ---------------------------------------------------- */
+
+.paper-colophon {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5) var(--space-6);
+  border-top: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.paper-colophon-rule {
+  height: 0.4rem;
+  margin-bottom: var(--space-4);
+  border-top: 3px double var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.paper-colophon p {
+  margin: 0;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+/* ---- Small screens ------------------------------------------------ */
+
+@media (max-width: 640px) {
+  .paper-masthead {
+    padding: var(--space-4) var(--space-4) var(--space-3);
+  }
+
+  .site-main {
+    padding: var(--space-5) var(--space-4) var(--space-7);
+  }
+
+  .paper-brand {
+    font-size: 2rem;
+  }
+
+  .home-title,
+  .post-header h1,
+  .not-found h1 {
+    font-size: var(--text-2xl);
+  }
+
+  .paper-lead-title {
+    font-size: 1.85rem;
+  }
+
+  .paper-prose {
+    font-size: 1.06rem;
+  }
+}

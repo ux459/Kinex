@@ -1,0 +1,24 @@
+{
+  "name": "invalid-unknown-field",
+  "valid": false,
+  "expectedError": "E_UNKNOWN_FIELD",
+  "note": "A label field is not part of the figure model; both the schema and the semantic validator reject it.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "Unknown Field",
+    "description": "An extra figure property.",
+    "figures": [
+      {
+        "primitive": "cause",
+        "from": "a",
+        "to": "b",
+        "label": "retries x3, no jitter",
+        "caption": "The edge label belongs in a node note, not in an undeclared figure field.",
+        "nodes": [
+          { "id": "a", "title": "Cause" },
+          { "id": "b", "title": "Effect" }
+        ]
+      }
+    ]
+  }
+}

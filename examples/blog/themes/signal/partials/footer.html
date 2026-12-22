@@ -1,0 +1,34 @@
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div class="footer-brand">
+      <a class="footer-brand-link" href="{{ locale.prefix }}/" aria-label="{{ settings.logoText }} {{ t.header.home }}">
+        {% include "brand-mark.html" %}
+        <span>{{ settings.logoText }}<span class="footer-dot" aria-hidden="true">.</span></span>
+      </a>
+      <p>{{ settings.tagline }} {{ t.footer.tagline }}</p>
+      <p class="footer-meta">{{ t.footer.meta }}</p>
+    </div>
+    <nav class="footer-nav" aria-label="{{ t.footer.label }}">
+      <div>
+        <h2 class="footer-heading">{{ t.footer.product }}</h2>
+        <ul>
+          <li><a href="{{ locale.prefix }}/motion/">{{ t.footer.motion }}</a></li>
+          <li><a href="{{ locale.prefix }}/ai/">{{ t.footer.ai }}</a></li>
+          <li><a href="{{ locale.prefix }}/docs/">{{ t.footer.docs }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">{{ t.footer.read }}</h2>
+        <ul>
+          <li><a href="{{ locale.prefix }}/posts/">{{ t.footer.notes }}</a></li>
+          <li><a href="{{ locale.prefix }}/posts/the-cache-stampede/">{{ t.footer.cache }}</a></li>
+          <li><a href="{{ locale.prefix }}/about/">{{ t.footer.about }}</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="shell footer-base">
+    <p>© {{ site.year }} {{ site.title }}. {{ t.footer.built }}</p>
+    <p>{{ t.footer.closing }}</p>
+  </div>
+</footer>

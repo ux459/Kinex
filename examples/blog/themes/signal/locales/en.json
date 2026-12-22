@@ -1,0 +1,73 @@
+{
+  "skip": "Skip to content",
+  "menu": {
+    "label": "Site sections",
+    "open": "Open the section menu",
+    "close": "Close the section menu",
+    "chapters": "On this page",
+    "index": "All sections",
+    "current": "You are here",
+    "read": "Read",
+    "newTab": "opens in a new tab"
+  },
+  "header": {
+    "home": "home",
+    "primary": "Primary",
+    "language": "Language",
+    "getStarted": "Get started"
+  },
+  "footer": {
+    "label": "Footer",
+    "tagline": "Kinex ships the content, the theme, and the explanation.",
+    "meta": "No external fonts. No analytics. Static by default.",
+    "product": "Product",
+    "read": "Read",
+    "motion": "Explanatory motion",
+    "ai": "AI interface",
+    "docs": "Documentation",
+    "notes": "Notes",
+    "cache": "The Cache Stampede",
+    "about": "About Kinex",
+    "built": "Built with Kinex.",
+    "closing": "HTML, CSS, and a little motion."
+  },
+  "page": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "defaultEyebrow": "Kinex"
+  },
+  "post": {
+    "fieldNote": "Field note",
+    "tags": "Tags",
+    "allNotes": "All notes",
+    "backHome": "Back to home",
+    "chapterLabel": "Chapters",
+    "chapterHint": "Jump to a section of this note",
+    "next": "Next note",
+    "reading": "min read"
+  },
+  "archive": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "notes": "Notes",
+    "eyebrow": "Field notes",
+    "empty": "No posts yet.",
+    "tags": "Tags",
+    "chapters": "Browse by chapter",
+    "count": "notes"
+  },
+  "notFound": {
+    "eyebrow": "404 · Lost in the static",
+    "title": "That page isn't here.",
+    "lead": "The link may be old, or the page was never built. Let's get you back to something that explains itself.",
+    "home": "Back home",
+    "docs": "Read the docs",
+    "tryPrefix": "Try",
+    "trySuffix": ".",
+    "motion": "Motion",
+    "ai": "AI",
+    "notes": "Notes",
+    "chapters": "Where to go instead",
+    "step": "Chapter"
+  }
+}

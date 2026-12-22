@@ -1,0 +1,22 @@
+{
+  "name": "invalid-missing-caption",
+  "valid": false,
+  "expectedSchemaError": true,
+  "note": "Caption is optional in the legacy core model but required by the AI schema, so only the schema rejects this spec.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "Missing Caption",
+    "description": "The figure never states its claim.",
+    "figures": [
+      {
+        "primitive": "cause",
+        "from": "a",
+        "to": "b",
+        "nodes": [
+          { "id": "a", "title": "Cause" },
+          { "id": "b", "title": "Effect" }
+        ]
+      }
+    ]
+  }
+}

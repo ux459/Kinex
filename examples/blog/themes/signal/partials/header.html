@@ -1,0 +1,65 @@
+<header class="site-header" data-kx-header>
+  <div class="shell site-header-inner">
+    <a class="site-brand" href="{{ locale.prefix }}/" aria-label="{{ settings.logoText }} {{ t.header.home }}" data-md-brand>
+      {% include "brand-mark.html" %}
+      <span class="site-brand-text">{{ settings.logoText }}</span>
+    </a>
+    {% if menu.size > 0 %}
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-md-menu-toggle
+    >
+      <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="menu-toggle-text">{{ t.menu.label }}</span>
+    </button>
+    <nav class="site-menu" id="site-menu" aria-label="{{ t.menu.label }}" data-md-menu data-md-shared="menu">
+      <p class="site-menu-title">{{ t.menu.index }}</p>
+      <ol class="site-menu-list">
+        {% assign open_group = "" %}
+        {% for item in menu %}
+        {% if item.groupLabel and item.groupLabel != open_group %}
+        {% assign open_group = item.groupLabel %}
+        <li class="menu-group" aria-hidden="true"><span>{{ open_group }}</span></li>
+        {% endif %}
+        <li class="menu-entry{% if item.current %} is-current{% elsif item.trail %} is-trailing{% endif %}">
+          <a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>
+            <span class="menu-index" aria-hidden="true">{% if item.index < 9 %}0{% endif %}{{ item.index | plus: 1 }}</span>
+            <span class="menu-body">
+              <span class="menu-label">{{ item.label }}</span>
+              {% if item.description %}<span class="menu-desc">{{ item.description }}</span>{% endif %}
+            </span>
+            <span class="menu-mark" aria-hidden="true">{% if item.icon %}<i class="menu-icon" data-icon="{{ item.icon }}"></i>{% endif %}</span>
+          </a>
+          {% if item.children.size > 0 %}
+          <ul class="menu-children">
+            {% for child in item.children %}
+            <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.label }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      <p class="site-menu-foot"><a class="text-link" href="{{ locale.prefix }}/docs/#quickstart">{{ t.header.getStarted }} <span aria-hidden="true">→</span></a></p>
+    </nav>
+    {% endif %}
+    <div class="header-tools">
+      {% if page.alternates and page.alternates.size > 1 %}
+      <nav class="lang-switch" aria-label="{{ t.header.language }}">
+        {% for alt in page.alternates %}
+        <a href="{{ alt.url }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}"{% if alt.current %} aria-current="true"{% endif %}>{{ alt.label }}</a>
+        {% endfor %}
+      </nav>
+      {% endif %}
+      <a class="nav-cta" href="{{ locale.prefix }}/docs/#quickstart"><span class="nav-cta-label">{{ t.header.getStarted }}</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+<button class="snap-exit" type="button" data-md-snap-exit hidden>
+  <span class="snap-exit-dot" aria-hidden="true"></span>
+  <span class="snap-exit-progress" data-md-snap-progress>01 / 09</span>
+  <span class="snap-exit-hint">Free scroll · <kbd>Esc</kbd></span>
+</button>

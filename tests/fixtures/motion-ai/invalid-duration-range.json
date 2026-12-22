@@ -1,0 +1,24 @@
+{
+  "name": "invalid-duration-range",
+  "valid": false,
+  "expectedError": "E_DURATION_RANGE",
+  "note": "12000ms exceeds the 10000ms cap, so both the schema and the semantic validator reject it.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "Too Slow",
+    "description": "A duration outside the allowed range.",
+    "figures": [
+      {
+        "primitive": "cause",
+        "from": "a",
+        "to": "b",
+        "duration": 12000,
+        "caption": "The animation is too slow to read as a causal beat, so the duration is rejected.",
+        "nodes": [
+          { "id": "a", "title": "Cause" },
+          { "id": "b", "title": "Effect" }
+        ]
+      }
+    ]
+  }
+}

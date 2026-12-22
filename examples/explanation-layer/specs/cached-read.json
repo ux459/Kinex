@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "title": "Where a Cached Read Actually Goes",
+  "description": "A stale cache entry does not cost one lookup; it costs a detour through two extra hops.",
+  "figures": [
+    {
+      "primitive": "flow",
+      "id": "cached-read",
+      "duration": 1400,
+      "nodes": [
+        {
+          "id": "browser",
+          "title": "Browser",
+          "note": "Stale cache entry"
+        },
+        {
+          "id": "edge",
+          "title": "CDN edge",
+          "note": "cache miss"
+        },
+        {
+          "id": "app",
+          "title": "App server"
+        },
+        {
+          "id": "db",
+          "title": "Database",
+          "note": "900ms round trip"
+        }
+      ],
+      "from": "browser",
+      "to": "db",
+      "via": [
+        "edge",
+        "app"
+      ],
+      "caption": "The miss did not add one lookup: the detour through the CDN edge and the app server is where the 900ms lives."
+    }
+  ]
+}

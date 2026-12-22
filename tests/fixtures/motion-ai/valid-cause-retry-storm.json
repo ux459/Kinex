@@ -1,0 +1,23 @@
+{
+  "name": "valid-cause-retry-storm",
+  "valid": true,
+  "note": "Cause demo: the retry policy, not the slow query, is named as the cause of the outage.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "The Retry Storm",
+    "description": "One slow query became a 30 second outage.",
+    "figures": [
+      {
+        "primitive": "cause",
+        "from": "slow",
+        "to": "outage",
+        "duration": 1400,
+        "caption": "The retry policy, not the slow query, caused the outage: one slow second became thirty because every client retried three times without jitter.",
+        "nodes": [
+          { "id": "slow", "title": "One slow query", "note": "1s instead of 40ms" },
+          { "id": "outage", "title": "30s outage", "note": "the queue never drains" }
+        ]
+      }
+    ]
+  }
+}

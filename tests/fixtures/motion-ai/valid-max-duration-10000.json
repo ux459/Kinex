@@ -1,0 +1,23 @@
+{
+  "name": "valid-max-duration-10000",
+  "valid": true,
+  "note": "The upper duration bound is accepted: 10000ms is the slowest allowed animation.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "The Slow Build",
+    "description": "One missing cache key caused a five minute build.",
+    "figures": [
+      {
+        "primitive": "cause",
+        "from": "key",
+        "to": "build",
+        "duration": 10000,
+        "caption": "A single missing cache key caused the five minute build, because every dependency was rebuilt from source.",
+        "nodes": [
+          { "id": "key", "title": "Missing cache key", "note": "one dependency" },
+          { "id": "build", "title": "Five minute build", "note": "everything rebuilt" }
+        ]
+      }
+    ]
+  }
+}

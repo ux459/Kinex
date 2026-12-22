@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "title": "Why checkout p99 tripled on Tuesday",
+  "description": "A smaller pool and a cold cache multiplied queueing in the same hour.",
+  "figures": [
+    {
+      "primitive": "aggregate",
+      "id": "checkout-p99",
+      "duration": 1400,
+      "nodes": [
+        {
+          "id": "pool",
+          "title": "Pool capped at 20",
+          "note": "changed Monday"
+        },
+        {
+          "id": "cache",
+          "title": "Cache cold after deploy"
+        },
+        {
+          "id": "gc",
+          "title": "GC pause after deploy"
+        },
+        {
+          "id": "p99",
+          "title": "p99 3x"
+        }
+      ],
+      "inputs": [
+        "pool",
+        "cache",
+        "gc"
+      ],
+      "target": "p99",
+      "caption": "A smaller pool and a cold cache multiplied queueing in the same hour."
+    }
+  ]
+}

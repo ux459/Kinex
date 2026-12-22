@@ -1,0 +1,19 @@
+<section class="home">
+  <header class="home-header">
+    <p class="eyebrow">{{ site.title }}</p>
+    <h1 class="home-title">{{ settings.tagline }}</h1>
+    {% if site.description %}<p class="lead">{{ site.description }}</p>{% endif %}
+  </header>
+
+  {% if posts.size > 0 %}
+  <div class="post-list">
+    {% for post in posts limit: 6 %}
+    {% include "post-card.html" %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if posts.size > 1 %}
+  <p class="more-link"><a href="/posts/">All posts →</a></p>
+  {% endif %}
+</section>

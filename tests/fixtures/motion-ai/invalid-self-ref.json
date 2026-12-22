@@ -1,0 +1,24 @@
+{
+  "name": "invalid-self-ref",
+  "valid": false,
+  "expectedError": "E_SELF_REF",
+  "note": "A flow cannot start and end at the same node; hop keeps every declared node referenced.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "Self Reference",
+    "description": "The path returns to where it started.",
+    "figures": [
+      {
+        "primitive": "flow",
+        "from": "loop",
+        "to": "loop",
+        "via": ["hop"],
+        "caption": "A path that starts and ends at the same node is a cycle, and cycles cannot be expressed.",
+        "nodes": [
+          { "id": "loop", "title": "Loop" },
+          { "id": "hop", "title": "Intermediate hop" }
+        ]
+      }
+    ]
+  }
+}

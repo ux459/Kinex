@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Kinex motion director — engine runtime styles
+   Behavioural defaults only: view transitions, the particle canvas box, the
+   parallax/magnetic transforms, and capability gating. Themes own the visual
+   design (menu layout, chapter rail, particle colours); these rules just make
+   each effect work without a theme having to opt in.
+   ========================================================================== */
+
+/* ---- View transitions and shared elements ------------------------------ */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(*) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A theme marks the element that should travel between pages with
+   `data-md-shared`; the runtime sets `view-transition-class` on the element
+   carrying `data-md-shared-name` for the duration of the handoff. */
+[data-md-shared] {
+  view-transition-class: md-shared;
+}
+
+::view-transition-group(md-shared) {
+  animation-duration: 560ms;
+}
+
+/* ---- Particle stage ---------------------------------------------------- */
+
+[data-md-particles] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particle-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---- Scroll stage ------------------------------------------------------ */
+
+[data-md-parallax] {
+  --md-progress: 0;
+  --md-shift: 0px;
+  transform: translate3d(0, var(--md-shift), 0);
+  will-change: transform;
+}
+
+[data-md-magnetic] {
+  --md-magnet-x: 0px;
+  --md-magnet-y: 0px;
+  translate: var(--md-magnet-x) var(--md-magnet-y);
+  transition: translate 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Reduced motion and low tiers ------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-md-magnetic],
+  [data-md-parallax] {
+    transition: none;
+    transform: none;
+    translate: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+
+  [data-md-particles] {
+    display: none;
+  }
+}
+
+html[data-md-tier="minimal"] [data-md-particles],
+html[data-md-tier="low"] [data-md-particles] {
+  display: none;
+}
+
+html[data-md-tier="minimal"] [data-md-parallax] {
+  transform: none;
+  will-change: auto;
+}

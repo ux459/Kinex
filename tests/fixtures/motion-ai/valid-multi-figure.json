@@ -1,0 +1,38 @@
+{
+  "name": "valid-multi-figure",
+  "valid": true,
+  "note": "Two figures in one document: a path and a composition explain the same p99 spike, with document-wide unique ids.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "Two Views of the Checkout Slowdown",
+    "description": "A path and a composition explain the same p99 spike.",
+    "figures": [
+      {
+        "primitive": "flow",
+        "from": "checkout",
+        "to": "database",
+        "via": ["pool"],
+        "duration": 1400,
+        "caption": "Checkout requests queue at a pool capped at twenty connections before they ever reach a healthy database.",
+        "nodes": [
+          { "id": "checkout", "title": "Checkout service", "note": "retries once" },
+          { "id": "pool", "title": "Connection pool", "note": "capped at 20" },
+          { "id": "database", "title": "Database", "note": "healthy" }
+        ]
+      },
+      {
+        "primitive": "aggregate",
+        "inputs": ["pool-cap", "cold-cache", "gc-pause"],
+        "target": "p99",
+        "duration": 1600,
+        "caption": "A smaller pool and a cold cache multiplied queueing, and a GC pause landed in the same minute.",
+        "nodes": [
+          { "id": "pool-cap", "title": "Pool capped at 20", "note": "changed Monday" },
+          { "id": "cold-cache", "title": "Cache cold after deploy", "note": "no warmup" },
+          { "id": "gc-pause", "title": "GC pause", "note": "200ms at 14:05" },
+          { "id": "p99", "title": "p99 3x", "note": "Tuesday" }
+        ]
+      }
+    ]
+  }
+}

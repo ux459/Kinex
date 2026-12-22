@@ -1,0 +1,130 @@
+{
+  "title": "Kinex",
+  "description": "Kinex is a static-first site builder with installable themes, a plugin microkernel, and an explanatory motion layer that shows how things work.",
+  "language": "en",
+  "url": "https://example.com",
+  "theme": "signal",
+  "menu": [
+    {
+      "label": "Motion",
+      "labels": {
+        "zh": "动效"
+      },
+      "url": "/motion/",
+      "description": "Three primitives that explain mechanism.",
+      "descriptions": {
+        "zh": "解释机制的三种动效原语。"
+      },
+      "icon": "wave",
+      "group": "product",
+      "groups": {
+        "en": "Product",
+        "zh": "产品"
+      }
+    },
+    {
+      "label": "AI",
+      "labels": {
+        "zh": "AI"
+      },
+      "url": "/ai/",
+      "description": "Schema, prompts, and validators for your model.",
+      "descriptions": {
+        "zh": "给模型的 Schema、提示词与校验器。"
+      },
+      "icon": "spark",
+      "group": "product"
+    },
+    {
+      "label": "Docs",
+      "labels": {
+        "zh": "文档"
+      },
+      "url": "/docs/",
+      "description": "Commands, project shape, theme contract.",
+      "descriptions": {
+        "zh": "命令、项目结构与主题契约。"
+      },
+      "icon": "book",
+      "group": "product"
+    },
+    {
+      "label": "Notes",
+      "labels": {
+        "zh": "笔记"
+      },
+      "url": "/posts/",
+      "description": "Field notes from the workbench.",
+      "descriptions": {
+        "zh": "来自工作台的现场笔记。"
+      },
+      "icon": "note",
+      "group": "read",
+      "groups": {
+        "en": "Read",
+        "zh": "阅读"
+      },
+      "children": [
+        {
+          "label": "The Cache Stampede",
+          "labels": {
+            "zh": "缓存雪崩"
+          },
+          "url": "/posts/the-cache-stampede/"
+        }
+      ]
+    },
+    {
+      "label": "About",
+      "labels": {
+        "zh": "关于"
+      },
+      "url": "/about/",
+      "description": "Scope, limits, and what this is not.",
+      "descriptions": {
+        "zh": "范围、限制，以及它不是什么。"
+      },
+      "icon": "info",
+      "group": "read"
+    }
+  ],
+  "i18n": {
+    "defaultLocale": "en",
+    "locales": [
+      {
+        "code": "en",
+        "label": "EN",
+        "lang": "en",
+        "prefix": "",
+        "title": "Kinex",
+        "description": "Kinex is a static-first site builder with installable themes, a plugin microkernel, and an explanatory motion layer that shows how things work.",
+        "messages": {
+          "archiveTitle": "Notes",
+          "archiveDescription": "Field notes on Kinex, caching, and building sites that explain themselves.",
+          "notFoundTitle": "Page not found"
+        }
+      },
+      {
+        "code": "zh",
+        "label": "中文",
+        "lang": "zh-Hans",
+        "prefix": "/zh",
+        "title": "Kinex",
+        "description": "Kinex 是一个静态优先的站点构建器，拥有可安装主题、插件微内核，以及能解释自身运作方式的动效层。",
+        "settings": {
+          "tagline": "会解释自己的静态网站。"
+        },
+        "messages": {
+          "archiveTitle": "笔记",
+          "archiveDescription": "来自 Kinex 工作台的现场笔记、系统文章与发布记录。",
+          "notFoundTitle": "页面未找到"
+        }
+      }
+    ]
+  },
+  "settings": {
+    "logoText": "Kinex",
+    "tagline": "Static sites that show their work.",
+    "accent": "#FF3B1F"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "valid-flow-cached-read",
+  "valid": true,
+  "note": "Flow demo: a cache miss adds a detour through the edge and the app server, not one lookup.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "Where a Cached Read Actually Goes",
+    "description": "A stale cache entry turns one lookup into a four-hop detour.",
+    "figures": [
+      {
+        "primitive": "flow",
+        "from": "browser",
+        "to": "database",
+        "via": ["edge", "app"],
+        "duration": 1600,
+        "caption": "A stale cache entry does not cost one lookup; it costs a detour through the CDN edge and the app server, and that detour is where the 900ms lives.",
+        "nodes": [
+          { "id": "browser", "title": "Browser", "note": "issues one read" },
+          { "id": "edge", "title": "CDN edge", "note": "cache miss" },
+          { "id": "app", "title": "App server", "note": "cache lookup, then render" },
+          { "id": "database", "title": "Database", "note": "one indexed read" }
+        ]
+      }
+    ]
+  }
+}

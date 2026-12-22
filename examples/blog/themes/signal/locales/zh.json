@@ -1,0 +1,73 @@
+{
+  "skip": "跳到正文",
+  "menu": {
+    "label": "站点分区",
+    "open": "打开分区菜单",
+    "close": "关闭分区菜单",
+    "chapters": "本页目录",
+    "index": "全部分区",
+    "current": "当前所在",
+    "read": "阅读",
+    "newTab": "在新标签页打开"
+  },
+  "header": {
+    "home": "首页",
+    "primary": "主导航",
+    "language": "语言",
+    "getStarted": "开始构建"
+  },
+  "footer": {
+    "label": "页脚",
+    "tagline": "Kinex 交付内容、主题，以及解释。",
+    "meta": "无外部字体。无统计追踪。默认静态。",
+    "product": "产品",
+    "read": "阅读",
+    "motion": "解释性动效",
+    "ai": "AI 接口",
+    "docs": "文档",
+    "notes": "笔记",
+    "cache": "缓存雪崩",
+    "about": "关于 Kinex",
+    "built": "由 Kinex 构建。",
+    "closing": "HTML、CSS，再加一点动效。"
+  },
+  "page": {
+    "breadcrumb": "面包屑",
+    "home": "首页",
+    "defaultEyebrow": "Kinex"
+  },
+  "post": {
+    "fieldNote": "现场笔记",
+    "tags": "标签",
+    "allNotes": "全部笔记",
+    "backHome": "返回首页",
+    "chapterLabel": "章节",
+    "chapterHint": "跳到这篇笔记的某一节",
+    "next": "下一篇笔记",
+    "reading": "分钟阅读"
+  },
+  "archive": {
+    "breadcrumb": "面包屑",
+    "home": "首页",
+    "notes": "笔记",
+    "eyebrow": "现场笔记",
+    "empty": "还没有文章。",
+    "tags": "标签",
+    "chapters": "按章节浏览",
+    "count": "篇笔记"
+  },
+  "notFound": {
+    "eyebrow": "404 · 在静态页面中迷路",
+    "title": "这个页面不在这里。",
+    "lead": "链接可能已经过时，或者这个页面从未被构建。我们带你回到一个能解释自己的地方。",
+    "home": "返回首页",
+    "docs": "阅读文档",
+    "tryPrefix": "试试",
+    "trySuffix": "。",
+    "motion": "动效",
+    "ai": "AI",
+    "notes": "笔记",
+    "chapters": "可以去这些地方",
+    "step": "章节"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "invalid-dangling-ref",
+  "valid": false,
+  "expectedError": "E_DANGLING_REF",
+  "note": "A flow via stop names a node that is not declared in the figure; schema shape is fine.",
+  "spec": {
+    "schemaVersion": 1,
+    "title": "Dangling Reference",
+    "description": "The path mentions a stop that does not exist.",
+    "figures": [
+      {
+        "primitive": "flow",
+        "from": "start",
+        "to": "finish",
+        "via": ["detour"],
+        "caption": "The request takes a detour that is not part of this diagram, so the figure cannot be trusted.",
+        "nodes": [
+          { "id": "start", "title": "Start" },
+          { "id": "finish", "title": "Finish" }
+        ]
+      }
+    ]
+  }
+}

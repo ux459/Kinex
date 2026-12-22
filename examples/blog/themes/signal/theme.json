@@ -1,0 +1,21 @@
+{
+  "id": "signal",
+  "name": "Kinex Signal",
+  "version": "0.1.6",
+  "engine": "^0.1.6",
+  "description": "A signal-dark official site theme: high-contrast type, warm paper reading pages, a live motion stage, and a bento feature grid. Built for the Kinex starter site.",
+  "settings": {
+    "logoText": {
+      "type": "text",
+      "default": "Kinex"
+    },
+    "tagline": {
+      "type": "text",
+      "default": "Static sites that show their work."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#FF3B1F"
+    }
+  }
+}

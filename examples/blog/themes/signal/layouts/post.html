@@ -1,0 +1,58 @@
+<article class="post">
+  <header class="post-hero dark-band">
+    <div class="particle-stage" aria-hidden="true">
+      <canvas data-md-particles="1" class="particle-field"></canvas>
+    </div>
+    <div class="shell">
+      <nav class="crumbs" aria-label="{{ t.page.breadcrumb }}">
+        <a href="{{ locale.prefix }}/">{{ t.page.home }}</a><span aria-hidden="true">/</span><a href="{{ locale.prefix }}/posts/">{{ t.archive.notes }}</a><span aria-hidden="true">/</span><span>{{ page.title }}</span>
+      </nav>
+      {% if page.date %}<p class="hero-eyebrow">{{ t.post.fieldNote }} · <time datetime="{{ page.date }}">{{ page.date }}</time></p>{% endif %}
+      <h1>{{ page.title }}</h1>
+      {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+      {% if page.tags.size > 0 %}
+      <ul class="tag-list post-tags" aria-label="{{ t.post.tags }}">
+        {% for tag in page.tags %}<li class="kx-tag">{{ tag }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="shell post-shell">
+    <div class="post-layout">
+      <div class="post-content">
+        {% if page.headings.size > 1 %}
+        <details class="chapter-bar" data-md-chapters-bar>
+          <summary>{{ t.post.chapterLabel }} <span class="chapter-count">{{ page.headings.size }}</span></summary>
+          <nav class="chapter-bar-nav" aria-label="{{ t.post.chapterLabel }}">
+            <ol>
+              {% for heading in page.headings %}
+              <li class="{% if heading.level == 3 %}is-sub{% endif %}"><a href="#{{ heading.id }}">{{ heading.text }}</a></li>
+              {% endfor %}
+            </ol>
+          </nav>
+        </details>
+        {% endif %}
+        <div class="prose" data-md-reveal>
+          {{ page.content }}
+        </div>
+        <footer class="post-foot">
+          <a class="back-link" href="{{ locale.prefix }}/posts/"><span aria-hidden="true">←</span> {{ t.post.allNotes }}</a>
+          <a class="back-link" href="{{ locale.prefix }}/">{{ t.post.backHome }} <span aria-hidden="true">→</span></a>
+        </footer>
+      </div>
+
+      {% if page.headings.size > 1 %}
+      <aside class="chapter-rail" data-md-chapters aria-label="{{ t.post.chapterLabel }}">
+        <p class="chapter-rail-title">{{ t.menu.chapters }}</p>
+        <ol>
+          {% for heading in page.headings %}
+          <li class="{% if heading.level == 3 %}is-sub{% endif %}"><a href="#{{ heading.id }}">{{ heading.text }}</a></li>
+          {% endfor %}
+        </ol>
+        <p class="chapter-rail-hint">{{ t.post.chapterHint }}</p>
+      </aside>
+      {% endif %}
+    </div>
+  </div>
+</article>

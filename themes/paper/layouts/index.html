@@ -1,0 +1,30 @@
+<section class="home paper-home">
+  <header class="home-header paper-home-header">
+    <p class="eyebrow">The front page</p>
+    <h1 class="home-title">{{ settings.tagline }}</h1>
+    {% if site.description %}<p class="lead">{{ site.description }}</p>{% endif %}
+  </header>
+
+  {% if posts.size > 0 %}
+  {% assign lead = posts.first %}
+  <article class="paper-lead">
+    {% if lead.date %}<p class="eyebrow"><time datetime="{{ lead.date }}">{{ lead.date }}</time></p>{% endif %}
+    <h2 class="paper-lead-title"><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+    {% if lead.summary %}<p class="lead">{{ lead.summary }}</p>{% endif %}
+    {% if lead.tags.size > 0 %}
+    <ul class="tag-list" aria-label="Tags">
+      {% for tag in lead.tags %}<li class="kx-tag">{{ tag }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </article>
+
+  {% if posts.size > 1 %}
+  <div class="post-list paper-list">
+    {% for post in posts offset: 1 limit: 5 %}
+    {% include "post-card.html" %}
+    {% endfor %}
+  </div>
+  <p class="more-link"><a href="/posts/">Full archive →</a></p>
+  {% endif %}
+  {% endif %}
+</section>

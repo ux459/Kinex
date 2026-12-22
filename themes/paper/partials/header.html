@@ -1,0 +1,13 @@
+<header class="site-header paper-masthead">
+  <div class="paper-masthead-rules" aria-hidden="true"></div>
+  <p class="paper-dateline">{{ site.title }}</p>
+  <a class="site-brand paper-brand" href="/">{{ settings.logoText }}</a>
+  {% if settings.tagline %}<p class="paper-tagline">{{ settings.tagline }}</p>{% endif %}
+  {% if site.menu.size > 0 %}
+  <nav class="site-nav paper-nav" aria-label="Primary">
+    {% for item in site.menu %}
+    <a href="{{ item.url }}">{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+</header>

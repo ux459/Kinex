@@ -1,0 +1,25 @@
+{
+  "id": "paper",
+  "name": "Kinex Paper",
+  "version": "0.1.0",
+  "engine": "^0.1.0",
+  "description": "A warm editorial theme: serif type, a centered masthead, double rules, and a single quiet reading measure. Ships with light and dark paper stocks.",
+  "settings": {
+    "logoText": {
+      "type": "text",
+      "default": "Kinex Paper"
+    },
+    "tagline": {
+      "type": "text",
+      "default": "An editorial reading room for notes on systems, caches, and craft."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#1F4E8C"
+    },
+    "accentDark": {
+      "type": "color",
+      "default": "#8FB4E3"
+    }
+  }
+}

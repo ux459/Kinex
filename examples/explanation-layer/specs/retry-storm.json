@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "title": "The Retry Storm",
+  "description": "One slow query became a 30 second outage.",
+  "figures": [
+    {
+      "primitive": "cause",
+      "id": "retry-storm",
+      "duration": 1200,
+      "nodes": [
+        {
+          "id": "slow",
+          "title": "One slow query",
+          "note": "1s instead of 40ms"
+        },
+        {
+          "id": "outage",
+          "title": "30s outage",
+          "note": "Retries pile on"
+        }
+      ],
+      "from": "slow",
+      "to": "outage",
+      "caption": "Cause: a retry policy without jitter turned one slow second into thirty seconds of outage."
+    }
+  ]
+}

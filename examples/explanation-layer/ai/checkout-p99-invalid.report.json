@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "errors": [
+    {
+      "code": "E_DURATION_RANGE",
+      "path": "/figures/0/duration",
+      "message": "duration must be a finite number between 100 and 10000 milliseconds."
+    },
+    {
+      "code": "E_DANGLING_REF",
+      "path": "/figures/0/inputs/2",
+      "message": "Reference \"gc\" does not name a node in this figure."
+    }
+  ]
+}

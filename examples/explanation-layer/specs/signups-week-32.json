@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "title": "Why Signups Fell 18% in Week 32",
+  "description": "Four inputs converged on one drop; fixing the loudest recovers less than half.",
+  "figures": [
+    {
+      "primitive": "aggregate",
+      "id": "signups-week-32",
+      "duration": 1600,
+      "nodes": [
+        {
+          "id": "ads",
+          "title": "Paid ads paused",
+          "note": "-6%"
+        },
+        {
+          "id": "lcp",
+          "title": "Landing page 4.1s LCP",
+          "note": "-4%"
+        },
+        {
+          "id": "pricing",
+          "title": "Pricing page 404",
+          "note": "-5%"
+        },
+        {
+          "id": "holiday",
+          "title": "Holiday week",
+          "note": "-3%"
+        },
+        {
+          "id": "signups",
+          "title": "Signups -18%",
+          "note": "Week 32"
+        }
+      ],
+      "inputs": [
+        "ads",
+        "lcp",
+        "pricing",
+        "holiday"
+      ],
+      "target": "signups",
+      "caption": "No single cause is a majority: paid ads (-6%) and the pricing 404 (-5%) overlapped in the same days, and the four inputs together add up to the -18%."
+    }
+  ]
+}

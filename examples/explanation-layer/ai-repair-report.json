@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "kind": "kinex-motion-ai-repair-report",
+  "request": "examples/explanation-layer/ai/request.txt",
+  "invalid": {
+    "file": "examples/explanation-layer/ai/checkout-p99-invalid.json",
+    "validate": {
+      "ok": false,
+      "errors": [
+        {
+          "code": "E_DURATION_RANGE",
+          "path": "/figures/0/duration",
+          "message": "duration must be a finite number between 100 and 10000 milliseconds."
+        },
+        {
+          "code": "E_DANGLING_REF",
+          "path": "/figures/0/inputs/2",
+          "message": "Reference \"gc\" does not name a node in this figure."
+        }
+      ]
+    }
+  },
+  "repaired": {
+    "file": "examples/explanation-layer/ai/checkout-p99.json",
+    "validate": {
+      "ok": true,
+      "errors": []
+    },
+    "compile": {
+      "output": "canonical-html",
+      "bytes": 926
+    },
+    "exports": [
+      {
+        "format": "html",
+        "file": "examples/explanation-layer/ai/checkout-p99.html",
+        "ok": true,
+        "mime": "text/html",
+        "bytes": 40535
+      },
+      {
+        "format": "svg",
+        "file": "examples/explanation-layer/ai/checkout-p99.svg",
+        "ok": true,
+        "mime": "image/svg+xml",
+        "bytes": 5105
+      },
+      {
+        "format": "embed",
+        "file": "examples/explanation-layer/ai/checkout-p99.embed.html",
+        "ok": true,
+        "mime": "text/html",
+        "bytes": 40248
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "default",
+  "name": "Kinex Default",
+  "version": "0.1.0",
+  "engine": "^0.1.0",
+  "description": "The official Kinex theme: a single reading column, the shared Kinex design system, and room for explanatory figures.",
+  "settings": {
+    "logoText": {
+      "type": "text",
+      "default": "Kinex"
+    },
+    "tagline": {
+      "type": "text",
+      "default": "Notes on systems, caches, and the web."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#FF3B1F"
+    }
+  }
+}

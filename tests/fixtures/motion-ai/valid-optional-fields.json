@@ -1,0 +1,21 @@
+{
+  "name": "valid-optional-fields",
+  "valid": true,
+  "note": "Only required fields plus a figure id: schemaVersion, description, duration, and node notes are all omitted.",
+  "spec": {
+    "title": "A Minimal Claim",
+    "figures": [
+      {
+        "id": "minimal-cause",
+        "primitive": "cause",
+        "from": "deploy",
+        "to": "spike",
+        "caption": "The deploy caused the spike: traffic was unchanged, so the new build is the only variable that moved.",
+        "nodes": [
+          { "id": "deploy", "title": "New deploy" },
+          { "id": "spike", "title": "Error spike" }
+        ]
+      }
+    ]
+  }
+}

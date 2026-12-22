@@ -1,0 +1,53 @@
+/*
+ * Kinex Paper theme tokens.
+ * Layered over /design/tokens.css; this file must declare its own dark-mode
+ * values because /assets/theme-tokens.css loads after the design tokens.
+ */
+:root {
+  --paper: #f6f1e6;
+  --paper-2: #efe7d8;
+  --card: #fffdf8;
+  --ink: #221f1a;
+  --muted: #6a6257;
+  --line: #d9cebb;
+
+  --accent: #1f4e8c;
+  --accent-ink: #ffffff;
+  --signal: #1f4e8c;
+
+  --font-sans: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, "Noto Serif", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --text-base: 1.125rem;
+  --text-lg: 1.3rem;
+  --text-xl: 1.65rem;
+  --text-2xl: 2.1rem;
+  --text-3xl: clamp(2.35rem, 6.2vw, 3.35rem);
+
+  --measure: 43rem;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --shadow-1: 0 1px 0 rgba(34, 31, 26, 0.08),
+    0 12px 28px rgba(34, 31, 26, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141310;
+    --paper-2: #1c1a16;
+    --card: #1f1c17;
+    --ink: #ece5d6;
+    --muted: #a79c89;
+    --line: #3a342b;
+
+    --accent: #8fb4e3;
+    --accent-ink: #141310;
+    --signal: #8fb4e3;
+
+    --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.4),
+      0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+}
