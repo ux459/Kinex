@@ -15,6 +15,8 @@ nothing here changes existing Kinex behavior.
 - A closed vocabulary + strict schema + semantic validation makes AI motion **reviewable**; three
   demos (one per primitive) plus one generate -> validate -> repair -> export story prove it.
 
+<p align="center"><img src="../assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 1. Prior art and competitors
 
 | Tool / format | Input model | What it solves | Verifiable / offline / AI-friendly | Gap left |
@@ -35,6 +37,8 @@ Manim, Remotion, v0) are expressive but checkable only by running them, and emit
 not a document. The missing middle is a **closed vocabulary of explanatory claims** with a formal
 schema, a validator that rejects meaningless figures, and a compiler that emits deterministic,
 offline, static artifacts - the niche.
+
+<p align="center"><img src="../assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 2. Positioning for Kinex
 
@@ -74,6 +78,8 @@ offline, static artifacts - the niche.
 5. **The interface already exists as a standard.** [Structured Outputs](https://openai.com/index/introducing-structured-outputs-in-the-api/)
    constrains generation to a JSON Schema and [MCP](https://modelcontextprotocol.io/) is the tool
    surface, so M1 ships one JSON Schema, one `validate` tool, and one `compile`/`export` tool.
+
+<p align="center"><img src="../assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 3. Killer demos
 
@@ -134,6 +140,8 @@ The agent adds the missing node, sets `duration: 1400`, re-validates, compiles, 
 artifacts (standalone HTML, JS-free animated SVG, embeddable player) plus canonical `data-kx` HTML;
 the PR diff shows the *claim* changing, not a blob of animation code.
 
+<p align="center"><img src="../assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 4. Success metrics and risks
 
 ### 4.1 M1 metrics (testable, no vanity)
@@ -168,6 +176,8 @@ the PR diff shows the *claim* changing, not a blob of animation code.
 - **Anti-patterns:** a generic animation runtime; letting the model emit HTML instead of spec JSON;
   schema-only validation; a browser needed to export; a runtime dependency in the output; and
   positioning this as "another diagram format" - lead with the claim, not the picture.
+
+<p align="center"><img src="../assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 5. References
 
