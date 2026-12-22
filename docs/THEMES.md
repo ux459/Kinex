@@ -26,6 +26,8 @@ of the same id for that site. `kinex theme list` lists installed themes and
 all built-in themes not shadowed by an installed one, with `(built-in)` on
 built-in entries and `*` next to the active theme.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## Theme package layout
 
 ```
@@ -52,6 +54,8 @@ Theme interface strings can live in `locales/<code>.json`. The loader picks the
 dictionary matching the current locale code or language tag, then falls back to
 `en`, then to the first dictionary. It is exposed to layouts as `t`; missing
 keys render as empty output.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## `theme.json`
 
@@ -98,6 +102,8 @@ Settings merging:
    `site.settings`).
 5. Settings are re-resolved on every build, so editing `site.json` — by hand
    or from the admin UI — takes effect on the next build without a restart.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## Templates and layouts
 
@@ -197,6 +203,8 @@ build a chapter rail or a table of contents:
 {% endif %}
 ```
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## Menus
 
 `site.menu` is already localized and prefix-adjusted for the active locale.
@@ -226,6 +234,8 @@ theme uses this to keep the section open while the reader is inside it.
 Do not rely on `theme.tokens` for values that change under
 `prefers-color-scheme: dark`. The parsed tokens map is a convenience; use CSS
 custom properties in `tokens.css` for theme-aware styling.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## Tokens and dark mode
 
@@ -275,6 +285,8 @@ If `tokens.css` is present, `theme.tokensUrl` is `/assets/theme-tokens.css`.
 If absent, `theme.tokensUrl` is `null` (or empty/falsy in Liquid) and no token
 stylesheet is copied.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## Per-site colors and inline overrides
 
 Themes commonly expose `accent` and `accentDark` settings. A site can override
@@ -304,6 +316,8 @@ merged settings in `base.html`, for example:
 Place this after the stylesheet links so it overrides both the design tokens
 and the theme's `tokens.css`. Escape or validate user-provided values if they
 are not trusted; theme settings are treated like site configuration.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## Assets and styles
 
@@ -364,6 +378,8 @@ are not trusted; theme settings are treated like site configuration.
   require motion to collapse and controls to remain functional.
 - Keep focus styles visible and hit targets usable.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## Designing a theme
 
 - `base.html` defines the document skeleton, stylesheet order, and skip link.
@@ -376,6 +392,8 @@ are not trusted; theme settings are treated like site configuration.
   layer theme-specific typography in `assets/theme.css`.
 - Add `class` names on body or wrappers (for example `theme-paper`) so page
   styles stay scoped and debuggable.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## Testing a theme
 
@@ -399,6 +417,8 @@ are not trusted; theme settings are treated like site configuration.
 The built-in themes live in `themes/default/` and `themes/paper/` and are good
 reference implementations. `themes/paper/` shows a full token override with a
 dark block, custom layouts and partials, and a page stylesheet.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## Limits
 

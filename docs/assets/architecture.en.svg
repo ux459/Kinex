@@ -11,6 +11,13 @@
 
   <rect width="1240" height="1010" fill="#f4f7fa"/>
 
+  <!-- Kinex K 标识（与 Theme/Website 顶栏一致） -->
+  <g transform="translate(1168,16)">
+    <rect width="32" height="32" rx="8" fill="#d9f45a"/>
+    <path d="M10 8v16M10 17l8.5-9M11 16.5l8.5 8.5" fill="none" stroke="#0b0b09" stroke-width="3" stroke-linecap="square"/>
+    <circle cx="25" cy="8" r="2.2" fill="#0b0b09"/>
+  </g>
+
   <!-- 标题 -->
   <text x="620" y="36" text-anchor="middle" font-size="23" font-weight="700" fill="#12243a" letter-spacing="0.5">Agent Team Playbook · Architecture Overview</text>
   <text x="620" y="58" text-anchor="middle" font-size="11" fill="#6b7f96">Core + 9 volumes · Six-stage pipeline · Feedback loops · Self-evolution</text>
