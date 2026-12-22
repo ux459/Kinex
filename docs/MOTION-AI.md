@@ -64,6 +64,8 @@ this schema (local `$ref`, `type`, `const`, `enum`, `pattern`, min/max length, m
 min/max items, `items`, `required`, `properties`, `additionalProperties: false`, `oneOf`,
 `allOf`, `anyOf`). It is not a general-purpose JSON Schema implementation.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 2. Prompts
 
 `SYSTEM_PROMPT` asks for exactly one JSON object with no prose, Markdown, or code fences;
@@ -92,6 +94,8 @@ the user-message text, ending with "Return only the JSON document". `buildRepair
 errors)` embeds the previous JSON and a bullet list of `path [CODE]: message` lines and
 asks for the complete corrected object. Neither builder calls a model, reads the network,
 or throws on odd input.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 3. Golden fixtures and evaluation
 
@@ -156,6 +160,8 @@ figure documents, min/max durations, and the schema-only cases, plus invalid cas
 single-input aggregate, dangling reference, duplicate node ID, duration range, missing
 caption, unknown field, self reference, and unused node. The suite in
 `tests/motion-ai.test.mjs` locks the evaluator and the repair story.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 4. MCP server
 
@@ -225,6 +231,8 @@ const response = handler.handle({
 `createMcpHandler()` is pure and synchronous; it never writes to stdio. `runMcpServer({
 input, output, error })` wraps it with the stdio transport.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 5. Generate → validate → repair → export
 
 The M1 story is a closed loop, not a single prompt:
@@ -249,6 +257,8 @@ The worked example lives in `examples/explanation-layer/`:
 ```sh
 node examples/explanation-layer/build.mjs
 ```
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 6. Guarantees and limits
 

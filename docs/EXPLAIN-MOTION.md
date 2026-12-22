@@ -53,6 +53,8 @@ asset copy runs. The figure markup stays in the output as plain HTML.
 The runtime assets are addressed from the site root (`/assets/...`). Sites
 deployed under a sub-path are not currently supported by this runtime.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## Markup contract
 
 A motion figure is an ordinary HTML container. The container carries the
@@ -137,6 +139,8 @@ The default markup classes used by `src/runtime/explain-motion.css` are
 `kx-node--target`, `kx-node-title`, `kx-node-note`, `kx-caption`, and
 are conventions, not required by validation; layout geometry
 comes from the actual rendered boxes.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## Runtime behaviour
 
@@ -234,6 +238,8 @@ window.KinexMotion = {
 When a reference cannot be resolved, its entry may have `node: null`. `ok` is
 `true` only when `errors` is empty.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## Accessibility
 
 - Keep a visible `<figcaption>` that explains the relationship in words. The
@@ -244,6 +250,8 @@ When a reference cannot be resolved, its entry may have `node: null`. `ok` is
   static HTML.
 - Do not rely on colour alone in node content; label source, inputs, and
   targets explicitly.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## Validation and `kinex check`
 
@@ -292,6 +300,8 @@ leaves the markup in the output but bypasses runtime and validation.
 array of English error strings (empty when valid). Escaped HTML examples in
 code blocks are not treated as markup.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## Styling and theming
 
 `explain-motion.css` consumes the shared tokens from `/design/tokens.css` and
@@ -305,6 +315,8 @@ styles; it includes its own base figure layout and the `.kx-stage` overlay
 rules. Themes can restyle `.kx-motion` and `.kx-node` classes without changing
 the runtime, as long as the figure remains a positioned container and the
 overlay geometry still matches the rendered boxes.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## Not included
 

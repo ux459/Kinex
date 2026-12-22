@@ -26,6 +26,8 @@ deterministic exporters emit readable, offline artifacts.
 - **Host boundary**: `src/motion/**` imports no Kinex kernel/site code. Only the
   exporters read the existing browser runtime/CSS files for inlining.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 2. Document model
 
 All text in the model is plain text. It is escaped on output, never interpreted as
@@ -115,6 +117,8 @@ Source-level codes (outside model validation): `E_INVALID_JSON`, `E_NO_KX_BLOCK`
 `E_INVALID_HTML`, `E_NESTED_FIGURE`, `E_UNSUPPORTED_FORMAT`. Markdown fence errors
 use `/fences/<index>/...` paths, HTML import errors use `/figures/<index>/...`.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 3. Markdown ```kx blocks
 
 - A fenced block is recognized when its opening line matches `` /^```kx\s*$/ `` and the
@@ -129,6 +133,8 @@ use `/fences/<index>/...` paths, HTML import errors use `/figures/<index>/...`.
   (never silently drop or partially rewrite a figure).
 - No ` ```kx ` block → `ok: false`, code `E_NO_KX_BLOCK` at `/`. Non-string input is
   `E_TYPE` at `/`. Markdown limits: 1 MB input; a block document follows §2 limits.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 4. Canonical HTML and runtime compatibility
 
@@ -169,6 +175,8 @@ Additional rules:
 - References resolve by `id` within the top-level figure; no `[data-kx]` nesting is
   emitted. Existing `/assets/kinex.js` + `/assets/explain-motion.css` must accept the
   fragment unchanged (covered by a happy-dom runtime test).
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 5. Exports (offline, deterministic)
 
@@ -226,6 +234,8 @@ writes files; the CLI handles `--out`.
   override page tokens outside the root. Multiple snippets are safe (runtime uses a
   WeakSet guard); no JS still reads as document content.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 6. AI / Agent interface
 
 - **JSON Schema 2020-12**: `src/motion/ai/schema/motion-spec.schema.json` describes the
@@ -271,6 +281,8 @@ writes files; the CLI handles `--out`.
   `evaluateFixtures`/`createMcpHandler` re-exported. `src/motion/cli.js` exports
   `runCli(argv, io)` for tests.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 7. Module layout and boundaries
 
 ```
@@ -306,6 +318,8 @@ HTML import reads `.kx-node-title` / `.kx-node-note` (or legacy `.kx-node-meta`)
 text, collapses runs that contain line breaks, and preserves inline internal whitespace
 so canonical HTML round-trips exactly.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 8. Security and accessibility baseline
 
 - **No raw HTML**: spec fields are plain text; all HTML/XML output escapes by
@@ -324,6 +338,8 @@ so canonical HTML round-trips exactly.
   reduced-motion media queries disable animation for both the interactive runtime and
   the SVG; no-JS readers still get all node text and captions. Playback is triggered automatically on intersection; no replay button is
   inserted.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 9. Killer demo and deliverable set
 
@@ -351,6 +367,8 @@ self-contained gallery linking only local files and generated from the same spec
 The README of the example directory explains regeneration commands. Each artifact
 opens offline; each figure's caption gives the 10-second takeaway.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 10. Acceptance and verification matrix
 
 | Area | Checks |
@@ -370,6 +388,8 @@ all project files and docs are English; user-facing replies are Chinese; `docs/w
 is Chinese. Any scope or interface change is recorded in the task board/decisions and
 re-reviewed. For M1, `caption` remains optional in the core model (legacy import
 compatibility) but required in the AI schema and all demo fixtures.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 11. Versioning, extension, and rollback
 
