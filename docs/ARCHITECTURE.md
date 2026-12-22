@@ -20,6 +20,8 @@
 | Example article | *The Cache Stampede* lives in the example site; the README references it |
 | First milestone | Documentation first, then code |
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 1. Positioning
 
 **Kinex is a static-first site builder with its own new theme, new UI, and design system. Its capabilities are positioned as a stronger WordPress-class tool.**
@@ -33,6 +35,8 @@
 | Design | Every theme does its own thing | Shared design system (tokens + components) |
 | Feature organization | Core + hooks + plugins | **Everything is a plugin**: a very thin kernel, all else is atomic plugins |
 | Explanatory motion | External plugin | A built-in design-system plugin (three primitives + contract validation) |
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 2. Architecture Overview: Microkernel + Atomic Plugins
 
@@ -69,6 +73,8 @@
    dev-server / command-build / command-theme / …
    design-tokens / explain-motion
 ```
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 3. Plugin Model (proposal)
 
@@ -151,6 +157,8 @@ plugins:ready
 
 `kinex check` runs the registry, content loading, Markdown rendering, and page rendering in memory, then asks enabled `check` validators for findings. It does not run build hooks, clear `dist/`, or write files.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 4. Site Project
 
 ```
@@ -189,6 +197,8 @@ my-site/
 - `settings` overrides only the settings declared by the active theme's `theme.json`
 - Optional `i18n` names a non-empty `locales` list and a `defaultLocale`. Locale codes are unique; prefixes default to `""` for the default locale and `/<code>` for the others. Each locale may override `title`, `description`, `settings` (theme-declared keys only), and the archive/404 text in `messages`. Menu entries may supply localized `labels`. Rendering produces one route per locale for the home, archive, 404, and each translated post or page.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 5. Content and Markdown
 
 - Posts live at `content/posts/<slug>.md`; pages at `content/pages/<slug>.md`
@@ -199,6 +209,8 @@ my-site/
   (raw HTML is passed through with `allowDangerousHtml` so explanatory-motion figures survive; source content is trusted, not user input)
 - HTML sanitizing, heading anchors, syntax highlighting, etc. are optional `content-transform` plugins, added later
 - Routing: posts at `/posts/<slug>/`, pages at `/<slug>/`, lists at `/` and `/posts/`; tags and archives come later
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 6. Theme System
 
@@ -269,6 +281,8 @@ The theme loader reads optional interface dictionaries from `themes/<id>/locales
 - A theme `tokens.css` is copied to `/assets/theme-tokens.css` and loaded after `/design/tokens.css`; themes that override tokens also declare their own `prefers-color-scheme: dark` values
 - A theme marketplace / remote source is out of scope for v1
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 7. Design System
 
 Four layers, maintained both as documentation and as executable files (`design-default` plugin / `tokens.css`):
@@ -289,6 +303,8 @@ A layout that merely *looks* right at one width is not responsive, and the failu
 3. **Touch targets stay hittable.** Under `@media (pointer: coarse)`, `button`, `.nav-cta`, `.menu-toggle`, and `a[role="button"]` get `min-height: 2.75rem` (44px, the smallest size a finger hits reliably).
 
 The block also sets `scroll-behavior: auto` and collapses animation and transition durations under `prefers-reduced-motion`. Because these rules ship with the design plugin, a theme that tries to widen the page or shrink the header simply loses — and replacing `design-default` is an explicit opt-out, not an accident.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 8. Explanatory Motion Component (legacy seed kept)
 
@@ -313,6 +329,8 @@ The site-side component above stays as the browser contract. The KX-M1 layer add
 - Demo and AI repair story in `examples/explanation-layer/`, regenerated through the real CLI by `build.mjs`.
 
 Contracts: `docs/MOTION-LAYER.md` (model, validation, exports) and `docs/MOTION-AI.md` (AI interface). Tests: `tests/motion-*.test.mjs` and `tests/motion-ai.test.mjs`.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 8.2 Site chrome runtime (`motion-director`)
 
@@ -350,6 +368,8 @@ Three real bugs in the site chrome, each fixed at the source rather than patched
 2. **Blank content after a page transition.** The hero container was controlled by two independent `opacity` owners: the entrance animation under `html.is-entering` and the scroll-reveal system. When `is-entering` was removed, the reveal rule's `opacity: 0` took over and the content stayed invisible until the reader scrolled. The fix is one owner per element — the hero shells are excluded from the reveal selector — plus two safety nets: anything already on screen at start is revealed on the next frame, and a 2.6s watchdog reveals everything still hidden if the observer never reports.
 3. **Width imbalance.** Folded into the responsive safeguards: a flex row that shrinks past its content and a document that can be scrolled sideways are the same class of failure, so both are now blocked at the engine level instead of per theme.
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 9. Dependency Policy and Choices
 
 **Policy**: the generator/CLI side may use mature dependencies freely to gain development speed and correctness; **generated site output has zero runtime dependencies** (unless a theme explicitly ships optional JS). Before implementing, verify the latest APIs and versions of the chosen libraries via Context7.
@@ -367,6 +387,8 @@ Three real bugs in the site chrome, each fixed at the source rather than patched
 | Testing | Node built-in test runner (`node --test`) + `happy-dom` (dev dependency) for browser-runtime tests |
 
 All of these are encapsulated inside their atomic plugins; authors and sites never see them.
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 10. Build Pipeline
 
@@ -388,6 +410,8 @@ kinex build
 - `build`: full generation; output can be dropped directly onto GitHub Pages, object storage, or Nginx
 - `check`: renders the same pages in memory without writing `dist/`, runs enabled `check` validators, reports every finding as `page: message`, and exits 1 if any are found. With no check validators enabled it reports `Checked N pages: no check validators enabled.` and exits 0
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 11. CLI
 
 - Install: `npm i -g kinex` once published; during development `npm link` or `npm install -g .` from the repository root. The name `kinex` is available on the public npm registry (verified 2026-12-20).
@@ -396,6 +420,8 @@ kinex build
 - `serve` and `dev` are separate contracts (`preview-server` vs `server`): `dev` rebuilds and watches, `serve` answers from an existing `dist/` with production caching semantics (conditional requests, immutable assets, Range). The console mounts on the same server through the `serve:request` hook and only answers on loopback.
 - The standalone `kinex-motion` CLI needs no `site.json` and exposes `validate`, `compile`, `export --format html|svg|embed`, `eval`, `schema`, `prompt`, and `mcp`.
 - Invocation flow: search upward from the current directory for `site.json` → load the kernel → load the official atomic plugin set + site plugins → run the matching command plugin
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 12. Milestones
 
@@ -414,6 +440,8 @@ kinex build
 
 **Later candidates (not in this round)**: third-party plugin marketplace / remote install, remote sources for `plugin add`, site search, image processing, comments, online admin, database, deploy adapters. (RSS feeds, sitemaps, and `robots.txt` were candidates until v0.1.5 shipped them as `site-feeds`; a local console was a candidate until v0.1.4/v0.1.5 shipped it as a loopback-only build tool.)
 
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
+
 ## 13. Explicitly Out of Scope (v1)
 
 - Database, hosted admin, accounts/permissions, comments, e-commerce. The local console is a loopback-only build tool with no login and no client JavaScript, not a hosted admin panel
@@ -422,6 +450,8 @@ kinex build
 - Search, image processing, automatic language negotiation, machine translation
 - A standalone CLI or protocol file for the legacy seed demo
 - The other three primitives (branch / cycle / hierarchy)
+
+<p align="center"><img src="assets/k-divider.svg" width="720" height="40" alt=""></p>
 
 ## 14. Open Items
 

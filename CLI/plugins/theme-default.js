@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { KinexError } from "../errors.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const builtinThemesDir = path.resolve(here, "../../themes");
+const builtinThemesDir = path.resolve(here, "../../Theme");
 const REQUIRED_LAYOUTS = ["base", "index", "archive", "post", "page", "404"];
 
 export function parseCssTokens(css) {
