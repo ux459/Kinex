@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const designDir = path.resolve(here, "../../design/default");
+const designDir = path.resolve(here, "../../Theme/Website/src/styles");
 
 export default {
   id: "design-default",

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { KinexError } from "../errors.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const builtinThemesDir = path.resolve(here, "../../themes");
+const builtinThemesDir = path.resolve(here, "../../Theme");
 
 /**
  * Lists every theme the engine can activate: installed ones under
