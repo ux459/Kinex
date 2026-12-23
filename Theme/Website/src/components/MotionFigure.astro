@@ -1,0 +1,109 @@
+---
+/**
+ * Renders one canonical explanatory-motion figure (cause / flow / aggregate).
+ * The markup is the contract consumed by Theme/Website/src/runtime/kinex.js;
+ * see docs/EXPLAIN-MOTION.md for attribute semantics.
+ */
+interface NodeDef {
+  id: string;
+  title: string;
+  note?: string;
+}
+
+interface Props {
+  primitive: "cause" | "flow" | "aggregate";
+  nodes: NodeDef[];
+  from?: string;
+  to?: string;
+  via?: string[];
+  inputs?: string[];
+  target?: string;
+  duration?: number;
+  caption?: string;
+  class?: string;
+}
+
+const {
+  primitive,
+  nodes,
+  from = "",
+  to = "",
+  via = [],
+  inputs = [],
+  target = "",
+  duration = 1200,
+  caption,
+  class: className = "",
+} = Astro.props;
+
+function findNode(id: string): NodeDef {
+  const node = nodes.find((candidate) => candidate.id === id);
+  if (!node) throw new Error(`MotionFigure ${primitive}: unknown node id "${id}"`);
+  return node;
+}
+
+const source = primitive === "aggregate" ? null : findNode(from);
+const destination = primitive === "aggregate" ? findNode(target) : findNode(to);
+const viaNodes = primitive === "flow" ? via.map(findNode) : [];
+const inputNodes = primitive === "aggregate" ? inputs.map(findNode) : [];
+
+const motionAttrs: Record<string, string | number> = {
+  "data-kx": primitive,
+  "data-kx-duration": duration,
+};
+if (primitive === "aggregate") {
+  motionAttrs["data-kx-inputs"] = inputs.join(",");
+  motionAttrs["data-kx-target"] = target;
+} else {
+  motionAttrs["data-kx-from"] = from;
+  motionAttrs["data-kx-to"] = to;
+  if (via.length > 0) motionAttrs["data-kx-via"] = via.join(",");
+}
+---
+
+<figure
+  class:list={["kx-motion", `kx-motion--${primitive}`, className]}
+  {...motionAttrs}
+>
+  {
+    primitive === "aggregate" ? (
+      <div class="kx-motion-stage kx-motion-stage--aggregate">
+        <div class="kx-inputs">
+          {inputNodes.map((node) => (
+            <div class="kx-node kx-node--input" id={node.id}>
+              <span class="kx-node-title">{node.title}</span>
+              {node.note && <span class="kx-node-note">{node.note}</span>}
+            </div>
+          ))}
+        </div>
+        <span class="kx-node-arrow" aria-hidden="true">→</span>
+        <div class="kx-node kx-node--target" id={destination.id}>
+          <span class="kx-node-title">{destination.title}</span>
+          {destination.note && <span class="kx-node-note">{destination.note}</span>}
+        </div>
+      </div>
+    ) : (
+      <div class="kx-motion-stage">
+        <div class="kx-node kx-node--source" id={source?.id}>
+          <span class="kx-node-title">{source?.title}</span>
+          {source?.note && <span class="kx-node-note">{source.note}</span>}
+        </div>
+        {viaNodes.map((node) => (
+          <>
+            <span class="kx-node-arrow" aria-hidden="true">→</span>
+            <div class="kx-node kx-node--via" id={node.id}>
+              <span class="kx-node-title">{node.title}</span>
+              {node.note && <span class="kx-node-note">{node.note}</span>}
+            </div>
+          </>
+        ))}
+        <span class="kx-node-arrow" aria-hidden="true">→</span>
+        <div class="kx-node kx-node--target" id={destination.id}>
+          <span class="kx-node-title">{destination.title}</span>
+          {destination.note && <span class="kx-node-note">{destination.note}</span>}
+        </div>
+      </div>
+    )
+  }
+  {caption && <figcaption class="kx-caption">{caption}</figcaption>}
+</figure>

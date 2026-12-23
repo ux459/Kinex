@@ -1,0 +1,210 @@
+---
+import Base from "../../layouts/Base.astro";
+import MotionFigure from "../../components/MotionFigure.astro";
+import SectionGlyph from "../../components/SectionGlyph.astro";
+import { href, NPM_URL, REPO_URL } from "../../data/site";
+
+const features = [
+  {
+    glyph: "spark" as const,
+    title: "Explanatory motion",
+    body: "Cause, flow, and aggregate primitives described with plain HTML attributes and played by a zero-dependency runtime.",
+    href: href("en", "motion"),
+    link: "See motion",
+  },
+  {
+    glyph: "layer" as const,
+    title: "Replaceable kernel",
+    body: "A site is site.json, Markdown, themes, and plugins. The kernel only loads and dispatches; everything else is an atomic plugin.",
+    href: href("en", "docs"),
+    link: "Read the docs",
+  },
+  {
+    glyph: "tool" as const,
+    title: "Astro for the website",
+    body: "The official theme is a real Astro project built with kinex website build. The kernel no longer has to bend around a webpage.",
+    href: href("en", "docs") + "#modes",
+    link: "Two build modes",
+  },
+  {
+    glyph: "link" as const,
+    title: "Motion without a site",
+    body: "kinex-motion validates, compiles, and exports HTML or SVG on its own, and can hand repairs to an AI agent over MCP.",
+    href: href("en", "docs") + "#motion",
+    link: "Motion contract",
+  },
+];
+---
+
+<Base
+  locale="en"
+  page="home"
+  title="Kinex — sites and an explanatory motion engine that show their work"
+  description="Kinex 0.1.8: a standalone static site kernel and explanatory motion engine, with the official Astro website built separately."
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">KINEX 0.1.8 · SITE KERNEL + EXPLANATORY MOTION</p>
+        <h1>Sites and motion<br />that show their work.</h1>
+        <p class="lead">
+          Not content squeezed into a template, but the mechanism made visible. Kinex gives you a
+          replaceable site kernel, three motion primitives with real semantics, and a command-line
+          engine that works on its own.
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" href={href("en", "docs")}>Get started</a>
+          <a class="btn" href={href("en", "motion")}>Explore motion</a>
+          <a class="btn btn--ghost" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
+        <div class="install-line">
+          <span class="install-label">Install</span>
+          <code>npm install kinex</code>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <MotionFigure
+          primitive="cause"
+          from="home-hero-trigger"
+          to="home-hero-result"
+          duration={1100}
+          nodes={[
+            { id: "home-hero-trigger", title: "One scroll", note: "trigger" },
+            { id: "home-hero-result", title: "One explanation", note: "landing" },
+          ]}
+          caption="Cause: a trigger travels along a path and lands on its target with a pulse."
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Capabilities</p>
+        <h2>Four things, each independent.</h2>
+        <p class="section-lead">
+          Sites, themes, motion, and the website build no longer share one fate. Use whichever
+          piece you need.
+        </p>
+      </div>
+      <div class="feature-grid">
+        {
+          features.map((feature) => (
+            <article class="feature-card">
+              <SectionGlyph variant={feature.glyph} size={44} />
+              <h3>{feature.title}</h3>
+              <p>{feature.body}</p>
+              <a class="text-link" href={feature.href}>{feature.link} →</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container motion-preview">
+      <div class="section-head">
+        <p class="eyebrow">Motion primitives</p>
+        <h2>Every animation stands for a real relationship.</h2>
+        <p class="section-lead">
+          Cause, flow, aggregate. The two figures below are running in this page: no screenshots,
+          no video.
+        </p>
+      </div>
+      <div class="motion-preview-grid">
+        <MotionFigure
+          primitive="flow"
+          from="home-flow-build"
+          via={["home-flow-inject", "home-flow-static"]}
+          to="home-flow-browser"
+          duration={1400}
+          nodes={[
+            { id: "home-flow-build", title: "Build", note: "Astro / kernel" },
+            { id: "home-flow-inject", title: "Inject", note: "runtime + styles" },
+            { id: "home-flow-static", title: "Static output", note: "HTML / CSS / JS" },
+            { id: "home-flow-browser", title: "Browser", note: "plays on demand" },
+          ]}
+          caption="Flow: a marker follows measured geometry through intermediate nodes."
+        />
+        <MotionFigure
+          primitive="aggregate"
+          inputs={["home-agg-markup", "home-agg-runtime", "home-agg-css"]}
+          target="home-agg-motion"
+          duration={1300}
+          nodes={[
+            { id: "home-agg-markup", title: "data-kx markup", note: "Markup" },
+            { id: "home-agg-runtime", title: "kinex.js", note: "Runtime" },
+            { id: "home-agg-css", title: "Motion styles", note: "CSS" },
+            { id: "home-agg-motion", title: "Readable motion", note: "Result" },
+          ]}
+          caption="Aggregate: staggered inputs converge into one composed result."
+        />
+      </div>
+      <div class="actions actions--center">
+        <a class="btn" href={href("en", "motion")}>Open the motion page</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Docs</p>
+        <h2>Start with one command.</h2>
+      </div>
+      <div class="doc-grid">
+        <a class="doc-card" href={href("en", "docs")}>
+          <span class="doc-card-kicker">Quick start</span>
+          <h3>Install, site mode, and website mode</h3>
+          <p>kinex build for site.json projects; kinex website build for the official Astro theme.</p>
+          <span class="text-link">Read docs →</span>
+        </a>
+        <a class="doc-card" href={`${href("en", "docs")}#motion`}>
+          <span class="doc-card-kicker">Reference</span>
+          <h3>The explanatory motion contract</h3>
+          <p>Three primitives, the attribute table, valid markup, and how a page loads the runtime.</p>
+          <span class="text-link">View contract →</span>
+        </a>
+        <a class="doc-card" href={href("en", "docs") + "#cli"}>
+          <span class="doc-card-kicker">CLI</span>
+          <h3>Commands and exit codes</h3>
+          <p>The complete list of kinex, kinex-motion, and kernel site commands.</p>
+          <span class="text-link">View commands →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container release">
+      <div>
+        <p class="eyebrow">Release 0.1.8</p>
+        <h2>What this release fixes.</h2>
+      </div>
+      <ul class="release-list">
+        <li><strong>The kernel is back.</strong> kinex build / dev / serve / check / theme / plugin use the site kernel again; only the website build needs Astro.</li>
+        <li><strong>Motion stands alone.</strong> kinex motion and kinex-motion need no site folder; the injection plugins now resolve their runtime path.</li>
+        <li><strong>A multi-page website.</strong> Home, docs, and motion in Chinese and English, with a footer and repository / npm links.</li>
+        <li><strong>Motion actually ships.</strong> The layout loads kinex.js and explain-motion.css, and the pages contain valid data-kx figures.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>Ready to show the process?</h2>
+        <p>Read the docs for five minutes, or add a motion figure right away.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--primary" href={href("en", "docs")}>Read the docs</a>
+        <a class="btn" href={NPM_URL} target="_blank" rel="noopener noreferrer">npm</a>
+      </div>
+    </div>
+  </section>
+</Base>

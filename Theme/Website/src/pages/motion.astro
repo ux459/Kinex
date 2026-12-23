@@ -1,0 +1,208 @@
+---
+import Base from "../layouts/Base.astro";
+import MotionFigure from "../components/MotionFigure.astro";
+import { href } from "../data/site";
+
+const rail = [
+  { href: "#story-cause", label: "因果" },
+  { href: "#story-flow", label: "流转" },
+  { href: "#story-aggregate", label: "汇聚" },
+  { href: "#story-ship", label: "上线" },
+];
+---
+
+<Base
+  locale="zh"
+  page="motion"
+  title="解释动效 — Kinex"
+  description="Kinex 解释动效：cause、flow、aggregate 三种原语，用普通 HTML 描述关系，零依赖运行。"
+  snap
+  rail={rail}
+>
+  <header class="page-header">
+    <div class="container narrow">
+      <p class="eyebrow">解释动效</p>
+      <h1>让关系自己动起来。</h1>
+      <p class="lead">
+        不需要时间线编辑器，不需要视频。写一段带 <code>data-kx</code> 属性的普通 HTML，
+        Kinex 的运行时就会在元素进入视口时解释来源、路径与汇聚。
+      </p>
+      <p class="hint">
+        向下滚动会进入分节叙事，每次手势只前进一屏；按 <kbd>Esc</kbd> 随时退出。
+      </p>
+    </div>
+  </header>
+
+  <section class="snap-section" id="story-cause" data-kx-section>
+    <div class="snap-section-inner">
+      <p class="eyebrow">01 / 因果 · cause</p>
+      <h2 class="section-title">一次过期，为何引来一场雪崩？</h2>
+      <p class="section-lead">
+        cause 只解释一条关系：从来源到目标。拖动与示意的重点是「一个事件如何抵达结果」，
+        而不是让页面看起来很忙。
+      </p>
+      <MotionFigure
+        primitive="cause"
+        from="story-cause-expire"
+        to="story-cause-miss"
+        duration={1200}
+        nodes={[
+          { id: "story-cause-expire", title: "一个热点键过期", note: "缓存里失效" },
+          { id: "story-cause-miss", title: "十万次并发回源", note: "同时抵达数据库" },
+        ]}
+        caption="Cause：一次失效沿路径抵达目标，扩散环标出结果。"
+      />
+    </div>
+  </section>
+
+  <section class="snap-section" id="story-flow" data-kx-section>
+    <div class="snap-section-inner">
+      <p class="eyebrow">02 / 流转 · flow</p>
+      <h2 class="section-title">请求究竟穿过了哪几层？</h2>
+      <p class="section-lead">
+        flow 描述经过。中间节点按顺序连成一条真实路径，光点沿着测得的几何位置前进，
+        而不是在固定坐标上做动画。
+      </p>
+      <MotionFigure
+        primitive="flow"
+        from="story-flow-request"
+        via={["story-flow-cache", "story-flow-origin"]}
+        to="story-flow-store"
+        duration={1400}
+        nodes={[
+          { id: "story-flow-request", title: "请求", note: "edge" },
+          { id: "story-flow-cache", title: "缓存查询", note: "命中 / 未命中" },
+          { id: "story-flow-origin", title: "回源服务", note: "鉴权与查询" },
+          { id: "story-flow-store", title: "写回缓存", note: "带 TTL" },
+        ]}
+        caption="Flow：标记沿节点中心连接成的折线，依次经过每一个中间节点。"
+      />
+    </div>
+  </section>
+
+  <section class="snap-section" id="story-aggregate" data-kx-section>
+    <div class="snap-section-inner">
+      <p class="eyebrow">03 / 汇聚 · aggregate</p>
+      <h2 class="section-title">三路信号如何汇成一个结论？</h2>
+      <p class="section-lead">
+        aggregate 解释多个输入怎样合成一个结果。每路输入各有一条轨道，错峰出发，
+        最终共同点亮目标节点。
+      </p>
+      <MotionFigure
+        primitive="aggregate"
+        inputs={["story-agg-markup", "story-agg-runtime", "story-agg-css"]}
+        target="story-agg-conclusion"
+        duration={1300}
+        nodes={[
+          { id: "story-agg-markup", title: "HTML 标记", note: "data-kx-*" },
+          { id: "story-agg-runtime", title: "kinex.js", note: "校验与播放" },
+          { id: "story-agg-css", title: "样式", note: "版式与轨道" },
+          { id: "story-agg-conclusion", title: "一段可读的解释", note: "结果" },
+        ]}
+        caption="Aggregate：多路输入共同指向一个结果，目标只在最后被点亮。"
+      />
+    </div>
+  </section>
+
+  <section class="snap-section" id="story-ship" data-kx-section>
+    <div class="snap-section-inner">
+      <p class="eyebrow">04 / 上线 · ship</p>
+      <h2 class="section-title">它如何在浏览器里运行？</h2>
+      <p class="section-lead">
+        站点模式下，内核的 explain-motion 插件检测到 <code>data-kx</code> 后注入运行时与样式；
+        Astro 官网则在布局里直接引入同一套文件。运行时按需播放，支持减少动效偏好。
+      </p>
+      <MotionFigure
+        primitive="flow"
+        from="story-flow-markup"
+        via={["story-flow-runtime"]}
+        to="story-flow-browser"
+        duration={1300}
+        nodes={[
+          { id: "story-flow-markup", title: "页面标记", note: "静态 HTML" },
+          { id: "story-flow-runtime", title: "kinex.js", note: "自动 init" },
+          { id: "story-flow-browser", title: "IntersectionObserver", note: "进入视口播放" },
+        ]}
+        caption="Flow：从静态标记到运行时，再到进入视口时的按需播放。"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container motion-docs">
+      <div class="section-head">
+        <p class="eyebrow">标记协议</p>
+        <h2>关系写成属性，样式留给主题。</h2>
+        <p class="section-lead">
+          下面这段 HTML 就能生成上面的 cause 图。容器声明原语和引用 id，其余都是普通元素。
+        </p>
+      </div>
+      <div class="motion-docs-grid">
+        <pre class="code"><code>&lt;figure class="kx-motion kx-motion--cause"
+        data-kx="cause"
+        data-kx-from="kx-expire"
+        data-kx-to="kx-miss"
+        data-kx-duration="1200"&gt;
+  &lt;div class="kx-motion-stage"&gt;
+    &lt;div class="kx-node kx-node--source" id="kx-expire"&gt;
+      &lt;span class="kx-node-title"&gt;One hot key expires&lt;/span&gt;
+      &lt;span class="kx-node-note"&gt;The cached value is gone&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="kx-node kx-node--target" id="kx-miss"&gt;
+      &lt;span class="kx-node-title"&gt;100,000 misses&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;figcaption class="kx-caption"&gt;Cause: one expiry, many misses.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+        <div class="prose">
+          <h3>属性</h3>
+          <table class="command-table">
+            <thead>
+              <tr><th>属性</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>data-kx</code></td><td><code>cause</code> / <code>flow</code> / <code>aggregate</code></td></tr>
+              <tr><td><code>data-kx-from</code></td><td>cause、flow 的来源 id</td></tr>
+              <tr><td><code>data-kx-to</code></td><td>cause、flow 的目标 id</td></tr>
+              <tr><td><code>data-kx-via</code></td><td>flow 的可选中间节点，逗号分隔</td></tr>
+              <tr><td><code>data-kx-inputs</code></td><td>aggregate 的至少两个输入 id</td></tr>
+              <tr><td><code>data-kx-target</code></td><td>aggregate 的结果 id</td></tr>
+              <tr><td><code>data-kx-duration</code></td><td>100–10000 毫秒，默认 1100</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">运行时 API</p>
+        <h2>需要自己控制播放时。</h2>
+      </div>
+      <div class="api-grid">
+        <div class="api-card">
+          <code>KinexMotion.init(root)</code>
+          <p>校验并初始化指定范围内的所有 <code>[data-kx]</code> 图；页面加载时自动调用。</p>
+        </div>
+        <div class="api-card">
+          <code>KinexMotion.play(element)</code>
+          <p>手动播放一个合法图。别名 <code>replay</code>；非法图不会播放。</p>
+        </div>
+        <div class="api-card">
+          <code>KinexMotion.inspect(container)</code>
+          <p>只校验一个图容器、不播放，返回 <code>&#123; ok, primitive, errors &#125;</code>，适合调试或测试。</p>
+        </div>
+        <div class="api-card">
+          <code>KinexMotion.primitives</code>
+          <p>当前支持的三种原语与默认时长，便于构建工具和插件读取。</p>
+        </div>
+      </div>
+      <div class="actions actions--center">
+        <a class="btn" href={href("zh", "docs") + "#motion"}>阅读完整协议</a>
+      </div>
+    </div>
+  </section>
+</Base>
