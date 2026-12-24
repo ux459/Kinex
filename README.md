@@ -36,7 +36,7 @@ verification uses actual builds rather than fixtures.
 | Milestone | Scope | State |
 | --- | --- | --- |
 | P0 | bootstrapper, plugin runtime, SDK, CLI | done |
-| P1 | schema, tenant isolation, config bus | schema in place, MySQL driver pending |
+| P1 | schema, tenant isolation, config bus, MySQL driver | done |
 | P2 | build plans, artifacts, Astro driver, build gates | done |
 | P3 | plugin-driven routing and rendering | not started |
 | P4 | admin, auth, build queue, webhook | not started |
@@ -49,8 +49,8 @@ presets in the plugin graph so the graph can be validated against them.
 
 ## Quick start
 
-Requirements: Node.js >= 22.23.4, pnpm 11. MySQL is only needed once the data
-driver lands.
+Requirements: Node.js >= 22.23.4, pnpm 11, MySQL 8 or MariaDB 10.11 for `kinex db`
+and for builds that record a real `configVersion`.
 
 ```bash
 pnpm install
@@ -64,7 +64,8 @@ node packages/cli/src/bin.ts db           # schema checks; `db sql` prints DDL
 
 `pnpm build` is wired to `kinex build`; `pnpm kinex` forwards to the CLI.
 
-Environment: `KINEX_TENANTS=default,staging` selects tenants for `--all` builds.
+Environment: `KINEX_TENANTS=default,staging` selects tenants for `--all` builds;
+`KINEX_DATABASE_URL` overrides the local `mysql://kinex:***@127.0.0.1:3306/kinex`.
 
 ## Repository layout
 

@@ -3,7 +3,19 @@ import path from "node:path";
 import { boot } from "../../bootstrapper/src/index.ts";
 import { createBuildPlans, scanDirectAstroBuilds, writeBuildManifest } from "../../build/src/index.ts";
 import { runAstroBuild } from "../../astro-driver/src/index.ts";
-import { assertTenantColumns, schemaSql, tables } from "../../db/src/index.ts";
+import {
+	assertTenantColumns,
+	createDbHandle,
+	DEFAULT_TENANT_ID,
+	databaseUrl,
+	listConfig,
+	migrationStatus,
+	readConfigVersion,
+	resolveTenant,
+	runMigrations,
+	schemaSql,
+	seedDefaultTenant,
+} from "../../db/src/index.ts";
 import type { KinexRuntime } from "../../runtime/src/start.ts";
 
 const args = process.argv.slice(2);
@@ -78,18 +90,40 @@ async function main(): Promise<number> {
 			}
 			const selected = tenantArg ? [tenantArg] : (tenants ?? ["default"]);
 
-			const plans = createBuildPlans({
-				rootDir,
-				graph: runtime.graph,
-				kinexVersion: runtime.kinexVersion,
-				tenants: selected,
-				mode,
-			});
+			const configVersions = new Map<string, number>();
+			try {
+				const handle = createDbHandle();
+				try {
+					for (const tenantId of selected) {
+						const resolved = await resolveTenant(handle.pool, tenantId);
+						if (!resolved) {
+							console.error(`未知租户 "${tenantId}"：数据库中没有对应的 id 或 slug`);
+							return 1;
+						}
+						configVersions.set(tenantId, await readConfigVersion(handle.pool, resolved.id));
+					}
+				} finally {
+					await handle.close();
+				}
+			} catch (error) {
+				console.warn(`数据库不可用，configVersion 记为 0：${(error as Error).message}`);
+			}
+
+			const plans = selected.flatMap((tenantId) =>
+				createBuildPlans({
+					rootDir,
+					graph: runtime.graph,
+					kinexVersion: runtime.kinexVersion,
+					tenants: [tenantId],
+					mode,
+					configVersion: configVersions.get(tenantId) ?? 0,
+				}),
+			);
 
 			console.log(`kinex build · ${mode} · ${plans.length} 个租户`);
 			for (const plan of plans) {
 				console.log(
-					`  ${plan.tenantId} -> ${path.relative(rootDir, plan.outDir)}  graph=${plan.manifest.pluginGraphHash}`,
+					`  ${plan.tenantId} -> ${path.relative(rootDir, plan.outDir)}  graph=${plan.manifest.pluginGraphHash}  config=v${plan.manifest.configVersion}`,
 				);
 			}
 
@@ -117,19 +151,56 @@ async function main(): Promise<number> {
 		}
 
 		case "db": {
+			const sub = args[1] ?? "status";
 			const problems = assertTenantColumns();
-			if (args[1] === "sql") {
+			if (sub === "sql") {
 				console.log(schemaSql());
 				return problems.length > 0 ? 1 : 0;
 			}
-			const scoped = tables.filter((table) => table.tenantScoped).length;
-			console.log(`数据表 ${tables.length} 张，其中租户隔离 ${scoped} 张`);
 			if (problems.length > 0) {
 				for (const problem of problems) console.error(`  ${problem}`);
 				return 1;
 			}
-			console.log("tenant 列与索引校验通过。`kinex db sql` 输出 DDL；MySQL 连接与迁移执行待 P1 收尾。");
-			return 0;
+
+			const handle = createDbHandle();
+			try {
+				if (sub === "migrate") {
+					const applied = await runMigrations(handle.pool);
+					console.log(applied.length > 0 ? `已应用迁移：${applied.join(", ")}` : "没有待应用的迁移");
+					return 0;
+				}
+
+				if (sub === "seed") {
+					await runMigrations(handle.pool);
+					await seedDefaultTenant(handle.pool);
+					const rows = await listConfig(handle.pool, DEFAULT_TENANT_ID);
+					console.log(`种子完成：${rows.length} 条配置`);
+					for (const row of rows) {
+						console.log(`  ${row.key} = ${JSON.stringify(row.value)} (v${row.version})`);
+					}
+					return 0;
+				}
+
+				if (sub === "status") {
+					const status = await migrationStatus(handle.pool);
+					const [rows] = await handle.pool.query(
+						"SELECT COUNT(*) AS count FROM information_schema.tables WHERE table_schema = DATABASE()",
+					);
+					const count = (rows as Array<{ count: number }>)[0]?.count ?? 0;
+					console.log(`数据库 ${databaseUrl().replace(/:[^:@/]+@/, ":***@")}`);
+					console.log(`表 ${count} 张；迁移已应用 ${status.applied.length} 个，待应用 ${status.pending.length} 个`);
+					const configs = await listConfig(handle.pool, DEFAULT_TENANT_ID);
+					for (const row of configs) {
+						console.log(`  ${row.key} = ${JSON.stringify(row.value)} (v${row.version})`);
+					}
+					return 0;
+				}
+
+				console.error(`未知 db 子命令：${sub}（可用：sql / migrate / seed / status）`);
+				return 1;
+			} finally {
+				await handle.close();
+			}
 		}
 
 		default: {

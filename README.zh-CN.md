@@ -32,7 +32,7 @@ Kinex 是一个 TypeScript 站点运行时与构建编排器。唯一不是插�
 | 阶段 | 范围 | 状态 |
 | --- | --- | --- |
 | P0 | 引导器、插件运行时、SDK、CLI | 完成 |
-| P1 | 表结构、租户隔离、配置总线 | 表结构就绪，MySQL 驱动待接 |
+| P1 | 表结构、租户隔离、配置总线、MySQL 驱动 | 完成 |
 | P2 | 构建计划、产物 manifest、Astro 驱动、构建闸 | 完成 |
 | P3 | 插件接管路由与渲染 | 未开始 |
 | P4 | 后台、认证、构建队列、Webhook | 未开始 |
@@ -44,7 +44,7 @@ Kinex 是一个 TypeScript 站点运行时与构建编排器。唯一不是插�
 
 ## 快速开始
 
-要求：Node.js >= 22.23.4、pnpm 11。MySQL 在数据驱动接入后才需要。
+要求：Node.js >= 22.23.4、pnpm 11、MySQL 8 / MariaDB 10.11（`kinex db` 与读库构建需要）。
 
 ```bash
 pnpm install
@@ -58,7 +58,8 @@ node packages/cli/src/bin.ts db           # 表结构校验；db sql 输出 DDL
 
 `pnpm build` 已指向 `kinex build`；`pnpm kinex` 转发到 CLI。
 
-环境变量：`KINEX_TENANTS=default,staging` 指定 `--all` 构建的租户。
+环境变量：`KINEX_TENANTS=default,staging` 指定 `--all` 构建的租户；
+`KINEX_DATABASE_URL` 覆盖默认的本地连接串 `mysql://kinex:***@127.0.0.1:3306/kinex`。
 
 ## 目录结构
 

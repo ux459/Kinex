@@ -8,6 +8,7 @@ Kinex starts at 0.1.0; `2.x` and earlier entries are upstream Shirone history, k
 ### 中文
 - 引导器 + 插件运行时 + SDK + CLI，`kinex graph/check/build/serve/db` 可用
 - 13 张表、租户列与索引校验、`TenantStore`、按版本失效的 `ConfigBus`
+- MySQL 实连：`kinex db migrate/seed/status`、Drizzle 查询、`configVersion` 写入产物 manifest
 - 构建计划、插件图哈希、`.kinex/build.json` 产物 manifest
 - Astro 程序化驱动；`astro build` 被三道闸拒绝
 - `theme-shirone` 登记 18 条真实路由、3 个内容类型、3 个动效预设；移除演示插件
@@ -16,6 +17,7 @@ Kinex starts at 0.1.0; `2.x` and earlier entries are upstream Shirone history, k
 ### English
 - Bootstrapper + plugin runtime + SDK + CLI; `kinex graph/check/build/serve/db` work
 - 13 tables, tenant column/index checks, `TenantStore`, version-aware `ConfigBus`
+- Real MySQL: `kinex db migrate/seed/status`, Drizzle reads, `configVersion` recorded in build manifests
 - Build plans, plugin graph hash, `.kinex/build.json` artifact manifest
 - Programmatic Astro driver; direct `astro build` rejected by three gates
 - `theme-shirone` registers 18 real routes, 3 content types, 3 motion presets; demo plugin removed
