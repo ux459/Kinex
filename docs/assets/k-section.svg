@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Kinex 分段装饰图标" fill="none">
-  <rect x="2" y="2" width="44" height="44" rx="12" fill="#0b0b09" stroke="#2b2a24" stroke-width="1.5"/>
-  <path d="M15 12v24M15 25l12-13M16 24l12 12" stroke="#d9f45a" stroke-width="4" stroke-linecap="square"/>
-  <circle cx="35" cy="13" r="3" fill="#d9f45a"/>
-</svg>
