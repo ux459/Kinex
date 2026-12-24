@@ -66,6 +66,13 @@ its real output recorded. Never report a build, test or push that did not happen
 - Upstream: Fuwari (saicaca, MIT) → Shirone (matsuzaka-yuki / LyraVoid, MIT) →
   Kinex (MIT). Keep copyright notices and the upstream chain visible in docs.
 
+## Container persistence
+
+Only `/workspace` survives environment resets. Before any gh/git/database work, run
+`source scripts/kinex-env.sh`. It sets `GH_CONFIG_DIR=/workspace/.kinex/gh`,
+`GIT_CONFIG_GLOBAL=/workspace/.kinex/gitconfig` and defaults `KINEX_DATABASE_URL`.
+Tokens live under `/workspace/.kinex/**` and must never be committed.
+
 ## Commits
 
 Conventional commits: `type(scope): subject` (`feat`, `fix`, `docs`, `refactor`,
