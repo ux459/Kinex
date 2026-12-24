@@ -1,7 +1,27 @@
 # Changelog / 更新日志
 
-Shirone release history, in Chinese and English. Version numbers follow `package.json`.
-Shirone 各版本的主要改动，中英双语。版本号以 `package.json` 为准。
+Kinex 从 0.1.0 开始记录；`2.x` 及更早的条目属于上游 Shirone 的历史，保留用于追溯。
+Kinex starts at 0.1.0; `2.x` and earlier entries are upstream Shirone history, kept for traceability.
+
+## 0.1.0 — 2026-12-24
+
+### 中文
+- 引导器 + 插件运行时 + SDK + CLI，`kinex graph/check/build/serve/db` 可用
+- 13 张表、租户列与索引校验、`TenantStore`、按版本失效的 `ConfigBus`
+- 构建计划、插件图哈希、`.kinex/build.json` 产物 manifest
+- Astro 程序化驱动；`astro build` 被三道闸拒绝
+- `theme-shirone` 登记 18 条真实路由、3 个内容类型、3 个动效预设；移除演示插件
+- SVG：动效标识、两种分段装饰、构建流程演示、12 个图标
+
+### English
+- Bootstrapper + plugin runtime + SDK + CLI; `kinex graph/check/build/serve/db` work
+- 13 tables, tenant column/index checks, `TenantStore`, version-aware `ConfigBus`
+- Build plans, plugin graph hash, `.kinex/build.json` artifact manifest
+- Programmatic Astro driver; direct `astro build` rejected by three gates
+- `theme-shirone` registers 18 real routes, 3 content types, 3 motion presets; demo plugin removed
+- SVG: animated logo, two dividers, pipeline demo, 12 icons
+
+## 上游历史 / Upstream history
 
 ## 2.0.6 — 2026-12-22
 

@@ -2,7 +2,7 @@
 	"name": "kinex",
 	"type": "module",
 	"version": "0.1.0",
-	"description": "An expressive, anime-inspired blog theme built on Material 3 Expressive, Astro 7, and Svelte 5",
+	"description": "A bootstrapper plus an all-plugin runtime for building sites",
 	"license": "MIT",
 	"author": "matsuzaka-yuki",
 	"homepage": "https://shirone.mysqil.com/",
