@@ -1,0 +1,14 @@
+{
+	"name": "@kinex/cli",
+	"version": "0.1.0",
+	"type": "module",
+	"license": "MIT",
+	"bin": {
+		"kinex": "./src/bin.ts"
+	},
+	"dependencies": {
+		"@kinex/bootstrapper": "workspace:*",
+		"@kinex/runtime": "workspace:*",
+		"@kinex/sdk": "workspace:*"
+	}
+}

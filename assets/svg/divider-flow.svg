@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" role="img" aria-label="Kinex section divider flow">
+	<title>Kinex 分段装饰 · flow</title>
+	<defs>
+		<linearGradient id="fl-line" x1="0" y1="0" x2="1" y2="0">
+			<stop offset="0" stop-color="#5eead4" stop-opacity="0"/>
+			<stop offset="0.15" stop-color="#5eead4"/>
+			<stop offset="0.85" stop-color="#a78bfa"/>
+			<stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+		</linearGradient>
+		<style>
+			.fl-dot { animation: fl-pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+			.fl-dot:nth-child(2) { animation-delay: 0.12s; }
+			.fl-dot:nth-child(3) { animation-delay: 0.24s; }
+			.fl-dot:nth-child(4) { animation-delay: 0.36s; }
+			.fl-dot:nth-child(5) { animation-delay: 0.48s; }
+			.fl-dot:nth-child(6) { animation-delay: 0.6s; }
+			.fl-dot:nth-child(7) { animation-delay: 0.72s; }
+			.fl-dot:nth-child(8) { animation-delay: 0.84s; }
+			@keyframes fl-pulse {
+				0%, 100% { opacity: 0.25; transform: scale(0.7); }
+				50% { opacity: 1; transform: scale(1.15); }
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.fl-dot { animation: none; opacity: 0.8; }
+			}
+		</style>
+	</defs>
+	<path d="M60 60 C180 20 300 100 420 60 S660 20 780 60 S1020 100 1140 60" fill="none" stroke="#1e293b" stroke-width="2"/>
+	<path d="M60 60 C180 20 300 100 420 60 S660 20 780 60 S1020 100 1140 60" fill="none" stroke="url(#fl-line)" stroke-width="2" stroke-dasharray="8 14" stroke-linecap="round">
+		<animate attributeName="stroke-dashoffset" from="0" to="-220" dur="8s" repeatCount="indefinite"/>
+	</path>
+	<g fill="#38bdf8">
+		<circle class="fl-dot" cx="210" cy="45" r="3"/>
+		<circle class="fl-dot" cx="360" cy="80" r="3"/>
+		<circle class="fl-dot" cx="510" cy="45" r="3"/>
+		<circle class="fl-dot" cx="660" cy="75" r="3"/>
+		<circle class="fl-dot" cx="810" cy="45" r="3"/>
+		<circle class="fl-dot" cx="960" cy="80" r="3"/>
+		<circle class="fl-dot" cx="1080" cy="50" r="3"/>
+		<circle class="fl-dot" cx="120" cy="55" r="3"/>
+	</g>
+</svg>

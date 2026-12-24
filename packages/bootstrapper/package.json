@@ -1,0 +1,12 @@
+{
+	"name": "@kinex/bootstrapper",
+	"version": "0.1.0",
+	"type": "module",
+	"license": "MIT",
+	"bin": {
+		"kinex-boot": "./src/index.ts"
+	},
+	"exports": {
+		".": "./src/index.ts"
+	}
+}

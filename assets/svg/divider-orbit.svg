@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" role="img" aria-label="Kinex section divider">
+	<title>Kinex 分段装饰 · orbit</title>
+	<defs>
+		<linearGradient id="dv-line" x1="0" y1="0" x2="1" y2="0">
+			<stop offset="0" stop-color="#5eead4" stop-opacity="0"/>
+			<stop offset="0.2" stop-color="#5eead4"/>
+			<stop offset="0.5" stop-color="#38bdf8"/>
+			<stop offset="0.8" stop-color="#a78bfa"/>
+			<stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+		</linearGradient>
+		<path id="dv-track" d="M70 60 H1130"/>
+	</defs>
+	<use href="#dv-track" stroke="#1e293b" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+	<use href="#dv-track" stroke="url(#dv-line)" stroke-width="2" stroke-linecap="round" stroke-dasharray="140 320">
+		<animate attributeName="stroke-dashoffset" from="460" to="0" dur="6s" repeatCount="indefinite"/>
+	</use>
+	<circle r="4" fill="#5eead4">
+		<animateMotion dur="7s" repeatCount="indefinite" path="M70 60 H1130"/>
+	</circle>
+	<circle r="3" fill="#a78bfa">
+		<animateMotion dur="9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M70 60 H1130"/>
+	</circle>
+	<g fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round">
+		<path d="M600 44 v-14 M600 76 v14"/>
+	</g>
+	<circle cx="600" cy="60" r="8" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.5">
+		<animate attributeName="r" values="6;14;6" dur="3s" repeatCount="indefinite"/>
+		<animate attributeName="opacity" values="0.7;0;0.7" dur="3s" repeatCount="indefinite"/>
+	</circle>
+</svg>

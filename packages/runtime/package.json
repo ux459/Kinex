@@ -1,0 +1,13 @@
+{
+	"name": "@kinex/runtime",
+	"version": "0.1.0",
+	"type": "module",
+	"license": "MIT",
+	"exports": {
+		".": "./src/index.ts",
+		"./start": "./src/start.ts"
+	},
+	"dependencies": {
+		"@kinex/sdk": "workspace:*"
+	}
+}
