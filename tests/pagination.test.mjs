@@ -27,7 +27,7 @@ import {
 
 test("static and interactive pagers keep distinct package-mode overrides", () => {
 	const projectRoot = mkdtempSync(
-		join(tmpdir(), "shirone-pagination-overlay-"),
+		join(tmpdir(), "kinex-pagination-overlay-"),
 	);
 	const packageDir = fileURLToPath(
 		new URL("../src/components/molecules/", import.meta.url),

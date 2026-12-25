@@ -165,7 +165,7 @@ export function sitemapNoIndexExclusion(
 	options: { base?: string } = {},
 ): AstroIntegration {
 	return {
-		name: "shirones:sitemap-noindex",
+		name: "kinex:sitemap-noindex",
 		hooks: {
 			"astro:build:done": async ({ dir, pages, logger }) => {
 				try {

@@ -22,7 +22,7 @@ const sourceDir = join(root, ".agents", "skills");
 const packageJson = JSON.parse(
 	readFileSync(join(root, "package.json"), "utf8"),
 );
-const pluginName = "shirone-ai";
+const pluginName = "kinex-ai";
 const pluginVersion = packageJson.version;
 
 function readOption(name) {
@@ -61,26 +61,26 @@ function pluginManifest() {
 	const authorName =
 		typeof packageJson.author === "string"
 			? packageJson.author
-			: (packageJson.author?.name ?? "Shirone contributors");
+			: (packageJson.author?.name ?? "Kinex contributors");
 	return {
 		name: pluginName,
 		version: pluginVersion,
 		description:
-			"Shirone theme skills for AI coding assistants and content workflows.",
+			"Kinex theme skills for AI coding assistants and content workflows.",
 		author: { name: authorName },
 		repository: packageJson.repository?.url,
 		license: packageJson.license,
-		keywords: ["shirone", "astro", "svelte", "blog-theme"],
+		keywords: ["kinex", "astro", "svelte", "blog-theme"],
 		skills: "./skills/",
 		interface: {
-			displayName: "Shirone AI Skills",
-			shortDescription: "Skills for developing and using the Shirone theme.",
+			displayName: "Kinex AI Skills",
+			shortDescription: "Skills for developing and using the Kinex theme.",
 			longDescription:
-				"A single installable bundle containing Shirone developer and user-facing skills.",
-			developerName: "Shirone contributors",
+				"A single installable bundle containing Kinex developer and user-facing skills.",
+			developerName: "Kinex contributors",
 			category: "Productivity",
 			capabilities: ["Write", "Code"],
-			defaultPrompt: ["Help me work with the Shirone theme."],
+			defaultPrompt: ["Help me work with the Kinex theme."],
 		},
 	};
 }
@@ -113,7 +113,7 @@ function preparePlugin(destination, skills, force = false) {
 			realpathSync(resolvedDestination),
 			realpathSync(sourceDir),
 		);
-		const marker = join(resolvedDestination, ".shirone-skills-package");
+		const marker = join(resolvedDestination, ".kinex-skills-package");
 		if (!force && !existsSync(marker)) {
 			throw new Error(
 				`输出目录已存在且不是本工具生成的目录，请更换路径或使用 --force：${resolvedDestination}`,
@@ -124,7 +124,7 @@ function preparePlugin(destination, skills, force = false) {
 	mkdirSync(join(resolvedDestination, ".codex-plugin"), { recursive: true });
 	mkdirSync(join(resolvedDestination, "skills"), { recursive: true });
 	writeFileSync(
-		join(resolvedDestination, ".shirone-skills-package"),
+		join(resolvedDestination, ".kinex-skills-package"),
 		`${pluginName} ${pluginVersion}\n`,
 		"utf8",
 	);
@@ -148,7 +148,7 @@ function createZip(pluginRoot, zipPath) {
 	}
 	mkdirSync(dirname(resolvedZip), { recursive: true });
 	const temporaryDirectory = mkdtempSync(
-		join(dirname(resolvedZip), ".shirone-skills-"),
+		join(dirname(resolvedZip), ".kinex-skills-"),
 	);
 	const temporaryZip = join(temporaryDirectory, "skills.zip");
 	try {

@@ -5,9 +5,9 @@ kinex build · static · 1 个租户
   配置快照：3 个键 / 2 个领域（MySQL）
   内容同步：1 篇（移除 0，跳过 0）
 [2m13:18:39[22m [34m[kinex:routes][39m injected 16 plugin route(s) from kinex.site.ts
-[2m13:18:39[22m [34m[shirones][39m theme repository mode | content: /workspace/kinex/src/content
-[2m13:18:39[22m [34m[shirones][39m [fonts] collected 1833 unique characters
-[2m13:18:39[22m [34m[shirones][39m [fonts] Yozai-Medium: reused cached subset
+[2m13:18:39[22m [34m[kinex][39m theme repository mode | content: /workspace/kinex/src/content
+[2m13:18:39[22m [34m[kinex][39m [fonts] collected 1833 unique characters
+[2m13:18:39[22m [34m[kinex][39m [fonts] Yozai-Medium: reused cached subset
 [moment-thumbnails] Reused thumbnail assets for 15 images.
 [2m13:18:41[22m [34m[vite][39m Re-optimizing dependencies because lockfile has changed
 [2m13:18:42[22m [34m[content][39m Syncing content
@@ -103,7 +103,7 @@ kinex build · static · 1 个租户
 [2m13:18:49[22m [32m✓ Completed in 5ms.
 [39m
 [2m13:18:49[22m [34m[build][39m [32m✓ Completed in 7.42s.[39m
-[2m13:18:49[22m [34m[shirones][39m mermaid 12.4.1: published 110 prebuilt files
+[2m13:18:49[22m [34m[kinex][39m mermaid 12.4.1: published 110 prebuilt files
 [2m13:18:49[22m [34m[@astrojs/sitemap][39m `sitemap-index.xml` created at `dist/default`
 [2m13:18:49[22m [34m[build][39m 21 page(s) built in [1m10.76s[22m
 [2m13:18:49[22m [34m[build][39m [1mComplete![22m

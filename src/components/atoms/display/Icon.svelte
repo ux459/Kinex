@@ -1,7 +1,7 @@
 <script lang="ts" module>
-import { localIconCollections } from "virtual:shirone-icons";
-import OfflineIcon from "@shirone/iconify-offline";
-import { addCollection } from "@shirone/iconify-offline-functions";
+import { localIconCollections } from "virtual:kinex-icons";
+import OfflineIcon from "@kinex/iconify-offline";
+import { addCollection } from "@kinex/iconify-offline-functions";
 
 import type { IconProps } from "./Icon.svelte";
 
@@ -27,7 +27,7 @@ function warnAboutLegacyName(raw: unknown): void {
 	if (warnedNames.has(raw)) return;
 	warnedNames.add(raw);
 	console.warn(
-		`[shirones] <Icon name="${raw}"> is the removed astro-icon API; rename it to icon="${raw}" or the icon renders as an empty node.`,
+		`[kinex] <Icon name="${raw}"> is the removed astro-icon API; rename it to icon="${raw}" or the icon renders as an empty node.`,
 	);
 }
 </script>

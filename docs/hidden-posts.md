@@ -68,7 +68,7 @@ entry 本身不再被改写（schema 里的内部字段也随之移除）。
   排在 `@astrojs/sitemap` 之后），无需额外接线；
 - sitemap 过滤在 `astro:build:done` 读回产物，因此在 `pnpm dev` 下看不到 sitemap 差异，
   需要 `pnpm build` 后检查 `dist/sitemap-0.xml`；
-- 内容仓模式（`shirone.content.json`）下，`hidden` 写在内容仓的
+- 内容仓模式（`kinex.content.json`）下，`hidden` 写在内容仓的
   `content/posts/<slug>/index.md`，与其他 frontmatter 一样由 `pnpm content:sync` 物化。
 
 ## 验证

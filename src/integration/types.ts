@@ -1,20 +1,20 @@
 /**
- * Public option types for the Shirone Astro integration (npm package mode).
+ * Public option types for the Kinex Astro integration (npm package mode).
  *
  * These types are re-exported from the package root so users get full
  * IntelliSense inside `astro.config.mjs`:
  *
  * ```ts
- * import shirones from "shirones";
- * export default defineConfig({ integrations: [shirones({ ... })] });
+ * import kinex from "kinex";
+ * export default defineConfig({ integrations: [kinex({ ... })] });
  * ```
  */
 
 /** Where user-authored content and configuration live, relative to the project root. */
-export interface ShironesPaths {
+export interface KinexPaths {
 	/**
 	 * Root directory holding user config + content.
-	 * @default "shirones"
+	 * @default "kinex"
 	 */
 	root?: string;
 	/**
@@ -40,10 +40,10 @@ export interface ShironesPaths {
 	scripts?: string;
 }
 
-export interface ShironesFontOptions {
+export interface KinexFontOptions {
 	/**
 	 * Run the build-time font subsetting pipeline. When enabled, subset
-	 * `.woff2` files are emitted into `<root>/.shirones/fonts/`.
+	 * `.woff2` files are emitted into `<root>/.kinex/fonts/`.
 	 *
 	 * Defaults to `command === "build"`, so `astro dev` serves the full font
 	 * files and only `astro build` pays for the charset scan and the
@@ -59,9 +59,9 @@ export interface ShironesFontOptions {
 	extraCharacters?: string;
 }
 
-export interface ShironesOptions {
+export interface KinexOptions {
 	/** Directory layout overrides. */
-	paths?: ShironesPaths;
+	paths?: KinexPaths;
 
 	/**
 	 * Component override map. Keys are package-relative component paths without
@@ -74,7 +74,7 @@ export interface ShironesOptions {
 	components?: Record<string, string>;
 
 	/** Font pipeline tuning. */
-	fonts?: ShironesFontOptions;
+	fonts?: KinexFontOptions;
 
 	/**
 	 * Generate the Pagefind search index after `astro build`.
@@ -102,7 +102,7 @@ export interface ShironesOptions {
 	excludeRoutes?: string[];
 }
 
-export interface ResolvedShironesPaths {
+export interface ResolvedKinexPaths {
 	/** Absolute path to the user's project root. */
 	projectRoot: string;
 	/** Absolute path to the installed package root (or repo root in source mode). */
@@ -121,7 +121,7 @@ export interface ResolvedShironesPaths {
 	 * own repository has no earlier location to stay compatible with.
 	 */
 	scriptsDir: string;
-	/** Absolute path to the package-managed cache dir (`<root>/.shirones`). */
+	/** Absolute path to the package-managed cache dir (`<root>/.kinex`). */
 	cacheDir: string;
 	/**
 	 * True when the integration runs from the theme's own repository checkout
@@ -130,7 +130,7 @@ export interface ResolvedShironesPaths {
 	 *
 	 * False means the theme is being consumed as a dependency — whether it was
 	 * installed from npm or linked from a neighbouring checkout — and therefore
-	 * owns route injection, expects a scaffolded `shirones/config`, and cannot
+	 * owns route injection, expects a scaffolded `kinex/config`, and cannot
 	 * assume its own `node_modules` is visible from the project root.
 	 */
 	isThemeRepo: boolean;

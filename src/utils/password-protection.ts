@@ -40,7 +40,7 @@ function base64UrlToBytes(value: string): Uint8Array {
 }
 
 function aadFor(scope: string, version: number): Uint8Array {
-	return encoder.encode(`shirone-protected-content:${version}:${scope}`);
+	return encoder.encode(`kinex-protected-content:${version}:${scope}`);
 }
 
 function bufferSource(bytes: Uint8Array): BufferSource {

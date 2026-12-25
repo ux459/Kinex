@@ -4,14 +4,14 @@
 	"version": "0.1.0",
 	"description": "A bootstrapper plus an all-plugin runtime for building sites",
 	"license": "MIT",
-	"author": "matsuzaka-yuki",
-	"homepage": "https://shirone.mysqil.com/",
+	"author": "Kinex contributors",
+	"homepage": "https://cobo.zh.kg/",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/LyraVoid/Shirone.git"
+		"url": "https://github.com/ux459/Kinex.git"
 	},
 	"bugs": {
-		"url": "https://github.com/LyraVoid/Shirone/issues"
+		"url": "https://github.com/ux459/Kinex/issues"
 	},
 	"keywords": [
 		"astro",

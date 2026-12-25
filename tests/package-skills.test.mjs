@@ -21,7 +21,7 @@ const script = fileURLToPath(
 );
 
 function tempDirectory(t) {
-	const directory = mkdtempSync(join(tmpdir(), "shirone-package-skills-"));
+	const directory = mkdtempSync(join(tmpdir(), "kinex-package-skills-"));
 	t.after(() => rmSync(directory, { recursive: true, force: true }));
 	return directory;
 }

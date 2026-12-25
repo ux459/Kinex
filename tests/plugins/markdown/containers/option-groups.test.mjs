@@ -94,11 +94,11 @@ Beta body.
 
 	assert.match(
 		html,
-		/id="shirone-options-1-tab-1"[^>]*aria-controls="shirone-options-1-panel-1"/,
+		/id="kinex-options-1-tab-1"[^>]*aria-controls="kinex-options-1-panel-1"/,
 	);
 	assert.match(
 		html,
-		/id="shirone-options-2-panel-2"[^>]*aria-labelledby="shirone-options-2-tab-2"/,
+		/id="kinex-options-2-panel-2"[^>]*aria-labelledby="kinex-options-2-tab-2"/,
 	);
 });
 

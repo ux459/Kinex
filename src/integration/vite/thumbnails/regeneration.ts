@@ -13,7 +13,7 @@
  */
 
 import type { Plugin } from "vite";
-import type { ResolvedShironesPaths } from "../../types.ts";
+import type { ResolvedKinexPaths } from "../../types.ts";
 import { generateMomentThumbnails } from "./generate.ts";
 
 /** Only these can add or change a moment image. */
@@ -32,8 +32,8 @@ const pending = new Map<string, ReturnType<typeof setTimeout>>();
  */
 let reportedThisProcess = false;
 
-export function shironesThumbnailsRegeneration(
-	paths: ResolvedShironesPaths,
+export function kinexThumbnailsRegeneration(
+	paths: ResolvedKinexPaths,
 ): Plugin {
 	const generate = async () => {
 		try {
@@ -66,7 +66,7 @@ export function shironesThumbnailsRegeneration(
 	let isBuild = false;
 
 	return {
-		name: "shirone:thumbnails-regeneration",
+		name: "kinex:thumbnails-regeneration",
 
 		configResolved(config) {
 			isBuild = config.command === "build";

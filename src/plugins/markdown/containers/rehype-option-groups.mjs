@@ -189,7 +189,7 @@ export function OptionGroupsComponent(properties, children = []) {
 
 	const activeMarker = items.findIndex((item) => item.active);
 	const activeIndex = activeMarker >= 0 ? activeMarker : 0;
-	const groupId = properties?.dataOptionGroupId || "shirone-options";
+	const groupId = properties?.dataOptionGroupId || "kinex-options";
 	const syncKey = String(properties?.sync || "").trim();
 
 	return h(
@@ -231,7 +231,7 @@ export function rehypeOptionGroupIds() {
 			if (node.tagName !== "tabs") return;
 			groupIndex += 1;
 			node.properties ||= {};
-			node.properties.dataOptionGroupId = `shirone-options-${groupIndex}`;
+			node.properties.dataOptionGroupId = `kinex-options-${groupIndex}`;
 		});
 	};
 }

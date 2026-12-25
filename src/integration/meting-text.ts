@@ -21,7 +21,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const METING_USER_AGENT =
-	"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Shirone/1.0";
+	"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Kinex/1.0";
 
 /** The playlist API usually answers in about a second. */
 const REQUEST_TIMEOUT_MS = 8000;

@@ -148,7 +148,7 @@ export function remarkIncludes() {
 			: process.cwd();
 		const expanded = expandMarkdownIncludes(source, { baseDir });
 		const tree = parser(expanded.source);
-		tree.data = { ...(tree.data ?? {}), shironeIncludes: expanded.included };
+		tree.data = { ...(tree.data ?? {}), kinexIncludes: expanded.included };
 		return tree;
 	};
 }

@@ -42,7 +42,7 @@ function findPackageRoot(entry, expectedName) {
  * fixture gets a copy of it — and the child runs from an unrelated cwd
  * (`src/`) to prove the check is cwd-independent. */
 function checkManifest(sources, extraDependencies = {}) {
-	const root = mkdtempSync(join(tmpdir(), "shirone-package-manifest-"));
+	const root = mkdtempSync(join(tmpdir(), "kinex-package-manifest-"));
 	try {
 		const files = {
 			"package.json": JSON.stringify({ dependencies: { astro: "^7.0.0" } }),

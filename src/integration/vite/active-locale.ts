@@ -16,10 +16,10 @@ import { en } from "../../i18n/languages/en.ts";
 import { resolveLocaleName } from "../../i18n/locale-aliases.ts";
 import { getTranslation } from "../../i18n/locales.ts";
 import { normalisePath } from "../resolve/paths.ts";
-import type { ResolvedShironesPaths } from "../types.ts";
+import type { ResolvedKinexPaths } from "../types.ts";
 
-export function shironesActiveLocale(
-	paths: ResolvedShironesPaths,
+export function kinexActiveLocale(
+	paths: ResolvedKinexPaths,
 	/** `siteConfig.lang` as the integration loaded it. */
 	lang: string | undefined,
 ): Plugin {
@@ -36,7 +36,7 @@ export function shironesActiveLocale(
 	);
 
 	return {
-		name: "shirones:active-locale",
+		name: "kinex:active-locale",
 		enforce: "pre",
 		apply: "build",
 		load(id) {

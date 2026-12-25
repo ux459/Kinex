@@ -22,6 +22,4 @@ Kinex 唯一不是外掛的部分是引導器：讀取 `kinex.boot.ts`、載入�
 
 ## 上游與授權
 
-- [Fuwari](https://github.com/saicaca/fuwari)，saicaca，MIT
-- [Shirone](https://github.com/LyraVoid/Shirone)，matsuzaka-yuki / LyraVoid，MIT
-- Kinex 使用 MIT，上游版權聲明保留在 [LICENSE](./LICENSE)。
+Kinex 使用 MIT 授權，並基於包含 [Fuwari](https://github.com/saicaca/fuwari)（saicaca，MIT）在內的開源作品。專案與上游作者的版權聲明均保留在 [LICENSE](./LICENSE)。

@@ -93,8 +93,8 @@ customSections:
   - title: Open Source
     description: 作者维护的开源项目
     items:
-      - title: Shirone
-        url: https://github.com/LyraVoid/Shirone
+      - title: Kinex
+        url: https://github.com/LyraVoid/Kinex
         description: Astro 的 M3E 博客主题
 ```
 
@@ -104,7 +104,7 @@ customSections:
 
 ## 智能配置纠错与类型安全检查
 
-在日常编辑 YAML 配置文件时，难免会遇到字段拼错、类型填错或手滑的情况。为防止错误配置导致网页渲染异常或线上构建崩溃，Shirone 提供了严格的**自动拼写与语法体检机制**。
+在日常编辑 YAML 配置文件时，难免会遇到字段拼错、类型填错或手滑的情况。为防止错误配置导致网页渲染异常或线上构建崩溃，Kinex 提供了严格的**自动拼写与语法体检机制**。
 
 ### 1. 拼写错误与智能提示
 

@@ -127,8 +127,8 @@ test.describe("Umami analytics", () => {
 		await page.goto(POST_PATH, { waitUntil: "domcontentloaded" });
 		await page.waitForTimeout(500);
 
-		await expect(page.locator("[data-shirone-umami]")).toHaveCount(0);
-		await expect(page.locator("style[data-shirone-umami-runtime]")).toHaveCount(
+		await expect(page.locator("[data-kinex-umami]")).toHaveCount(0);
+		await expect(page.locator("style[data-kinex-umami-runtime]")).toHaveCount(
 			0,
 		);
 		await expect(
@@ -153,20 +153,20 @@ test.describe("Umami analytics", () => {
 			await page.addInitScript(() => {
 				localStorage.clear();
 				const target = window as Window & {
-					__shironeCaptureLayoutShift?: boolean;
-					__shironeUmamiLayoutShift?: number;
+					__kinexCaptureLayoutShift?: boolean;
+					__kinexUmamiLayoutShift?: number;
 				};
-				target.__shironeUmamiLayoutShift = 0;
+				target.__kinexUmamiLayoutShift = 0;
 				new PerformanceObserver((list) => {
-					if (!target.__shironeCaptureLayoutShift) return;
+					if (!target.__kinexCaptureLayoutShift) return;
 					for (const entry of list.getEntries()) {
 						const shift = entry as PerformanceEntry & {
 							hadRecentInput: boolean;
 							value: number;
 						};
 						if (!shift.hadRecentInput) {
-							target.__shironeUmamiLayoutShift =
-								(target.__shironeUmamiLayoutShift ?? 0) + shift.value;
+							target.__kinexUmamiLayoutShift =
+								(target.__kinexUmamiLayoutShift ?? 0) + shift.value;
 						}
 					}
 				}).observe({ type: "layout-shift", buffered: true });
@@ -175,13 +175,13 @@ test.describe("Umami analytics", () => {
 
 			await page.goto(POST_PATH, { waitUntil: "domcontentloaded" });
 			const stats = page.locator(
-				`[data-shirone-umami][data-umami-path="${POST_PATH}"]`,
+				`[data-kinex-umami][data-umami-path="${POST_PATH}"]`,
 			);
 			await expect(stats).toBeVisible();
-			await expect(stats.locator("[data-shirone-umami-pageviews]")).toHaveText(
+			await expect(stats.locator("[data-kinex-umami-pageviews]")).toHaveText(
 				"--",
 			);
-			await expect(stats.locator("[data-shirone-umami-visits]")).toHaveText(
+			await expect(stats.locator("[data-kinex-umami-visits]")).toHaveText(
 				"--",
 			);
 			await waitForVisualReady(page);
@@ -190,21 +190,21 @@ test.describe("Umami analytics", () => {
 			await page.evaluate(() => {
 				(
 					window as Window & {
-						__shironeCaptureLayoutShift?: boolean;
-						__shironeUmamiLayoutShift?: number;
+						__kinexCaptureLayoutShift?: boolean;
+						__kinexUmamiLayoutShift?: number;
 					}
-				).__shironeCaptureLayoutShift = true;
+				).__kinexCaptureLayoutShift = true;
 			});
 			releaseStats();
 			await expect(stats).toHaveAttribute("data-umami-loaded", "true");
 			await expect(
-				stats.locator("[data-shirone-umami-display]"),
+				stats.locator("[data-kinex-umami-display]"),
 			).toHaveAttribute("aria-busy", "false");
 			await expect(
-				stats.locator("[data-shirone-umami-pageviews]"),
+				stats.locator("[data-kinex-umami-pageviews]"),
 			).toHaveAttribute("title", "98765");
 			await expect(
-				stats.locator("[data-shirone-umami-visits]"),
+				stats.locator("[data-kinex-umami-visits]"),
 			).toHaveAttribute("title", "4321");
 			await page.evaluate(() => new Promise(requestAnimationFrame));
 			const after = await stats.boundingBox();
@@ -213,8 +213,8 @@ test.describe("Umami analytics", () => {
 			expect(
 				await page.evaluate(
 					() =>
-						(window as Window & { __shironeUmamiLayoutShift?: number })
-							.__shironeUmamiLayoutShift ?? 0,
+						(window as Window & { __kinexUmamiLayoutShift?: number })
+							.__kinexUmamiLayoutShift ?? 0,
 				),
 			).toBe(0);
 		});
@@ -228,7 +228,7 @@ test.describe("Umami analytics", () => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await page.goto("/", { waitUntil: "domcontentloaded" });
 		const display = page.locator(
-			".shirone-umami-stats--profile [data-shirone-umami-display]",
+			".kinex-umami-stats--profile [data-kinex-umami-display]",
 		);
 		await expect(display).toBeVisible();
 		await expect(display).toHaveCSS("flex-wrap", "nowrap");
@@ -251,11 +251,11 @@ test.describe("Umami analytics", () => {
 		await expect(page).toHaveURL(/\/posts\/guide\/?$/);
 
 		const articleStats = page.locator(
-			`[data-shirone-umami][data-umami-path="${POST_PATH}"]`,
+			`[data-kinex-umami][data-umami-path="${POST_PATH}"]`,
 		);
 		await expect(articleStats).toHaveAttribute("data-umami-loaded", "true");
 		await expect(
-			articleStats.locator("[data-shirone-umami-pageviews]"),
+			articleStats.locator("[data-kinex-umami-pageviews]"),
 		).toHaveAttribute("title", "98765");
 	});
 });

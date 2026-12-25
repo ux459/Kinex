@@ -39,7 +39,7 @@ Kinex 是一个 TypeScript 站点运行时与构建编排器。唯一不是插�
 | P5 | 全站共享容器过渡 | 部分：MySQL 动效令牌驱动 CSS 变量；View Transitions 接入待做 |
 | P6 | 远程插件安装、worker RPC | 未开始 |
 
-目前 Astro 仍按 `src/pages/` 的文件路由出页；`plugins/theme-shirone` 已把真实
+目前 Astro 仍按 `src/pages/` 的文件路由出页；`plugins/kinex` 已把真实
 路由、内容类型与动效预设登记进插件图，使插件图可以被真实校验。
 
 ## 快速开始
@@ -72,10 +72,10 @@ packages/db                  表结构、租户存储、配置总线
 packages/build               构建计划、图哈希、产物 manifest
 packages/astro-driver        唯一允许调用 Astro 的地方
 packages/cli                 kinex graph|check|build|serve|db
-plugins/theme-shirone        真实主题路由、内容类型、动效预设
+plugins/kinex        真实主题路由、内容类型、动效预设
 assets/svg                   动效标识、分段装饰、流程演示、图标
 src/                         Astro 主题源码（渲染目标，迁移中）
-docs/                        架构说明（Shirone 上游文档，迁移中）
+docs/                        架构说明（Kinex 上游文档，迁移中）
 ```
 
 ![pipeline](./assets/svg/demo-pipeline.svg)
@@ -87,7 +87,7 @@ import { definePlugin } from "@kinex/sdk";
 
 export default definePlugin({
   manifest: {
-    id: "theme-shirone",
+    id: "kinex",
     version: "0.1.0",
     scope: "tenant",            // singleton | tenant，必须声明
     isolation: "in-process",    // in-process | worker
@@ -112,11 +112,6 @@ worker 插件不能声明页面、插槽或构建钩子：渲染必须留在构�
 
 ## 上游与许可
 
-Kinex 是衍生作品，保留完整上游链路：
-
-- [Fuwari](https://github.com/saicaca/fuwari)，作者 saicaca，MIT —— 最初的基础。
-- [Shirone](https://github.com/LyraVoid/Shirone)，作者 matsuzaka-yuki / LyraVoid，MIT ——
-  Kinex 的 Astro 主题源码、M3E 设计系统与页面组件来自这里。
-- Kinex 自身使用 MIT。两个上游项目的版权声明均保留在 [LICENSE](./LICENSE)。
+Kinex 使用 MIT 许可，并基于包含 [Fuwari](https://github.com/saicaca/fuwari)（作者 saicaca，MIT）在内的开源作品。项目与上游作者的版权声明均保留在 [LICENSE](./LICENSE)。
 
 ![divider](./assets/svg/divider-flow.svg)

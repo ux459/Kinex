@@ -10,7 +10,7 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fontAsset = (name) =>
 	join(REPO_ROOT, "node_modules", "@fontsource", "outfit", "files", name);
 
-const root = mkdtempSync(join(tmpdir(), "shirones-font-cache-"));
+const root = mkdtempSync(join(tmpdir(), "kinex-font-cache-"));
 test.after(() => rmSync(root, { recursive: true, force: true }));
 
 for (const dir of [

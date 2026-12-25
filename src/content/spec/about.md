@@ -25,4 +25,4 @@
 
 ## 上游
 
-Kinex 的 Astro 主题与 M3E 组件来自 [Shirone](https://github.com/LyraVoid/Shirone)（MIT），而 Shirone 最初基于 [Fuwari](https://github.com/saicaca/fuwari)（MIT）。上游版权声明保留在仓库的 `LICENSE` 中。
+本站由 Kinex（MIT）驱动，设计中参考了 [Fuwari](https://github.com/saicaca/fuwari)（MIT）。项目与上游作者的版权声明保留在仓库的 `LICENSE` 中。

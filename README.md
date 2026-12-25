@@ -44,7 +44,7 @@ verification uses actual builds rather than fixtures.
 | P6 | remote plugin install, worker RPC | not started |
 
 Astro currently still renders the file-based pages in `src/pages/`;
-`plugins/theme-shirone` registers the real routes, content types and motion
+`plugins/kinex` registers the real routes, content types and motion
 presets in the plugin graph so the graph can be validated against them.
 
 ## Quick start
@@ -78,10 +78,10 @@ packages/db                  schema, tenant store, config bus
 packages/build               build plans, graph hash, artifact manifest
 packages/astro-driver        the only programmatic Astro entry
 packages/cli                 kinex graph|check|build|serve|db
-plugins/theme-shirone        real theme routes, content types, motion presets
+plugins/kinex        real theme routes, content types, motion presets
 assets/svg                   animated logo, dividers, pipeline demo, icons
 src/                         Astro theme source (rendering target, being migrated)
-docs/                        architecture notes (upstream Shirone docs, migrating)
+docs/                        architecture notes (upstream Kinex docs, migrating)
 ```
 
 ![pipeline](./assets/svg/demo-pipeline.svg)
@@ -93,7 +93,7 @@ import { definePlugin } from "@kinex/sdk";
 
 export default definePlugin({
   manifest: {
-    id: "theme-shirone",
+    id: "kinex",
     version: "0.1.0",
     scope: "tenant",            // singleton | tenant (declared, enforced)
     isolation: "in-process",    // in-process | worker
@@ -119,12 +119,8 @@ schema check and the store reject cross-tenant access.
 
 ## Upstream and license
 
-Kinex is a derivative work and keeps the upstream chain intact:
-
-- [Fuwari](https://github.com/saicaca/fuwari) by saicaca, MIT — the original basis.
-- [Shirone](https://github.com/LyraVoid/Shirone) by matsuzaka-yuki / LyraVoid, MIT —
-  Kinex's Astro theme source, M3E design system and page components come from here.
-- Kinex itself is MIT. Copyright notices for both upstream projects are preserved
-  in [LICENSE](./LICENSE).
+Kinex is released under the MIT License and builds on open-source work including
+[Fuwari](https://github.com/saicaca/fuwari) by saicaca (MIT). Copyright notices
+for the project and upstream authors are preserved in [LICENSE](./LICENSE).
 
 ![divider](./assets/svg/divider-flow.svg)

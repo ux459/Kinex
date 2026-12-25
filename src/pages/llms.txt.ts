@@ -13,7 +13,7 @@ export const GET: APIRoute = async (context: APIContext) => {
 	const siteUrl = (
 		context.site?.href ??
 		siteConfig.site ??
-		"https://shirone.mysqil.com"
+		"https://cobo.zh.kg"
 	).replace(/\/$/, "");
 	// 列出版：未列出（hidden）文章不进 llms.txt
 	const allPosts = await getListedPosts();

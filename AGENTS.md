@@ -61,15 +61,15 @@ its real output recorded. Never report a build, test or push that did not happen
   Drizzle/mysql2 connection (`kinex db migrate|seed|status`). Builds record the
   live `configVersion` when the database is reachable and 0 otherwise; CI has no
   database, so it builds from the committed config modules.
-- `plugins/theme-shirone` registers the real routes, content types and motion
+- `plugins/kinex` registers the real routes, content types and motion
   presets against the theme. `packages/astro-driver/src/routes.ts` injects every
   static route whose page file lives inside the plugin; home, post and series
   detail still use Astro's file routing until the migration finishes.
 - `assets/svg` holds animated logo, dividers, the pipeline demo and the icon set.
   Keep SMIL/CSS only, no scripts, no `foreignObject`, always add a
   `prefers-reduced-motion` fallback.
-- Upstream: Fuwari (saicaca, MIT) → Shirone (matsuzaka-yuki / LyraVoid, MIT) →
-  Kinex (MIT). Keep copyright notices and the upstream chain visible in docs.
+- License: Kinex is MIT; copyright notices for the project and upstream authors
+  are preserved in `LICENSE` and must stay visible in docs.
 
 ## Container persistence
 

@@ -23,7 +23,7 @@ function sitemap(...urls) {
 const tempDirs = [];
 
 async function tempDir() {
-	const dir = await mkdtemp(join(tmpdir(), "shirone-sitemap-"));
+	const dir = await mkdtemp(join(tmpdir(), "kinex-sitemap-"));
 	tempDirs.push(dir);
 	return dir;
 }

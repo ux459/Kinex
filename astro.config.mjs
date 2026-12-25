@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 import kinexRoutes from "./packages/astro-driver/src/routes.ts";
-import shirones from "./src/integration/index.ts";
+import kinex from "./src/integration/index.ts";
 
 // Kinex guard: Astro must never build on its own. `kinex build` sets KINEX_BUILD=1
 // before calling Astro's programmatic API, so a direct `astro build` fails here.
@@ -16,5 +16,5 @@ if (process.argv.includes("build") && process.env.KINEX_BUILD !== "1") {
 // Do not re-add per-mode config here — update `src/config/` so both modes
 // stay in lockstep (see `src/config/README.md`).
 export default defineConfig({
-	integrations: [kinexRoutes(), shirones()],
+	integrations: [kinexRoutes(), kinex()],
 });

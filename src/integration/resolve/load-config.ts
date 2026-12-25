@@ -11,7 +11,7 @@ import { createRequire } from "node:module";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { aliasPattern, THEME_ALIASES } from "../aliases.ts";
-import type { ResolvedShironesPaths } from "../types.ts";
+import type { ResolvedKinexPaths } from "../types.ts";
 import { normalisePath } from "./paths.ts";
 import {
 	createOverlayTargets,
@@ -29,7 +29,7 @@ import {
  * override rules the Vite plugin uses, and import the result.
  *
  * The bundle is self-contained (npm dependencies are inlined) and written to
- * `<projectRoot>/.shirones/loaded/`, keyed by a hash of its own contents so
+ * `<projectRoot>/.kinex/loaded/`, keyed by a hash of its own contents so
  * repeated builds reuse it.
  */
 
@@ -72,7 +72,7 @@ export function probeFile(base: string): string | null {
  * resolve to the same files.
  */
 function overlayEsbuildPlugin(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedKinexPaths,
 	registryRef?: OverrideRegistryRef,
 ) {
 	const targets = createOverlayTargets(paths);
@@ -85,7 +85,7 @@ function overlayEsbuildPlugin(
 			: (resolveOverride(targets, absolute) ?? absolute);
 
 	return {
-		name: "shirones-overlay",
+		name: "kinex-overlay",
 		// biome-ignore lint/suspicious/noExplicitAny: esbuild's PluginBuild type is not imported to keep this file dependency-light.
 		setup(build: any) {
 			// Theme path aliases (`@/config/...`, `@utils/...`, ...).
@@ -189,14 +189,14 @@ function overlayEsbuildPlugin(
 			const scriptsRoot = normalisePath(paths.scriptsDir);
 			// biome-ignore lint/suspicious/noExplicitAny: see above.
 			build.onResolve({ filter: /^[^./]/ }, async (args: any) => {
-				if (args.pluginData?.shironesFallback) return undefined;
+				if (args.pluginData?.kinexFallback) return undefined;
 				const dir = normalisePath(args.resolveDir);
 				if (dir !== scriptsRoot && !dir.startsWith(`${scriptsRoot}/`)) {
 					return undefined;
 				}
 				const retry = {
 					kind: args.kind,
-					pluginData: { shironesFallback: true },
+					pluginData: { kinexFallback: true },
 				};
 				const direct = await build.resolve(args.path, {
 					...retry,
@@ -215,7 +215,7 @@ function overlayEsbuildPlugin(
 	};
 }
 
-function outputDir(paths: ResolvedShironesPaths): string {
+function outputDir(paths: ResolvedKinexPaths): string {
 	const dir = join(paths.cacheDir, "loaded");
 	mkdirSync(dir, { recursive: true });
 	return dir;
@@ -225,7 +225,7 @@ function outputDir(paths: ResolvedShironesPaths): string {
  * Bundle `entry` (applying user overrides) and import the result.
  */
 export async function loadModuleFile(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedKinexPaths,
 	entry: string,
 	cacheKey: string = entry,
 	registryRef?: OverrideRegistryRef,
@@ -247,7 +247,7 @@ export async function loadModuleFile(
  * and the digest is how a changed script invalidates Astro's content cache.
  */
 export async function loadModuleFileFresh(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedKinexPaths,
 	entry: string,
 	cacheKey: string,
 	registryRef?: OverrideRegistryRef,
@@ -256,7 +256,7 @@ export async function loadModuleFileFresh(
 }
 
 async function bundleAndImport(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedKinexPaths,
 	entry: string,
 	cacheKey: string,
 	registryRef?: OverrideRegistryRef,
@@ -281,8 +281,8 @@ async function bundleAndImport(
 			// provide one.
 			banner: {
 				js:
-					"import { createRequire as __shironesCreateRequire } from 'node:module';\n" +
-					"const require = __shironesCreateRequire(import.meta.url);",
+					"import { createRequire as __kinexCreateRequire } from 'node:module';\n" +
+					"const require = __kinexCreateRequire(import.meta.url);",
 			},
 			plugins: [overlayEsbuildPlugin(paths, registryRef)],
 		});
@@ -291,7 +291,7 @@ async function bundleAndImport(
 		// typo in a user's own config reads as *their* file failing rather than
 		// as something breaking inside the theme.
 		throw new Error(
-			`[shirones] Failed to bundle "${cacheKey}" from ${entry}:\n` +
+			`[kinex] Failed to bundle "${cacheKey}" from ${entry}:\n` +
 				`  ${(error as Error).message}`,
 			{ cause: error },
 		);
@@ -314,10 +314,10 @@ async function bundleAndImport(
  * Every distinct bundle gets its own content-hashed filename so Node's ESM
  * cache can never hand back a stale module — but nothing removed the ones it
  * replaced, so a dev session with frequent config edits left one file per edit
- * in `<projectRoot>/.shirones/loaded/` indefinitely.
+ * in `<projectRoot>/.kinex/loaded/` indefinitely.
  */
 function pruneStaleBundles(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedKinexPaths,
 	prefix: string,
 	keep: string,
 ): void {
@@ -350,7 +350,7 @@ function sanitise(value: string): string {
  * @param name module name without extension, e.g. `"siteConfig"`
  */
 export async function loadConfigModule(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedKinexPaths,
 	name: string,
 	registryRef?: OverrideRegistryRef,
 ): Promise<LoadedModule> {
@@ -360,10 +360,10 @@ export async function loadConfigModule(
 
 	if (!entry) {
 		throw new Error(
-			`[shirones] Could not find config module "${name}".\n` +
+			`[kinex] Could not find config module "${name}".\n` +
 				`  Looked in: ${paths.configDir}\n` +
 				`         and: ${join(paths.packageSrc, "config")}\n` +
-				"  Run `npx shirones init` to scaffold the default configuration.",
+				"  Run `npx kinex init` to scaffold the default configuration.",
 		);
 	}
 	return loadModuleFile(paths, entry, `config:${name}`, registryRef);
@@ -371,12 +371,12 @@ export async function loadConfigModule(
 
 /** Load a module that ships with the package (never user-provided). */
 export async function loadPackageModule(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedKinexPaths,
 	relativePath: string,
 ): Promise<LoadedModule> {
 	const entry = probeFile(join(paths.packageSrc, relativePath));
 	if (!entry) {
-		throw new Error(`[shirones] Package module not found: src/${relativePath}`);
+		throw new Error(`[kinex] Package module not found: src/${relativePath}`);
 	}
 	return loadModuleFile(paths, entry, `pkg:${relativePath}`);
 }

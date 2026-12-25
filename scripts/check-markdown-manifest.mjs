@@ -16,7 +16,7 @@ const VALID_CATEGORIES = new Set([
 	"leaf-directive",
 	"text-directive",
 ]);
-const VALID_SOURCES = new Set(["shirone", "integration"]);
+const VALID_SOURCES = new Set(["kinex", "integration"]);
 const VALID_RUNTIME_MODES = new Set([
 	"none",
 	"native",

@@ -15,9 +15,10 @@ test("page-scope agent instructions are not an Astro route", () => {
 	assert.equal(existsSync(join(pagesDir, "_AGENTS.md")), true);
 });
 
-test("package footer has the Shirones package-mode branding contract", async () => {
+test("package footer has the Kinex package-mode branding contract", async () => {
 	const footer = await readFile(footerFile, "utf8");
-	assert.match(footer, /packageMetadata\.name === "shirones"/);
-	assert.match(footer, /https:\/\/github\.com\/yCENzh\/shirones/);
-	assert.match(footer, /https:\/\/www\.npmjs\.com\/package\/shirones/);
+	assert.match(footer, /__KINEX_PACKAGE_MODE__/);
+	assert.match(footer, /packageMetadata\.name === "kinex"/);
+	assert.match(footer, /https:\/\/github\.com\/ux459\/Kinex/);
+	assert.match(footer, /https:\/\/www\.npmjs\.com\/package\/kinex/);
 });

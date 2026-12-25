@@ -25,6 +25,4 @@ Kinex でプラグインではない部分はブートストラッパーだけ�
 
 ## 上流とライセンス
 
-- [Fuwari](https://github.com/saicaca/fuwari) — saicaca, MIT
-- [Shirone](https://github.com/LyraVoid/Shirone) — matsuzaka-yuki / LyraVoid, MIT
-- Kinex は MIT。上流の著作権表示は [LICENSE](./LICENSE) に保持しています。
+Kinex は MIT ライセンスで公開され、[Fuwari](https://github.com/saicaca/fuwari)（saicaca, MIT）を含むオープンソース作品に基づいています。プロジェクトおよび上流作者の著作権表示は [LICENSE](./LICENSE) に保持しています。

@@ -110,7 +110,7 @@ test("generateLlmsTxt produces standard llms.txt structure", () => {
 			id: "guide",
 			data: {
 				title: "Theme Guide",
-				description: "A comprehensive guide to Shirone.",
+				description: "A comprehensive guide to Kinex.",
 				published: new Date("2026-08-20"),
 			},
 		},
@@ -125,25 +125,25 @@ test("generateLlmsTxt produces standard llms.txt structure", () => {
 
 	const txt = generateLlmsTxt({
 		posts,
-		baseUrl: "https://shirone.test",
+		baseUrl: "https://kinex.test",
 		config,
-		siteTitle: "Shirone Blog",
+		siteTitle: "Kinex Blog",
 		siteSummary: "An M3E theme for Astro.",
 	});
 
-	assert.match(txt, /^# Shirone Blog/);
+	assert.match(txt, /^# Kinex Blog/);
 	assert.match(txt, /> An M3E theme for Astro\./);
 	assert.match(txt, /## Core Pages/);
-	assert.match(txt, /- \[Home\]\(https:\/\/shirone\.test\/\): Homepage/);
+	assert.match(txt, /- \[Home\]\(https:\/\/kinex\.test\/\): Homepage/);
 	assert.match(txt, /## Articles/);
 	assert.match(
 		txt,
-		/- \[Theme Guide\]\(https:\/\/shirone\.test\/posts\/guide\/\): A comprehensive guide to Shirone\./,
+		/- \[Theme Guide\]\(https:\/\/kinex\.test\/posts\/guide\/\): A comprehensive guide to Kinex\./,
 	);
 	assert.match(txt, /## Full Text Dump/);
 	assert.match(
 		txt,
-		/- \[Full Text Archive\]\(https:\/\/shirone\.test\/llms-full\.txt\)/,
+		/- \[Full Text Archive\]\(https:\/\/kinex\.test\/llms-full\.txt\)/,
 	);
 });
 
@@ -169,16 +169,16 @@ test("generateLlmsFullTxt aggregates post metadata and cleaned body into Markdow
 
 	const fullTxt = generateLlmsFullTxt({
 		posts,
-		baseUrl: "https://shirone.test",
+		baseUrl: "https://kinex.test",
 		config,
-		siteTitle: "Shirone",
+		siteTitle: "Kinex",
 	});
 
-	assert.match(fullTxt, /^# Shirone - Full Content Archive/);
+	assert.match(fullTxt, /^# Kinex - Full Content Archive/);
 	assert.match(fullTxt, /## First Post/);
 	assert.match(
 		fullTxt,
-		/- \*\*URL\*\*: https:\/\/shirone\.test\/posts\/post-1\//,
+		/- \*\*URL\*\*: https:\/\/kinex\.test\/posts\/post-1\//,
 	);
 	assert.match(fullTxt, /- \*\*Category\*\*: Tech/);
 	assert.match(fullTxt, /- \*\*Tags\*\*: Astro, Svelte/);

@@ -38,7 +38,7 @@ async function render(markdown) {
 
 test("renders code tree container directive with foldable directory disclosures and code panels", async () => {
 	const html =
-		await render(`:::code-tree{title="Shirone Component Demo" height="420px" entry="src/Button.svelte"}
+		await render(`:::code-tree{title="Kinex Component Demo" height="420px" entry="src/Button.svelte"}
 \`\`\`svelte title="src/Button.svelte"
 <script lang="ts">
   let { label = "Click" } = $props();
@@ -60,10 +60,10 @@ test("renders code tree container directive with foldable directory disclosures 
 
 	assert.match(html, /class="m3-code-tree not-prose"/);
 	assert.match(html, /style="--code-tree-height: 420px;"/);
-	assert.match(html, /aria-label="Shirone Component Demo"/);
+	assert.match(html, /aria-label="Kinex Component Demo"/);
 	assert.match(html, /class="m3-code-tree__header"/);
 	assert.match(html, /class="m3-code-tree__header-icon"/);
-	assert.match(html, />Shirone Component Demo<\/span>/);
+	assert.match(html, />Kinex Component Demo<\/span>/);
 	assert.match(html, /class="m3-code-tree__nav"/);
 	assert.match(html, /class="m3-code-tree__tree-root" role="tree"/);
 
@@ -155,7 +155,7 @@ test("auto-imports local directory with @[code-tree] syntax", async () => {
 });
 
 test("reads local directory source as UTF-8 without corrupting non-ASCII text", () => {
-	const rootDir = mkdtempSync(path.join(tmpdir(), "shirone-code-tree-"));
+	const rootDir = mkdtempSync(path.join(tmpdir(), "kinex-code-tree-"));
 
 	try {
 		writeFileSync(

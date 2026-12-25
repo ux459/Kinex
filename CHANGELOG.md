@@ -1,7 +1,7 @@
 # Changelog / 更新日志
 
-Kinex 从 0.1.0 开始记录；`2.x` 及更早的条目属于上游 Shirone 的历史，保留用于追溯。
-Kinex starts at 0.1.0; `2.x` and earlier entries are upstream Shirone history, kept for traceability.
+Kinex 从 0.1.0 开始记录；`2.x` 及更早的条目属于改名前的上游历史，保留用于追溯。
+Kinex starts at 0.1.0; `2.x` and earlier entries are pre-rename upstream history, kept for traceability.
 
 ## 0.1.0 — 2026-12-24
 
@@ -14,7 +14,7 @@ Kinex starts at 0.1.0; `2.x` and earlier entries are upstream Shirone history, k
 - 后台可创建 `/p/<slug>` 内容页；HMAC Webhook 可触发构建；动效令牌从 MySQL 生成 CSS 变量
 - 构建计划、插件图哈希、`.kinex/build.json` 产物 manifest
 - Astro 程序化驱动；`astro build` 被三道闸拒绝
-- `theme-shirone` 登记 19 条真实路由（含 `/me` 个人主页）、3 个内容类型、3 个动效预设；移除演示插件
+- `kinex` 登记 19 条真实路由（含 `/me` 个人主页）、3 个内容类型、3 个动效预设；移除演示插件
 - SVG：动效标识、两种分段装饰、构建流程演示、12 个图标
 
 ### English
@@ -26,7 +26,7 @@ Kinex starts at 0.1.0; `2.x` and earlier entries are upstream Shirone history, k
 - Admin creates `/p/<slug>` content pages; HMAC webhook triggers builds; motion tokens compile to CSS variables
 - Build plans, plugin graph hash, `.kinex/build.json` artifact manifest
 - Programmatic Astro driver; direct `astro build` rejected by three gates
-- `theme-shirone` registers 19 real routes (including the `/me` personal page), 3 content types, 3 motion presets; demo plugin removed
+- `kinex` registers 19 real routes (including the `/me` personal page), 3 content types, 3 motion presets; demo plugin removed
 - SVG: animated logo, two dividers, pipeline demo, 12 icons
 
 ## 上游历史 / Upstream history
@@ -190,12 +190,12 @@ Kinex starts at 0.1.0; `2.x` and earlier entries are upstream Shirone history, k
 ## 0.0.10 — 2026-08-29
 
 ### 中文
-- 合并 npm 包模式（`shirones`）支持：`init` CLI、包模式配置集成与打包契约
+- 合并 npm 包模式（`kinex`）支持：`init` CLI、包模式配置集成与打包契约
 - 修复包模式下 starter 配置替换、遮蔽文件处理、Tailwind 扫描 `node_modules` 源码、内联文章样式与内容根目录解析
 - 补充包模式文档与发布流程
 
 ### English
-- Merged npm package mode (`shirones`) support: `init` CLI, package-mode config integration, and the packaging contract
+- Merged npm package mode (`kinex`) support: `init` CLI, package-mode config integration, and the packaging contract
 - Fixed package-mode starter config replacement, shadowing files, Tailwind scanning `node_modules` source, inlined article styles, and content-root resolution
 - Documented package mode and the release workflow
 

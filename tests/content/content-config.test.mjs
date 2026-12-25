@@ -24,7 +24,7 @@ import {
 
 /** 只造内容仓的 `config/` 目录；类型校验另有一组用例覆盖。 */
 function createConfigDirectory(files) {
-	const base = mkdtempSync(join(tmpdir(), "shirone-config-"));
+	const base = mkdtempSync(join(tmpdir(), "kinex-config-"));
 	const directory = join(base, "config");
 	mkdirSync(directory, { recursive: true });
 	for (const [name, contents] of Object.entries(files)) {
@@ -84,7 +84,7 @@ describe("读取内容仓配置", () => {
 	});
 
 	it("目录不存在时返回空数组", () => {
-		assert.deepEqual(readConfigOverrides(join(tmpdir(), "shirone-absent")), []);
+		assert.deepEqual(readConfigOverrides(join(tmpdir(), "kinex-absent")), []);
 	});
 
 	it("忽略非 YAML 文件与空文件", () => {

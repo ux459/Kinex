@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * Shirone CLI.
+ * Kinex CLI.
  *
- *   npx shirones init            scaffold config, content and static assets
- *   npx shirones init --update   restore missing files on an existing project
- *   npx shirones init --public   re-add missing static assets under public/
- *   npx shirones init --force    replace template files after backing them up
- *   npx shirones info            detailed status and drift report
+ *   npx kinex init            scaffold config, content and static assets
+ *   npx kinex init --update   restore missing files on an existing project
+ *   npx kinex init --public   re-add missing static assets under public/
+ *   npx kinex init --force    replace template files after backing them up
+ *   npx kinex info            detailed status and drift report
  *
  * The command does not rely on dependencies in the user's project. Its
  * `jsonc-parser` dependency ships with this package and loads only when init
@@ -47,7 +47,7 @@ const TEMPLATE_DIR = join(PACKAGE_ROOT, "template");
 const CWD = process.cwd();
 
 /** Directory holding user content. Fixed by convention, matches the package name. */
-const CONTENT_ROOT = "shirones";
+const CONTENT_ROOT = "kinex";
 
 const colours = {
 	reset: "\u001b[0m",
@@ -73,9 +73,9 @@ const log = {
 async function readPackageName() {
 	try {
 		const raw = await readFile(join(PACKAGE_ROOT, "package.json"), "utf8");
-		return JSON.parse(raw).name ?? "shirones";
+		return JSON.parse(raw).name ?? "kinex";
 	} catch {
-		return "shirones";
+		return "kinex";
 	}
 }
 
@@ -101,10 +101,10 @@ async function readPackageManager() {
 async function printCliNotice() {
 	const pmPin = (await readPackageManager()) ?? "pnpm";
 	console.log(`
-${colours.bold}Shirone${colours.reset} · package manager
-${colours.dim}  shirones uses ${pmPin} — the version shipped with this release.
+${colours.bold}Kinex${colours.reset} · package manager
+${colours.dim}  kinex uses ${pmPin} — the version shipped with this release.
   \`init\` sets up pnpm projects only; if npm or yarn is your jam, please migrate manually. Your lockfile, your adventure.
-  If you like the project, give https://github.com/yCENzh/shirones a star. It helps keep the maintainer's terminal pleasantly quiet.${colours.reset}
+  If you like the project, give https://github.com/yCENzh/kinex a star. It helps keep the maintainer's terminal pleasantly quiet.${colours.reset}
 `);
 }
 
@@ -135,14 +135,14 @@ async function copyEntry(from, to, { force, quiet = false }) {
 /**
  * Copy a directory into the project without clobbering what is already there.
  *
- * `copyEntry` is all-or-nothing, which is right for `shirones/` but wrong for
+ * `copyEntry` is all-or-nothing, which is right for `kinex/` but wrong for
  * `public/`: `pnpm create astro` always leaves a `public/favicon.svg` behind, so
  * a directory-level "already exists" check silently dropped every one of the
  * theme's static assets — favicons, banners, album demos — and the first hint
  * was a deployed site missing images.
  *
  * Existing files are kept unless --force. Forced replacements are moved to
- * `.shirones-backup/` first, so even an explicit refresh never destroys the
+ * `.kinex-backup/` first, so even an explicit refresh never destroys the
  * previous copy.
  */
 async function mergeDirectory(from, to, { force }) {
@@ -354,7 +354,7 @@ async function ensurePackageJson(
 			[packageName]: version ? `^${version}` : "latest",
 		};
 		const pkg = {
-			name: basename(CWD) || "shirone-site",
+			name: basename(CWD) || "kinex-site",
 			version: "0.0.1",
 			private: true,
 			type: "module",
@@ -445,7 +445,7 @@ async function ensurePackageJson(
 		}
 	}
 	// A fresh project gets the package pin above. On an explicit `--update`,
-	// advance an older Shirone-generated pin to the current package pin too;
+	// advance an older Kinex-generated pin to the current package pin too;
 	// otherwise the project would keep running the previous release's pnpm even
 	// after the user updated the theme. Do not touch a user's package manager
 	// during an ordinary init.
@@ -584,7 +584,7 @@ function detectPackageManager() {
 
 /** Detect the installed pnpm outside the user's project metadata. */
 function detectCurrentPnpmVersion() {
-	const probeDir = mkdtempSync(join(tmpdir(), "shirones-pnpm-"));
+	const probeDir = mkdtempSync(join(tmpdir(), "kinex-pnpm-"));
 	try {
 		const result = spawnSync("pnpm", ["--version"], {
 			cwd: probeDir,
@@ -658,7 +658,7 @@ function runPinnedPnpm(args, packageManager) {
  * directory: writing the missing peer dependencies into package.json is only
  * half the job — they still have to actually be installed (astro included).
  * Reuses whatever is already in the store, so this is a fast no-op when the
- * user already ran `pnpm add shirones` beforehand.
+ * user already ran `pnpm add kinex` beforehand.
  */
 async function installDependencies() {
 	const pm = detectPackageManager();
@@ -689,7 +689,7 @@ async function installDependencies() {
 
 /**
  * Write a tsconfig that teaches the editor about the theme's path aliases, so
- * `@/types/config` resolves while editing files under `shirones/config/`.
+ * `@/types/config` resolves while editing files under `kinex/config/`.
  */
 async function readJsoncTsConfig(tsconfigPath) {
 	const original = await readFile(tsconfigPath, "utf8");
@@ -706,7 +706,7 @@ async function readJsoncTsConfig(tsconfigPath) {
 			error.message.includes("jsonc-parser")
 		) {
 			throw new Error(
-				"The installed shirones package is missing its jsonc-parser runtime dependency; reinstall the package and retry.",
+				"The installed kinex package is missing its jsonc-parser runtime dependency; reinstall the package and retry.",
 				{ cause: error },
 			);
 		}
@@ -719,7 +719,7 @@ async function readJsoncTsConfig(tsconfigPath) {
 		const { error, offset } = parseErrors[0];
 		throw new Error(
 			`Could not parse tsconfig.json (JSONC error ${error} at offset ${offset}); ` +
-				"fix the file and run `shirones init` again.",
+				"fix the file and run `kinex init` again.",
 		);
 	}
 	if (!value || typeof value !== "object" || Array.isArray(value)) {
@@ -867,7 +867,7 @@ const ASTRO_CONFIG_FILENAMES = [
 	"astro.config.cjs",
 ];
 
-const BACKUP_DIR = ".shirones-backup";
+const BACKUP_DIR = ".kinex-backup";
 
 /** Move a file out of the way instead of deleting the user's work. */
 async function backup(relativePath) {
@@ -1050,15 +1050,15 @@ function astroConfigThemeStatus(source, packageName) {
 		const named = /\{([^}]*)\}/.exec(clause)?.[1];
 		if (named) {
 			for (const item of named.split(",")) {
-				const binding = /^\s*shirones(?:\s+as\s+([A-Za-z_$][\w$]*))?\s*$/.exec(
+				const binding = /^\s*kinex(?:\s+as\s+([A-Za-z_$][\w$]*))?\s*$/.exec(
 					item,
 				);
-				if (binding) targets.push(binding[1] ?? "shirones");
+				if (binding) targets.push(binding[1] ?? "kinex");
 			}
 		}
 		const namespace = /\*\s+as\s+([A-Za-z_$][\w$]*)/.exec(clause)?.[1];
 		if (namespace) {
-			targets.push(`${namespace}.default`, `${namespace}.shirones`);
+			targets.push(`${namespace}.default`, `${namespace}.kinex`);
 		}
 	}
 
@@ -1112,7 +1112,7 @@ function astroConfigThemeStatus(source, packageName) {
 	});
 	const requireCallPattern = new RegExp(
 		`\\brequire\\s*\\(\\s*(["'])${escapedPackageName}\\1\\s*\\)` +
-			"\\s*(?:\\.\\s*(?:default|shirones)\\s*)?\\s*\\(",
+			"\\s*(?:\\.\\s*(?:default|kinex)\\s*)?\\s*\\(",
 		"g",
 	);
 	const hasRequireCall = [...listSource.matchAll(requireCallPattern)].some(
@@ -1614,7 +1614,7 @@ async function checkAndUpdate(packageName, { apply, restorePublic }) {
 
 		if (!apply) {
 			console.log(
-				`\n${colours.dim}Nothing was changed. Run \`npx shirones init --update\` to restore the missing files and refresh the scaffold.${colours.reset}\n`,
+				`\n${colours.dim}Nothing was changed. Run \`npx kinex init --update\` to restore the missing files and refresh the scaffold.${colours.reset}\n`,
 			);
 			return;
 		}
@@ -1648,7 +1648,7 @@ async function checkAndUpdate(packageName, { apply, restorePublic }) {
 		await restorePublicAssets();
 	} else {
 		log.skip(
-			"public left as is (run `npx shirones init --public` to re-add missing template assets)",
+			"public left as is (run `npx kinex init --public` to re-add missing template assets)",
 		);
 	}
 	await mkdir(join(CWD, "src/icons"), { recursive: true });
@@ -1703,14 +1703,14 @@ async function init(args) {
 	}
 
 	console.log(
-		`\n${colours.bold}Shirone${colours.reset} · initialising project`,
+		`\n${colours.bold}Kinex${colours.reset} · initialising project`,
 	);
 
 	// 1. Content + configuration.
 	//
 	// `--force` means exactly what it says: replace the template-owned tree.
 	// Move the complete old tree first so the user can recover any content or
-	// config they want from `.shirones-backup/`.
+	// config they want from `.kinex-backup/`.
 	if (force) {
 		await replaceDirectory(
 			join(TEMPLATE_DIR, CONTENT_ROOT),
@@ -1871,7 +1871,7 @@ async function info() {
 		);
 	};
 
-	console.log(`\n${colours.bold}Shirone project info${colours.reset}`);
+	console.log(`\n${colours.bold}Kinex project info${colours.reset}`);
 	section("Package");
 	row(
 		"package",
@@ -1930,7 +1930,7 @@ async function info() {
 
 	if (!initialized) {
 		console.log(
-			`\n${colours.dim}Run \`npx shirones init\` to scaffold this project.${colours.reset}\n`,
+			`\n${colours.dim}Run \`npx kinex init\` to scaffold this project.${colours.reset}\n`,
 		);
 		return;
 	}
@@ -1954,7 +1954,7 @@ async function info() {
 		);
 		listPreview("missing root", drift.missingRoot);
 		console.log(
-			`    ${colours.dim}Run \`npx shirones init --update\` to restore safe missing files.${colours.reset}`,
+			`    ${colours.dim}Run \`npx kinex init --update\` to restore safe missing files.${colours.reset}`,
 		);
 	}
 	console.log();
@@ -1962,7 +1962,7 @@ async function info() {
 
 function help() {
 	console.log(`
-${colours.bold}Shirone CLI${colours.reset}
+${colours.bold}Kinex CLI${colours.reset}
 
   ${colours.cyan}init${colours.reset}                 Scaffold the project — or report drift on an existing one
   ${colours.cyan}init${colours.reset} ${colours.dim}--update${colours.reset}        Restore missing files and refresh the scaffold (never overwrites your files)

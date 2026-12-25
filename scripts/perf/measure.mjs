@@ -1,5 +1,5 @@
 /**
- * Shirone Performance Measurement Tool (P3 Observability)
+ * Kinex Performance Measurement Tool (P3 Observability)
  * Measures LCP, CLS, FCP, TTFB, and DOM ready times across key pages.
  */
 

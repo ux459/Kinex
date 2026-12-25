@@ -547,7 +547,7 @@ function describeRefOrigin(source) {
 console.log(
 	"================================================================================",
 );
-console.log("             Shirone Content Separation Status & Connectivity Report");
+console.log("             Kinex Content Separation Status & Connectivity Report");
 console.log(
 	"================================================================================\n",
 );
