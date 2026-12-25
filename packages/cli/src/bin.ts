@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import path from "node:path";
 import { boot } from "../../bootstrapper/src/index.ts";
-import { createBuildPlans, scanDirectAstroBuilds, writeBuildManifest } from "../../build/src/index.ts";
+import { createBuildPlans, scanDirectAstroBuilds, writeBuildManifest, writeConfigSnapshot } from "../../build/src/index.ts";
 import { runAstroBuild } from "../../astro-driver/src/index.ts";
 import {
 	assertTenantColumns,
@@ -132,7 +132,22 @@ async function main(): Promise<number> {
 				return 0;
 			}
 
+			const configFile = path.join(rootDir, "src", "user", "user-config.ts");
 			for (const plan of plans) {
+				try {
+					const handle = createDbHandle();
+					try {
+						const snapshot = await writeConfigSnapshot(handle.pool, plan.tenantId, configFile);
+						console.log(
+							`  配置快照：${snapshot.keys} 个键 / ${snapshot.domains} 个领域（MySQL）`,
+						);
+					} finally {
+						await handle.close();
+					}
+				} catch (error) {
+					console.log(`  配置快照：沿用仓库文件（${(error as Error).message}）`);
+				}
+
 				await runAstroBuild({
 					rootDir,
 					tenantId: plan.tenantId,

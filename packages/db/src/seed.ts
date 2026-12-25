@@ -12,8 +12,11 @@ export async function seedDefaultTenant(pool: Pool): Promise<void> {
 	);
 
 	await setConfig(pool, DEFAULT_TENANT_ID, "site.title", "Kinex");
-	await setConfig(pool, DEFAULT_TENANT_ID, "site.locale", "zh-CN");
+	await setConfig(pool, DEFAULT_TENANT_ID, "site.lang", "zh_CN");
 	await setConfig(pool, DEFAULT_TENANT_ID, "motion.enabled", true);
+	await pool.execute("DELETE FROM site_config WHERE tenant_id = ? AND config_key = 'site.locale'", [
+		DEFAULT_TENANT_ID,
+	]);
 }
 
 export async function setConfig(
