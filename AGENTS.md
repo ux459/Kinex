@@ -44,7 +44,9 @@ node packages/cli/src/bin.ts check          # manifests, site DSL, build entry p
 node packages/cli/src/bin.ts db             # tenant column and index checks
 node packages/cli/src/bin.ts build --dry-run
 node packages/cli/src/bin.ts build          # real build, writes dist/<tenant>/.kinex/build.json
-node --test packages/runtime/test/*.test.ts packages/db/test/*.test.ts packages/build/test/*.test.ts
+node packages/cli/src/bin.ts admin <email> <password>
+node packages/cli/src/bin.ts serve --port 3100   # /admin login, config editor, build trigger
+node --test packages/runtime/test/*.test.ts packages/db/test/*.test.ts packages/build/test/*.test.ts packages/server/test/*.test.ts
 ```
 
 A change is not done until the smallest relevant command above has been run and

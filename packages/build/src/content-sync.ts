@@ -63,6 +63,21 @@ export function renderPostMarkdown(row: DbPostRow): string {
 	return lines.join("\n");
 }
 
+export interface DbPageRow {
+	slug: string;
+	title: string;
+	body: string | null;
+	updated_at: Date | string | null;
+}
+
+export function renderPageMarkdown(row: DbPageRow): string {
+	const lines = ["---", `title: ${yaml(row.title)}`];
+	const updated = toIsoDate(row.updated_at);
+	if (updated) lines.push(`updated: ${updated}`);
+	lines.push("---", "", row.body ?? "");
+	return lines.join("\n");
+}
+
 export interface SyncResult {
 	written: number;
 	removed: number;
@@ -71,10 +86,41 @@ export interface SyncResult {
 
 const MANIFEST = ".kinex-generated.json";
 
+interface MaterializeItem {
+	slug: string;
+	markdown: string;
+}
+
+/** Writes markdown files and removes anything the previous manifest owned but the DB no longer has. */
+function materialize(dir: string, items: MaterializeItem[], skipped: string[]): SyncResult {
+	mkdirSync(dir, { recursive: true });
+	const manifestPath = path.join(dir, MANIFEST);
+	const previous: string[] = existsSync(manifestPath)
+		? (JSON.parse(readFileSync(manifestPath, "utf8")) as string[])
+		: [];
+
+	const written = items.map((item) => item.slug);
+	for (const item of items) {
+		writeFileSync(path.join(dir, `${item.slug}.md`), item.markdown);
+	}
+
+	let removed = 0;
+	for (const slug of previous) {
+		if (written.includes(slug)) continue;
+		const file = path.join(dir, `${slug}.md`);
+		if (existsSync(file)) {
+			rmSync(file);
+			removed += 1;
+		}
+	}
+
+	writeFileSync(manifestPath, `${JSON.stringify(written, null, "\t")}\n`);
+	return { written: written.length, removed, skipped };
+}
+
 /**
- * Materializes published posts from MySQL into the content directory before an
- * Astro build. Files are disposable: the manifest tracks what this function owns,
- * so stale pages disappear without touching anything else.
+ * Materializes published posts from MySQL before an Astro build. Files are
+ * disposable: the manifest tracks what this function owns.
  */
 export async function syncPostsFromDb(
 	pool: Pool,
@@ -91,35 +137,44 @@ export async function syncPostsFromDb(
 		[tenant.id],
 	);
 
-	mkdirSync(postsDir, { recursive: true });
-	const manifestPath = path.join(postsDir, MANIFEST);
-	const previous: string[] = existsSync(manifestPath)
-		? (JSON.parse(readFileSync(manifestPath, "utf8")) as string[])
-		: [];
-
-	const written: string[] = [];
+	const items: MaterializeItem[] = [];
 	const skipped: string[] = [];
-
 	for (const row of rows) {
 		if (!isValidSlug(row.slug)) {
 			skipped.push(row.slug);
 			continue;
 		}
-		writeFileSync(path.join(postsDir, `${row.slug}.md`), renderPostMarkdown(row));
-		written.push(row.slug);
+		items.push({ slug: row.slug, markdown: renderPostMarkdown(row) });
 	}
 
-	let removed = 0;
-	for (const slug of previous) {
-		if (written.includes(slug)) continue;
-		const file = path.join(postsDir, `${slug}.md`);
-		if (existsSync(file)) {
-			rmSync(file);
-			removed += 1;
+	return materialize(postsDir, items, skipped);
+}
+
+/** Materializes admin-created pages (/p/<slug>) from the `page` table. */
+export async function syncPagesFromDb(
+	pool: Pool,
+	tenantIdOrSlug: string,
+	pagesDir: string,
+): Promise<SyncResult> {
+	const tenant = await resolveTenant(pool, tenantIdOrSlug);
+	if (!tenant) throw new Error(`内容同步失败：未知租户 ${tenantIdOrSlug}`);
+
+	const [rows] = await pool.query<
+		Array<{ slug: string; title: string; body: string | null; updated_at: Date | null }>
+	>(
+		"SELECT slug, title, body, updated_at FROM page WHERE tenant_id = ? AND status = 'published' ORDER BY slug",
+		[tenant.id],
+	);
+
+	const items: MaterializeItem[] = [];
+	const skipped: string[] = [];
+	for (const row of rows) {
+		if (!isValidSlug(row.slug)) {
+			skipped.push(row.slug);
+			continue;
 		}
+		items.push({ slug: row.slug, markdown: renderPageMarkdown(row) });
 	}
 
-	writeFileSync(manifestPath, `${JSON.stringify(written, null, "\t")}\n`);
-
-	return { written: written.length, removed, skipped };
+	return materialize(pagesDir, items, skipped);
 }

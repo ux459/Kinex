@@ -60,7 +60,6 @@ export default function kinexRoutes(): AstroIntegration {
 
 					const normalized = meta.file.split(path.sep).join("/");
 					if (normalized.includes("/src/pages/")) continue;
-					if (route.includes("[")) continue;
 
 					injectRoute({ pattern: route, entrypoint: meta.file });
 					injected += 1;

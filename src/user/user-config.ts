@@ -6,7 +6,10 @@
 /** 领域名 -> 该领域的用户覆盖值。 */
 export const userConfigOverrides: Readonly<Record<string, unknown>> = {
 	"motion": {
-		"enabled": true
+		"durationMs": 320,
+		"easing": "cubic-bezier(0.2, 0, 0, 1)",
+		"enabled": true,
+		"intensity": 1
 	},
 	"site": {
 		"lang": "zh_CN",

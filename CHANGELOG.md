@@ -9,6 +9,9 @@ Kinex starts at 0.1.0; `2.x` and earlier entries are upstream Shirone history, k
 - 引导器 + 插件运行时 + SDK + CLI，`kinex graph/check/build/serve/db` 可用
 - 13 张表、租户列与索引校验、`TenantStore`、按版本失效的 `ConfigBus`
 - MySQL 实连：`kinex db migrate/seed/status`、Drizzle 查询、`configVersion` 写入产物 manifest
+- `kinex build` 从 MySQL 生成配置快照与文章 Markdown；示例内容移出仓库
+- `kinex:routes` 注入 16 条静态路由；`kinex serve`（3100）提供登录、配置编辑与构建触发
+- 后台可创建 `/p/<slug>` 内容页；HMAC Webhook 可触发构建；动效令牌从 MySQL 生成 CSS 变量
 - 构建计划、插件图哈希、`.kinex/build.json` 产物 manifest
 - Astro 程序化驱动；`astro build` 被三道闸拒绝
 - `theme-shirone` 登记 19 条真实路由（含 `/me` 个人主页）、3 个内容类型、3 个动效预设；移除演示插件
@@ -18,6 +21,9 @@ Kinex starts at 0.1.0; `2.x` and earlier entries are upstream Shirone history, k
 - Bootstrapper + plugin runtime + SDK + CLI; `kinex graph/check/build/serve/db` work
 - 13 tables, tenant column/index checks, `TenantStore`, version-aware `ConfigBus`
 - Real MySQL: `kinex db migrate/seed/status`, Drizzle reads, `configVersion` recorded in build manifests
+- `kinex build` writes a config snapshot and post Markdown from MySQL; sample content moved out
+- `kinex:routes` injects 16 static routes; `kinex serve` (3100) offers login, config editing and build triggers
+- Admin creates `/p/<slug>` content pages; HMAC webhook triggers builds; motion tokens compile to CSS variables
 - Build plans, plugin graph hash, `.kinex/build.json` artifact manifest
 - Programmatic Astro driver; direct `astro build` rejected by three gates
 - `theme-shirone` registers 19 real routes (including the `/me` personal page), 3 content types, 3 motion presets; demo plugin removed

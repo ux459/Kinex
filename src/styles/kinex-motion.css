@@ -1,0 +1,12 @@
+:root {
+	--kinex-motion-duration: 320ms;
+	--kinex-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+	--kinex-motion-intensity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--kinex-motion-duration: 0ms;
+		--kinex-motion-intensity: 0;
+	}
+}

@@ -14,6 +14,9 @@ export async function seedDefaultTenant(pool: Pool): Promise<void> {
 	await setConfig(pool, DEFAULT_TENANT_ID, "site.title", "Kinex");
 	await setConfig(pool, DEFAULT_TENANT_ID, "site.lang", "zh_CN");
 	await setConfig(pool, DEFAULT_TENANT_ID, "motion.enabled", true);
+	await setConfig(pool, DEFAULT_TENANT_ID, "motion.durationMs", 320);
+	await setConfig(pool, DEFAULT_TENANT_ID, "motion.easing", "cubic-bezier(0.2, 0, 0, 1)");
+	await setConfig(pool, DEFAULT_TENANT_ID, "motion.intensity", 1);
 	await pool.execute("DELETE FROM site_config WHERE tenant_id = ? AND config_key = 'site.locale'", [
 		DEFAULT_TENANT_ID,
 	]);

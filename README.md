@@ -39,8 +39,8 @@ verification uses actual builds rather than fixtures.
 | P1 | schema, tenant isolation, config bus, MySQL driver | done |
 | P2 | build plans, artifacts, Astro driver, build gates | done |
 | P3 | plugin-driven routing and rendering | in progress: 16 static routes injected via `kinex:routes`; home, post and series detail still file-based |
-| P4 | admin, auth, build queue, webhook | not started |
-| P5 | site-wide shared-container transitions | not started |
+| P4 | admin, auth, build queue, webhook | in progress: `kinex serve` (3100) with scrypt login, config editor, content pages, HMAC webhook and build trigger; queue pending |
+| P5 | site-wide shared-container transitions | partial: MySQL motion tokens drive CSS variables; View Transitions wiring pending |
 | P6 | remote plugin install, worker RPC | not started |
 
 Astro currently still renders the file-based pages in `src/pages/`;

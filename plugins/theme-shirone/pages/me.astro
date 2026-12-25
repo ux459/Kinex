@@ -98,7 +98,7 @@ const statItems = [
 		<div class="grid gap-5 lg:grid-cols-2">
 			{works.map((work) => (
 				<a href={work.href} target="_blank" rel="noreferrer" class="group block">
-					<Card color="var(--card-bg)" radius="l" class="h-full p-6 transition-transform group-hover:-translate-y-0.5">
+					<Card color="var(--card-bg)" radius="l" class="h-full p-6 group-hover:-translate-y-0.5" style="transition: transform var(--kinex-motion-duration) var(--kinex-motion-easing)">
 						<div class="flex flex-col gap-3">
 							<span class="text-xs uppercase tracking-widest text-[var(--secondary-text-color)]">{work.tag}</span>
 							<h2 class="text-xl font-semibold text-[var(--primary-text-color)]">{work.name}</h2>

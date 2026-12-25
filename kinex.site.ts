@@ -22,9 +22,9 @@ export default defineSite({
 		"/skills": page("theme-shirone:Skills"),
 		"/tags": page("theme-shirone:Tags"),
 		"/timeline": page("theme-shirone:Timeline"),
+		"/p/[slug]": page("theme-shirone:PageDetail"),
 	},
 	slots: {
 		sidebar: [slot("theme-shirone:Profile")],
 	},
-	contentPages: { prefix: "/p" },
 });

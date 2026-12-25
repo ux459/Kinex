@@ -74,6 +74,14 @@ const specCollection = defineCollection({
 	schema: z.object({}),
 });
 
+const pagesCollection = defineCollection({
+	loader: glob({ base: "./src/content/pages", pattern: "**/*.{md,mdx}" }),
+	schema: z.object({
+		title: z.string(),
+		updated: z.date().optional(),
+	}),
+});
+
 /**
  * 系列实体集合：每篇 = 一个系列。body 是可选总览，未写则系列页仅列文章。
  * defaultCategory 是回退值（显式 category 优先），解析见 utils/series-utils.ts。
@@ -118,6 +126,7 @@ const momentsCollection = defineCollection({
 
 export const collections = {
 	posts: postsCollection,
+	pages: pagesCollection,
 	spec: specCollection,
 	series: seriesCollection,
 	moments: momentsCollection,

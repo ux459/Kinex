@@ -81,3 +81,5 @@ artifacts/shirone-ai-*
 # generated content materialized from MySQL by `kinex build`
 src/content/posts/*
 !src/content/posts/.gitkeep
+src/content/pages/*
+!src/content/pages/.gitkeep

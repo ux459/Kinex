@@ -35,8 +35,8 @@ Kinex 是一个 TypeScript 站点运行时与构建编排器。唯一不是插�
 | P1 | 表结构、租户隔离、配置总线、MySQL 驱动 | 完成 |
 | P2 | 构建计划、产物 manifest、Astro 驱动、构建闸 | 完成 |
 | P3 | 插件接管路由与渲染 | 进行中：16 条静态路由已由 `kinex:routes` 注入；首页、文章、系列详情仍走文件路由 |
-| P4 | 后台、认证、构建队列、Webhook | 未开始 |
-| P5 | 全站共享容器过渡 | 未开始 |
+| P4 | 后台、认证、构建队列、Webhook | 进行中：`kinex serve`（3100）已有 scrypt 登录、配置编辑、内容页创建、HMAC Webhook 与构建触发；队列待补 |
+| P5 | 全站共享容器过渡 | 部分：MySQL 动效令牌驱动 CSS 变量；View Transitions 接入待做 |
 | P6 | 远程插件安装、worker RPC | 未开始 |
 
 目前 Astro 仍按 `src/pages/` 的文件路由出页；`plugins/theme-shirone` 已把真实

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import path from "node:path";
 import { boot } from "../../bootstrapper/src/index.ts";
-import { createBuildPlans, scanDirectAstroBuilds, syncPostsFromDb, writeBuildManifest, writeConfigSnapshot } from "../../build/src/index.ts";
+import { createBuildPlans, scanDirectAstroBuilds, syncPagesFromDb, syncPostsFromDb, writeBuildManifest, writeConfigSnapshot, writeMotionCss } from "../../build/src/index.ts";
 import { runAstroBuild } from "../../astro-driver/src/index.ts";
 import {
 	assertTenantColumns,
@@ -16,6 +16,7 @@ import {
 	schemaSql,
 	seedDefaultTenant,
 } from "../../db/src/index.ts";
+import { createAdminUser, createKinexServer } from "../../server/src/index.ts";
 import type { KinexRuntime } from "../../runtime/src/start.ts";
 
 const args = process.argv.slice(2);
@@ -134,6 +135,7 @@ async function main(): Promise<number> {
 
 			const configFile = path.join(rootDir, "src", "user", "user-config.ts");
 			const postsDir = path.join(rootDir, "src", "content", "posts");
+			const pagesDir = path.join(rootDir, "src", "content", "pages");
 			for (const plan of plans) {
 				try {
 					const handle = createDbHandle();
@@ -146,6 +148,14 @@ async function main(): Promise<number> {
 						console.log(
 							`  内容同步：${sync.written} 篇（移除 ${sync.removed}，跳过 ${sync.skipped.length}）`,
 						);
+						const pageSync = await syncPagesFromDb(handle.pool, plan.tenantId, pagesDir);
+						console.log(`  页面同步：${pageSync.written} 篇（移除 ${pageSync.removed}）`);
+						const motion = await writeMotionCss(
+							handle.pool,
+							plan.tenantId,
+							path.join(rootDir, "src", "styles", "kinex-motion.css"),
+						);
+						console.log(`  动效令牌：${motion.enabled ? `${motion.durationMs}ms` : "已关闭"}`);
 					} finally {
 						await handle.close();
 					}
@@ -166,8 +176,27 @@ async function main(): Promise<number> {
 		}
 
 		case "serve": {
-			console.error("kinex serve：服务模式将在 P4 接线（默认端口 3100）。");
-			return 2;
+			const portFlag = args.indexOf("--port");
+			const port = portFlag === -1 ? 3100 : Number(args[portFlag + 1]);
+			if (!Number.isInteger(port) || port <= 0 || port > 65535) {
+				console.error("--port 需要一个合法端口");
+				return 1;
+			}
+			await createKinexServer({ rootDir, port });
+			console.log(`kinex serve：http://127.0.0.1:${port}/admin`);
+			return 0;
+		}
+
+		case "admin": {
+			const email = args[1];
+			const password = args[2];
+			if (!email || !password) {
+				console.error("用法：kinex admin <email> <password>");
+				return 1;
+			}
+			await createAdminUser(email, password);
+			console.log(`管理员已写入：${email}`);
+			return 0;
 		}
 
 		case "db": {
@@ -230,7 +259,8 @@ async function main(): Promise<number> {
   kinex graph     打印插件图与能力归属
   kinex check     校验插件清单、站点 DSL 与构建入口
   kinex build     静态构建（--tenant <id> | --all，--server 出 SSR，--dry-run 只出计划）
-  kinex serve     服务模式，默认 3100（P4 接线）
+  kinex serve     服务模式，默认 3100（/admin 登录、配置编辑、触发构建）
+  kinex admin     创建或重置管理员：kinex admin <email> <password>
   kinex db        表结构校验；kinex db sql 输出 DDL
 
 环境变量：
