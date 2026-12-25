@@ -66,6 +66,7 @@ jobs:
           set -euo pipefail
           echo "::add-mask::$PAGES_TOKEN"
           cd site
+          touch .nojekyll
           git init -q
           git checkout -qb gh-pages
           git -c user.name="github-actions[bot]" \
