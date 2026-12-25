@@ -140,6 +140,11 @@ export const LinkPresets: Record<string, NavBarLink> = {
 const defaultNavBarConfig: NavBarConfig = {
 	links: [
 		LinkPresets.Home,
+		{
+			name: "Me",
+			icon: "material-symbols:person-rounded",
+			url: "/me/",
+		},
 		LinkPresets.Archive,
 		LinkPresets.Friends,
 		LinkPresets.Moments,

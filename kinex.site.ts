@@ -4,6 +4,7 @@ export default defineSite({
 	plugins: ["theme-shirone"],
 	routes: {
 		"/": page("theme-shirone:Home"),
+		"/me": page("theme-shirone:Me"),
 		"/posts/[slug]": page("theme-shirone:Post"),
 		"/archive": page("theme-shirone:Archive"),
 		"/about": page("theme-shirone:About"),

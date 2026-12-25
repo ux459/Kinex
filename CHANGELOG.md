@@ -11,7 +11,7 @@ Kinex starts at 0.1.0; `2.x` and earlier entries are upstream Shirone history, k
 - MySQL 实连：`kinex db migrate/seed/status`、Drizzle 查询、`configVersion` 写入产物 manifest
 - 构建计划、插件图哈希、`.kinex/build.json` 产物 manifest
 - Astro 程序化驱动；`astro build` 被三道闸拒绝
-- `theme-shirone` 登记 18 条真实路由、3 个内容类型、3 个动效预设；移除演示插件
+- `theme-shirone` 登记 19 条真实路由（含 `/me` 个人主页）、3 个内容类型、3 个动效预设；移除演示插件
 - SVG：动效标识、两种分段装饰、构建流程演示、12 个图标
 
 ### English
@@ -20,7 +20,7 @@ Kinex starts at 0.1.0; `2.x` and earlier entries are upstream Shirone history, k
 - Real MySQL: `kinex db migrate/seed/status`, Drizzle reads, `configVersion` recorded in build manifests
 - Build plans, plugin graph hash, `.kinex/build.json` artifact manifest
 - Programmatic Astro driver; direct `astro build` rejected by three gates
-- `theme-shirone` registers 18 real routes, 3 content types, 3 motion presets; demo plugin removed
+- `theme-shirone` registers 19 real routes (including the `/me` personal page), 3 content types, 3 motion presets; demo plugin removed
 - SVG: animated logo, two dividers, pipeline demo, 12 icons
 
 ## 上游历史 / Upstream history

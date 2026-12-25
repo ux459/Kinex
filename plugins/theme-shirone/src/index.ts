@@ -28,6 +28,7 @@ const theme: PluginDefinition = {
 		provides: [
 			"theme",
 			"page:/",
+			"page:/me",
 			"page:/posts/[slug]",
 			"page:/archive",
 			"page:/about",
@@ -55,6 +56,7 @@ const theme: PluginDefinition = {
 	},
 	pages: {
 		Home: pageFile("../../../src/pages/[...page].astro"),
+		Me: pageFile("../../../src/pages/me.astro"),
 		Post: pageFile("../../../src/pages/posts/[...slug].astro"),
 		Archive: pageFile("../../../src/pages/archive.astro"),
 		About: pageFile("../../../src/pages/about.astro"),

@@ -15,5 +15,15 @@ export const profileConfig: ProfileConfig = withUserConfig("profile", {
 			icon: "fa7-brands:github",
 			url: "https://github.com/ux459",
 		},
+		{
+			name: "Email",
+			icon: "fa7-solid:envelope",
+			url: "mailto:ux459@foxmail.com",
+		},
+		{
+			name: "X",
+			icon: "fa7-brands:x-twitter",
+			url: "https://x.com/AroUX459",
+		},
 	],
 });

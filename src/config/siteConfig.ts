@@ -72,9 +72,10 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 			enable: true,
 			title: "Kinex",
 			subtitle: [
-				"引导器 + 全插件运行时",
-				"静态为主，服务可选",
-				"把建站变成一件可编排的事",
+				"风经过的地方，文字替我记得",
+				"Where the wind passes, words remember",
+				"把日子写轻一点",
+				"Write the days down, softly",
 			],
 			typewriter: {
 				// 副标题逐字显示；关闭后直接显示完整副标题。

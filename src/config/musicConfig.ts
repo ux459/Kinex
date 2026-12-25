@@ -49,7 +49,7 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export const musicConfig: MusicConfig = withUserConfig("music", {
-	enable: true,
+	enable: false, // 尚无真实音源；拿到本地/直链音频后再开启
 	provider: "mixed",
 	// tracks: [
 	// 	{
