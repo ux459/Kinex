@@ -60,8 +60,9 @@ its real output recorded. Never report a build, test or push that did not happen
   live `configVersion` when the database is reachable and 0 otherwise; CI has no
   database, so it builds from the committed config modules.
 - `plugins/theme-shirone` registers the real routes, content types and motion
-  presets against `src/pages/**`. It is a real registration, not a renderer: Astro
-  still builds file-based pages until P3 lands.
+  presets against the theme. `packages/astro-driver/src/routes.ts` injects every
+  static route whose page file lives inside the plugin; home, post and series
+  detail still use Astro's file routing until the migration finishes.
 - `assets/svg` holds animated logo, dividers, the pipeline demo and the icon set.
   Keep SMIL/CSS only, no scripts, no `foreignObject`, always add a
   `prefers-reduced-motion` fallback.

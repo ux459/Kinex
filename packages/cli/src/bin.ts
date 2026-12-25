@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import path from "node:path";
 import { boot } from "../../bootstrapper/src/index.ts";
-import { createBuildPlans, scanDirectAstroBuilds, writeBuildManifest, writeConfigSnapshot } from "../../build/src/index.ts";
+import { createBuildPlans, scanDirectAstroBuilds, syncPostsFromDb, writeBuildManifest, writeConfigSnapshot } from "../../build/src/index.ts";
 import { runAstroBuild } from "../../astro-driver/src/index.ts";
 import {
 	assertTenantColumns,
@@ -133,6 +133,7 @@ async function main(): Promise<number> {
 			}
 
 			const configFile = path.join(rootDir, "src", "user", "user-config.ts");
+			const postsDir = path.join(rootDir, "src", "content", "posts");
 			for (const plan of plans) {
 				try {
 					const handle = createDbHandle();
@@ -141,11 +142,15 @@ async function main(): Promise<number> {
 						console.log(
 							`  配置快照：${snapshot.keys} 个键 / ${snapshot.domains} 个领域（MySQL）`,
 						);
+						const sync = await syncPostsFromDb(handle.pool, plan.tenantId, postsDir);
+						console.log(
+							`  内容同步：${sync.written} 篇（移除 ${sync.removed}，跳过 ${sync.skipped.length}）`,
+						);
 					} finally {
 						await handle.close();
 					}
 				} catch (error) {
-					console.log(`  配置快照：沿用仓库文件（${(error as Error).message}）`);
+					console.log(`  配置/内容：沿用仓库文件（${(error as Error).message}）`);
 				}
 
 				await runAstroBuild({

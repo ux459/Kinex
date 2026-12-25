@@ -38,7 +38,7 @@ verification uses actual builds rather than fixtures.
 | P0 | bootstrapper, plugin runtime, SDK, CLI | done |
 | P1 | schema, tenant isolation, config bus, MySQL driver | done |
 | P2 | build plans, artifacts, Astro driver, build gates | done |
-| P3 | plugin-driven routing and rendering | not started |
+| P3 | plugin-driven routing and rendering | in progress: 16 static routes injected via `kinex:routes`; home, post and series detail still file-based |
 | P4 | admin, auth, build queue, webhook | not started |
 | P5 | site-wide shared-container transitions | not started |
 | P6 | remote plugin install, worker RPC | not started |
