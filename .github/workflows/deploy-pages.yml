@@ -1,0 +1,74 @@
+name: deploy-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Content lives outside this repository; the admin/backend triggers this event.
+  repository_dispatch:
+    types: [content-updated]
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Check plugin graph and build entry points
+        run: node packages/cli/src/bin.ts check
+
+      - name: Build static site
+        run: node packages/cli/src/bin.ts build --tenant default
+        env:
+          KINEX_TENANTS: default
+
+      - name: Write custom domain
+        run: echo "cobo.zh.kg" > dist/default/CNAME
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist/default
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+
+      - name: Publish to ux459.github.io
+        env:
+          PAGES_TOKEN: ${{ secrets.GH_PAGES_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "::add-mask::$PAGES_TOKEN"
+          cd site
+          git init -q
+          git checkout -qb gh-pages
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "deploy ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${PAGES_TOKEN}@github.com/ux459/ux459.github.io.git" gh-pages

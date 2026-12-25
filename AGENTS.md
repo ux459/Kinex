@@ -55,8 +55,10 @@ its real output recorded. Never report a build, test or push that did not happen
 - `kinex.boot.ts` → `packages/bootstrapper` → `packages/runtime/src/start.ts`.
 - `packages/runtime` owns graph resolution (`graph.ts`), site validation
   (`site.ts`), contexts (`contexts.ts`) and setup isolation (`start.ts`).
-- `packages/db` owns the schema, `TenantStore` and `ConfigBus`; the Drizzle/mysql2
-  driver is not wired yet, so no code may claim MySQL persistence works.
+- `packages/db` owns the schema, `TenantStore` and `ConfigBus`, plus the real
+  Drizzle/mysql2 connection (`kinex db migrate|seed|status`). Builds record the
+  live `configVersion` when the database is reachable and 0 otherwise; CI has no
+  database, so it builds from the committed config modules.
 - `plugins/theme-shirone` registers the real routes, content types and motion
   presets against `src/pages/**`. It is a real registration, not a renderer: Astro
   still builds file-based pages until P3 lands.
