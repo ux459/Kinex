@@ -40,8 +40,10 @@ jobs:
         env:
           KINEX_TENANTS: default
 
-      - name: Write custom domain
-        run: echo "cobo.zh.kg" > dist/default/CNAME
+      - name: Write custom domain and disable Jekyll
+        run: |
+          echo "cobo.zh.kg" > dist/default/CNAME
+          touch dist/default/.nojekyll
 
       - uses: actions/upload-artifact@v4
         with:
