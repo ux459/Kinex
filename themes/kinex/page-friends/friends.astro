@@ -1,0 +1,28 @@
+---
+import FriendSection from "@kinex/theme/feature-friends/FriendSection.svelte";
+import I18nKey from "@kinex/theme/core-i18n/i18nKey.ts";
+import MainGridLayout from "@kinex/theme/core-layout/MainGridLayout.astro";
+import { resolveI18nText } from "@kinex/theme/core-config/i18n-utils.ts";
+import { friendsConfig } from "@kinex/theme/core-config/friendsConfig.ts";
+import { getFriendsList } from "../../../data/friends.ts";
+
+if (!friendsConfig.enable) {
+	return Astro.redirect("/404/");
+}
+
+const pageTitle = resolveI18nText(friendsConfig.title, I18nKey.friends);
+const pageDescription = resolveI18nText(
+	friendsConfig.description,
+	I18nKey.friendsBanner,
+);
+---
+
+<MainGridLayout title={pageTitle} description={pageDescription} page="friends">
+	<FriendSection
+		friends={getFriendsList()}
+		title={pageTitle}
+		subtitle={pageDescription}
+		pageSize={friendsConfig.pageSize}
+		client:visible
+	/>
+</MainGridLayout>

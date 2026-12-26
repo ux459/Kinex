@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { runFontSubsetting } from "../src/integration/fonts.ts";
+import { runFontSubsetting } from "../packages/astro-driver/integration/fonts.ts";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fontAsset = (name) =>
@@ -16,9 +16,9 @@ test.after(() => rmSync(root, { recursive: true, force: true }));
 for (const dir of [
 	join(root, "project"),
 	join(root, "cache"),
-	join(root, "src", "config"),
-	join(root, "src", "data"),
-	join(root, "src", "i18n"),
+	join(root, "themes", "kinex", "core-config"),
+	join(root, "data"),
+	join(root, "themes", "kinex", "core-i18n"),
 ]) {
 	mkdirSync(dir, { recursive: true });
 }
@@ -31,13 +31,15 @@ function makePaths() {
 	return {
 		projectRoot: join(root, "project"),
 		packageRoot: root,
-		packageSrc: join(root, "src"),
-		configDir: join(root, "src", "config"),
-		dataDir: join(root, "src", "data"),
-		contentDir: join(root, "src", "content"),
-		scriptsDir: join(root, "src", "scripts"),
+		themeRoot: join(root, "themes", "kinex"),
+		userThemeRoot: join(root, "project", "themes", "kinex"),
+		configDir: join(root, "themes", "kinex", "core-config"),
+		dataDir: join(root, "data"),
+		assetsDir: join(root, "project", "assets"),
+		scriptsDir: join(root, "project", "kinex", "scripts"),
 		cacheDir: join(root, "cache"),
 		isThemeRepo: false,
+		contentDir: join(root, "content"),
 	};
 }
 

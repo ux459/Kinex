@@ -6,21 +6,21 @@ import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(
-	readFileSync(join(root, "src/integration/collections.manifest.json"), "utf8"),
+	readFileSync(join(root, "packages/astro-driver/integration/collections.manifest.json"), "utf8"),
 );
 const collectionsTs = readFileSync(
-	join(root, "src/integration/collections.ts"),
+	join(root, "packages/astro-driver/integration/collections.ts"),
 	"utf8",
 );
 const contentConfig = readFileSync(
-	join(root, "src/content.config.ts"),
+	join(root, "content.config.ts"),
 	"utf8",
 );
 
 /**
  * `collections.manifest.json` is the single list of content collections, read
  * by the kinex pipeline to generate a package-mode user's
- * `src/content.config.ts`. Nothing in the theme imports it at runtime, so
+ * `content.config.ts`. Nothing in the theme imports it at runtime, so
  * these tests are what keep it from drifting away from the two files that
  * actually matter.
  */
@@ -43,18 +43,18 @@ describe("collections manifest", () => {
 	it("names a schema that collections.ts actually exports", () => {
 		for (const { key, schema } of manifest) {
 			assert.ok(
-				new RegExp(`export const ${schema}\\b`).test(collectionsTs),
-				`${key}: collections.ts does not export ${schema}`,
+				new RegExp(`export\\s*\\{[^}]*\\b${schema}\\b`).test(collectionsTs),
+				`${key}: collections.ts does not re-export ${schema}`,
 			);
 		}
 	});
 
-	it("matches every collection declared in src/content.config.ts", () => {
+	it("matches every collection declared in content.config.ts", () => {
 		// The repo's own config is the source-mode truth; the manifest must
 		// describe exactly the same set, with the same glob pattern.
 		const declared = [
 			...contentConfig.matchAll(
-				/glob\(\{\s*base:\s*["']\.\/src\/content\/([a-zA-Z0-9]+)["'],\s*pattern:\s*["']([^"']+)["']/g,
+				/glob\(\{\s*base:\s*["']\.\/content\/([a-zA-Z0-9]+)["'],\s*pattern:\s*["']([^"']+)["']/g,
 			),
 		].map((m) => ({ key: m[1], pattern: m[2] }));
 
@@ -80,8 +80,8 @@ describe("collections manifest", () => {
 	it("points at a directory that exists in this repository", () => {
 		for (const { key } of manifest) {
 			assert.ok(
-				existsSync(join(root, "src/content", key)),
-				`${key}: src/content/${key}/ does not exist — the glob loader would warn`,
+				existsSync(join(root, "content", key)),
+				`${key}: content/${key}/ does not exist — the glob loader would warn`,
 			);
 		}
 	});

@@ -18,8 +18,8 @@ Kinex 的可选能力(评论、统计、音乐、追番、页脚注入等)遵循
 
 1. **L1 配置开关 + 短路**:新可选能力通常默认 `enable: false`，但已有功能的产品默认值不得擅自改变;凭据字段留空由用户填写。校验逻辑收敛在 config 的 `resolve*Options()` 纯函数里,消费组件在输出任何 DOM 前短路返回 `null`。
 2. **L2 动态导入组件**:按 provider `(await import(...))` 引入特性组件,避免进主 bundle。**仅这一步不够**——Astro 会把模块图里的样式提升为共享 CSS,即使组件没渲染,所有页面仍会 `<link>` 它(实测约 12KB)。
-3. **L3 样式隔离(最易踩坑)**:特性样式源码以模板字符串内嵌组件 frontmatter,构建期用项目已有的 `stylus` 依赖编译,`<style is:inline>` 输出,不让 Astro CSS 管线"看到"它;第三方 SDK 用 `src/utils/script-loader.ts` 的 `loadScriptOnce()` 去重懒加载,进入视口前不加载。
-4. **配置与数据分层**:`src/config/*Config.ts` 管行为(开关/分类/排序/凭据),`src/data/*.ts` 管内容实体,`src/utils/feature-data.ts` 在构建期把行为规则应用到数据;新配置项的类型进 `src/types/<domain>Config.ts`,字段注释就是文档,barrel 注册见 `src/config/README.md`。
+3. **L3 样式隔离(最易踩坑)**:特性样式源码以模板字符串内嵌组件 frontmatter,构建期用项目已有的 `stylus` 依赖编译,`<style is:inline>` 输出,不让 Astro CSS 管线"看到"它;第三方 SDK 用 `themes/kinex/core-utils/script-loader.ts` 的 `loadScriptOnce()` 去重懒加载,进入视口前不加载。
+4. **配置与数据分层**:`themes/kinex/core-config/*Config.ts` 管行为(开关/分类/排序/凭据),`data/*.ts` 管内容实体,`themes/kinex/core-config/feature-data.ts` 在构建期把行为规则应用到数据;新配置项的类型进 `themes/kinex/core-types/<domain>Config.ts`,字段注释就是文档,barrel 注册见 `themes/kinex/core-config/README.md`。
 5. **远程数据契约**(全站统一,规范已冻结):区分**构建期快照平面**(纯静态化、凭据不进浏览器、禁运行时轮询)与**运行时按需平面**(交互/视口触发、不阻塞首屏 SSR);所有请求必须显式超时(`AbortSignal.timeout()`/`AbortController`)、请求去重、绑定 Swup 页面代际防止切页竞态。
 6. **性能红线**:页面主体 SSR 直出,严禁 `client:only`;图片容器预设宽高比;动效走 token 并支持 `prefers-reduced-motion`。
 
@@ -30,9 +30,9 @@ Kinex 的可选能力(评论、统计、音乐、追番、页脚注入等)遵循
 - `rules/project-rules.md` — §7 零额外负担原则、§11 性能准则
 - `rules/performance-rules.md` — 性能硬性红线
 - `docs/performance-guidelines.md` — 性能架构指南
-- `src/config/README.md` — 配置契约、config/data 判别表、新增配置项流程
+- `themes/kinex/core-config/README.md` — 配置契约、config/data 判别表、新增配置项流程
 - `docs/umami-guide.md` — Umami share URL、访问采集、客户端 API 与零负担说明
-- 参考实现:`src/config/commentConfig.ts`、`src/components/organisms/comment/CommentSection.astro`、`src/components/organisms/comment/Twikoo.astro`、`src/components/organisms/comment/Giscus.astro`(第二 Provider:一次性 IIFE 脚本注入与主题事件同步的例外模式)、`src/components/organisms/comment/Waline.astro`(第三 Provider:局部内联样式与 M3E token 适配)、`src/utils/waline-runtime.ts`(JS/CSS 按需加载、自定义元素生命周期与 Swup 实例清理)、`src/utils/emoji-tokens.ts` + `src/utils/emoji-input.ts`(表情统一处理 API:按第三方实际渲染规则解析/回写表情,并以其 `<textarea>` 为隐藏模型显示图标)、`src/utils/script-loader.ts`(SDK 去重与可选超时)
+- 参考实现:`themes/kinex/core-config/commentConfig.ts`、`themes/kinex/feature-comment/CommentSection.astro`、`themes/kinex/feature-comment/Twikoo.astro`、`themes/kinex/feature-comment/Giscus.astro`(第二 Provider:一次性 IIFE 脚本注入与主题事件同步的例外模式)、`themes/kinex/feature-comment/Waline.astro`(第三 Provider:局部内联样式与 M3E token 适配)、`themes/kinex/feature-comment/waline-runtime.ts`(JS/CSS 按需加载、自定义元素生命周期与 Swup 实例清理)、`themes/kinex/core-utils/emoji-tokens.ts` + `themes/kinex/core-utils/emoji-input.ts`(表情统一处理 API:按第三方实际渲染规则解析/回写表情,并以其 `<textarea>` 为隐藏模型显示图标)、`themes/kinex/core-utils/script-loader.ts`(SDK 去重与可选超时)
 
 ## 验证命令
 

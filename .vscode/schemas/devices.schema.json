@@ -230,7 +230,7 @@
           }
         }
       ],
-      "description": "可选自定义数据（向后兼容；默认读取 src/data/devices.ts）。"
+      "description": "可选自定义数据（向后兼容；默认读取 data/devices.ts）。"
     },
     "title": {
       "anyOf": [

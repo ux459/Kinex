@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { build, createServer } from "vite";
-import { ICON_COLLECTIONS_ID } from "../src/integration/vite/icon/collections.ts";
-import { kinexIconRegeneration } from "../src/integration/vite/icon/regeneration.ts";
+import { ICON_COLLECTIONS_ID } from "../packages/astro-driver/integration/vite/icon/collections.ts";
+import { kinexIconRegeneration } from "../packages/astro-driver/integration/vite/icon/regeneration.ts";
 
 // The icon collection is the virtual module `virtual:kinex-icons`. These
 // tests pin the two things that used to differ between a source checkout and a
@@ -16,8 +16,8 @@ const RESOLVED_ID = `\0${ICON_COLLECTIONS_ID}`;
 const LEGACY_SPECIFIER = "@/generated/local-icon-collections";
 
 /**
- * A project on disk. `package` puts the theme under `node_modules` and the
- * user's config, data and content under `kinex/`, as `kinex init` does;
+ * A project on disk. `package` puts the installed theme under
+ * `node_modules/kinex/themes/kinex` and the user's files at the project root;
  * `source` is a checkout of the theme itself.
  */
 function createProject(t, mode = "package") {
@@ -27,18 +27,21 @@ function createProject(t, mode = "package") {
 		mode === "package"
 			? join(projectRoot, "node_modules", "kinex")
 			: projectRoot;
-	const base = join(projectRoot, mode === "package" ? "kinex" : "src");
+	const themeRoot = join(packageRoot, "themes", "kinex");
 	const paths = {
 		projectRoot,
 		packageRoot,
-		packageSrc: join(packageRoot, "src"),
-		configDir: join(base, "config"),
-		dataDir: join(base, mode === "package" ? "config/data" : "data"),
-		contentDir: join(base, "content"),
+		themeRoot,
+		userThemeRoot: join(projectRoot, "themes", "kinex"),
+		configDir: join(projectRoot, "config"),
+		dataDir: join(projectRoot, "data"),
+		contentDir: join(projectRoot, "content"),
+		assetsDir: join(projectRoot, "assets"),
+		scriptsDir: join(projectRoot, "kinex", "scripts"),
 		cacheDir: join(projectRoot, ".kinex"),
 		isThemeRepo: mode === "source",
 	};
-	mkdirSync(paths.packageSrc, { recursive: true });
+	mkdirSync(themeRoot, { recursive: true });
 	return {
 		paths,
 		write(relativePath, content) {
@@ -77,19 +80,19 @@ const icon = (id) => `<Icon icon="${id}" />\n`;
 
 test("package mode scans everything the user writes, like a source checkout", (t) => {
 	const project = createProject(t);
-	project.write("src/components/Badge.astro", icon("fa7-brands:steam"));
-	project.write("src/layouts/Shell.astro", icon("fa7-brands:gitlab"));
-	project.write("src/pages/index.astro", icon("fa7-brands:mastodon"));
+	project.write("themes/kinex/Badge.astro", icon("fa7-brands:steam"));
+	project.write("themes/kinex/core-layout/Shell.astro", icon("fa7-brands:gitlab"));
+	project.write("themes/kinex/index.astro", icon("fa7-brands:mastodon"));
 	project.write(
-		"kinex/config/profileConfig.ts",
+		"config/profileConfig.ts",
 		'export const links = [{ icon: "fa7-brands:bilibili" }];\n',
 	);
 	project.write(
-		"kinex/config/data/friends.ts",
+		"data/friends.ts",
 		'export const friends = [{ icon: "simple-icons:discord" }];\n',
 	);
 	project.write(
-		"kinex/content/posts/hello.md",
+		"content/posts/hello.md",
 		"---\nmood: material-symbols:lock-outline-rounded\n---\n",
 	);
 
@@ -145,7 +148,7 @@ test("an explicit component override outside src is scanned as a single file", (
 
 test("files under a `generated` directory are not scanned", (t) => {
 	const project = createProject(t);
-	project.write("src/generated/stale.ts", '"fa7-brands:steam";\n');
+	project.write("themes/kinex/generated/stale.ts", '"fa7-brands:steam";\n');
 	const { plugin } = createPlugin(project.paths);
 	plugin.buildStart();
 	assert.ok(!serves(plugin, "fa7-brands:steam"));
@@ -157,7 +160,7 @@ test("an unknown icon is reported once and skipped, in a build and in dev", (t) 
 	for (const command of ["build", "serve"]) {
 		const project = createProject(t);
 		const page = project.write(
-			"src/pages/index.astro",
+			"themes/kinex/index.astro",
 			`${icon("fa7-brands:no-such-icon-anywhere")}${icon("fa7-brands:steam")}`,
 		);
 		const { plugin, warnings } = createPlugin(project.paths, { command });
@@ -176,10 +179,13 @@ test("an unknown icon is reported once and skipped, in a build and in dev", (t) 
 test("the legacy specifier resolves to the virtual module in every form", () => {
 	const { plugin } = createPlugin({
 		projectRoot: "/p",
-		packageSrc: "/p/src",
-		configDir: "/p/src/config",
-		dataDir: "/p/src/data",
-		contentDir: "/p/src/content",
+		packageRoot: "/p/node_modules/kinex",
+		themeRoot: "/p/node_modules/kinex/themes/kinex",
+		userThemeRoot: "/p/themes/kinex",
+		configDir: "/p/config",
+		dataDir: "/p/data",
+		contentDir: "/p/content",
+		assetsDir: "/p/assets",
 	});
 	for (const specifier of [
 		ICON_COLLECTIONS_ID,
@@ -209,7 +215,7 @@ async function createPackageServer(t, project, plugin) {
 		logLevel: "silent",
 		plugins: [plugin],
 		resolve: {
-			alias: [{ find: /^@\//, replacement: `${project.paths.packageSrc}/` }],
+			alias: [{ find: /^@\//, replacement: `${project.paths.themeRoot}/` }],
 		},
 		optimizeDeps: { noDiscovery: true },
 		// No real file watching: the watcher test emits its events by hand,
@@ -228,14 +234,14 @@ async function createPackageServer(t, project, plugin) {
 // the old file on disk where the alias points.
 test("Vite serves the project's icons for the new and the legacy specifier", async (t) => {
 	const project = createProject(t);
-	project.write("src/pages/index.astro", icon("fa7-brands:steam"));
+	project.write("themes/kinex/index.astro", icon("fa7-brands:steam"));
 	project.write(
 		"node_modules/kinex/src/generated/local-icon-collections.ts",
 		'export const localIconCollections = ["stale-shipped-copy"];\n',
 	);
 	const importer = join(
-		project.paths.packageSrc,
-		"components/atoms/display/Icon.svelte",
+		project.paths.themeRoot,
+		"ui-atom-icon/Icon.svelte",
 	);
 	const { plugin } = createPlugin(project.paths);
 	const server = await createPackageServer(t, project, plugin);
@@ -259,7 +265,7 @@ test("Vite serves the project's icons for the new and the legacy specifier", asy
 for (const ssr of [false, true]) {
 	test(`a ${ssr ? "server" : "browser"} build bundles the project's icons`, async (t) => {
 		const project = createProject(t);
-		project.write("src/pages/index.astro", icon("fa7-brands:steam"));
+		project.write("themes/kinex/index.astro", icon("fa7-brands:steam"));
 		const entry = project.write(
 			"node_modules/kinex/src/entry.ts",
 			`import { localIconCollections } from "${ICON_COLLECTIONS_ID}";\n` +
@@ -322,7 +328,7 @@ test("a running dev server picks up new, changed and deleted files, and reloads 
 	const settle = () => new Promise((resolve) => setTimeout(resolve, 400));
 
 	// A new file.
-	const page = project.write("src/pages/new.astro", icon("fa7-brands:steam"));
+	const page = project.write("themes/kinex/new.astro", icon("fa7-brands:steam"));
 	emit("add", page);
 	await waitFor(() => serves(plugin, "fa7-brands:steam"));
 	assert.equal(reloads.length, 1);
@@ -334,7 +340,7 @@ test("a running dev server picks up new, changed and deleted files, and reloads 
 	assert.equal(reloads.length, 1, "an unrelated save must not reload the page");
 
 	// A file type that cannot hold an icon is ignored outright.
-	project.write("src/pages/new.astro", icon("fa7-brands:gitlab"));
+	project.write("themes/kinex/new.astro", icon("fa7-brands:gitlab"));
 	emit("change", join(project.paths.projectRoot, "src/notes.txt"));
 	await settle();
 	assert.ok(!serves(plugin, "fa7-brands:gitlab"));
@@ -349,9 +355,9 @@ test("a running dev server picks up new, changed and deleted files, and reloads 
 	await waitFor(() => serves(plugin, "fa7-brands:gitlab"));
 	assert.equal(reloads.length, 2);
 
-	// A project icon dropped into `src/icons/`.
+	// A project icon dropped into `icons/`.
 	const svg = project.write(
-		"src/icons/logo.svg",
+		"icons/logo.svg",
 		'<svg viewBox="0 0 24 24"><path d="M0 0h24v24H0z"/></svg>\n',
 	);
 	emit("add", svg);

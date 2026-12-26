@@ -3,7 +3,7 @@
 
 > 语法命中后的条件样式、动态运行时和 Swup 资源生命周期见 [`markdown-on-demand-loading.md`](./markdown-on-demand-loading.md)。
 
-`src/plugins/markdown/manifest.json` 是 Kinex 已支持的作者级 Markdown 扩展语法的机器可读单一索引。本指南解释清单边界和维护流程；具体 AST、CSS、缓存与测试规则仍以 `docs/markdown-extensions.md` 为准。
+`themes/kinex/core-markdown/manifest.json` 是 Kinex 已支持的作者级 Markdown 扩展语法的机器可读单一索引。本指南解释清单边界和维护流程；具体 AST、CSS、缓存与测试规则仍以 `docs/markdown-extensions.md` 为准。
 
 ## 1. 清单解决什么问题
 
@@ -72,7 +72,7 @@ $manifest.syntaxes | Where-Object id -eq "file-tree" | ConvertTo-Json -Depth 10
 
 1. 在独立演示文章中定义真实使用场景，不修改旧文章来承载新展示；
 2. 先固定作者输入、AST/DOM、非法输入回退、安全 allowlist 和 SSR 行为；
-3. 通过 `src/utils/markdown-processor.mjs` 注册，Expressive Code 集成则通过 `astro.config.mjs`；
+3. 通过 `themes/kinex/core-utils/markdown-processor.mjs` 注册，Expressive Code 集成则通过 `astro.config.mjs`；
 4. 增加生产实现、样式、单元测试、页面测试和正式作者文档；
 5. 在功能已经可用后添加 manifest 条目，并按 `id` 排序；
 6. 运行 `pnpm.cmd check:markdown-manifest` 和完整的 `pnpm.cmd check:manifest`；

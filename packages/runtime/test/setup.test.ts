@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { definePlugin, type PluginDefinition, type PluginManifest } from "../../sdk/src/index.ts";
-import { createServices } from "../src/contexts.ts";
-import { resolveGraph } from "../src/graph.ts";
-import { validateSite } from "../src/site.ts";
-import { runSetup } from "../src/start.ts";
+import { definePlugin, type PluginDefinition, type PluginManifest } from "../../sdk/index.ts";
+import { createServices } from "../contexts.ts";
+import { resolveGraph } from "../graph.ts";
+import { validateSite } from "../site.ts";
+import { runSetup } from "../start.ts";
 
 const silentLogger = {
 	debug() {},

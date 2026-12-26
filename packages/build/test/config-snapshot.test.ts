@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildOverrides } from "../src/config-snapshot.ts";
+import { buildOverrides } from "../config-snapshot.ts";
 
 test("配置键按领域拆成嵌套覆盖对象", () => {
 	const overrides = buildOverrides([

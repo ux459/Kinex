@@ -40,12 +40,12 @@ Node.js must be >= 22.23.4.
 
 ```bash
 pnpm install
-node packages/cli/src/bin.ts check          # manifests, site DSL, build entry points
-node packages/cli/src/bin.ts db             # tenant column and index checks
-node packages/cli/src/bin.ts build --dry-run
-node packages/cli/src/bin.ts build          # real build, writes dist/<tenant>/.kinex/build.json
-node packages/cli/src/bin.ts admin <email> <password>
-node packages/cli/src/bin.ts serve --port 3100   # /admin login, config editor, build trigger
+node packages/cli/bin.ts check          # manifests, site DSL, build entry points
+node packages/cli/bin.ts db             # tenant column and index checks
+node packages/cli/bin.ts build --dry-run
+node packages/cli/bin.ts build          # real build, writes dist/<tenant>/.kinex/build.json
+node packages/cli/bin.ts admin <email> <password>
+node packages/cli/bin.ts serve --port 3100   # /admin login, config editor, build trigger
 node --test packages/runtime/test/*.test.ts packages/db/test/*.test.ts packages/build/test/*.test.ts packages/server/test/*.test.ts
 ```
 
@@ -61,11 +61,13 @@ its real output recorded. Never report a build, test or push that did not happen
   Drizzle/mysql2 connection (`kinex db migrate|seed|status`). Builds record the
   live `configVersion` when the database is reachable and 0 otherwise; CI has no
   database, so it builds from the committed config modules.
-- `plugins/kinex` registers the real routes, content types and motion
-  presets against the theme. `packages/astro-driver/src/routes.ts` injects every
-  static route whose page file lives inside the plugin; home, post and series
-  detail still use Astro's file routing until the migration finishes.
-- `assets/svg` holds animated logo, dividers, the pipeline demo and the icon set.
+- `themes/kinex` holds 198 theme plugins. Each page or endpoint plugin declares
+  its route in `astroSetup`, and `kinexTheme()` injects all 32 routes through the
+  Astro driver. The repository has no root `src/` tree or file-based page
+  directory.
+- User-owned trees live at the repository root: `content/`, `data/`, `assets/`,
+  `public/` and `config/`; collections are assembled in `content.config.ts`.
+- `docs/assets/svg` holds animated logo, dividers, the pipeline demo and the icon set.
   Keep SMIL/CSS only, no scripts, no `foreignObject`, always add a
   `prefers-reduced-motion` fallback.
 - License: Kinex is MIT; copyright notices for the project and upstream authors

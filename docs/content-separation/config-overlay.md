@@ -1,7 +1,7 @@
 # 内容分离：配置覆盖机制与合并规则
 
 > 本文约定内容仓 `config/` 目录下 YAML 配置文件的覆盖语法、合并规则、配置领域映射表以及 TypeScript 类型安全校验机制。  
-> 顶层总纲见 [内容分离总览](README.md)；主题原生配置定义与逐项注释见 `src/config/README.md`。
+> 顶层总纲见 [内容分离总览](README.md)；主题原生配置定义与逐项注释见 `themes/kinex/core-config/README.md`。
 
 ---
 
@@ -9,11 +9,11 @@
 
 在内容分离模式下，内容仓 `config/` 目录下的各个 YAML 配置文件用于覆盖主题的对应配置领域。它并非简单的物理文件覆盖：
 
-在构建或开发前，`content:sync` 会将这些 YAML 配置文件编译并提取为带有完整类型标注的代码模块 `src/user/user-config.ts`，随后在构建期与主题的默认配置进行深度合并。
+在构建或开发前，`content:sync` 会将这些 YAML 配置文件编译并提取为带有完整类型标注的代码模块 `config/user-config.ts`，随后在构建期与主题的默认配置进行深度合并。
 
 ```mermaid
 flowchart LR
-    UserYAML["内容仓 YAML 配置文件<br/>(例如 config/site.yaml)"] -- "content:sync<br/>编译提取" --> GeneratedTS["src/user/user-config.ts<br/>(带类型标注生成物)"]
+    UserYAML["内容仓 YAML 配置文件<br/>(例如 config/site.yaml)"] -- "content:sync<br/>编译提取" --> GeneratedTS["config/user-config.ts<br/>(带类型标注生成物)"]
     GeneratedTS -- "withUserConfig<br/>深度合并" --> FinalConfig["siteConfig 最终生效配置<br/>(以主题默认值为底座，叠加自定义覆盖)"]
 ```
 
@@ -56,7 +56,7 @@ themeColor:
 | `permalink.yaml` | `permalinkConfig` 文章固定链接 | `context-menu.yaml` | `contextMenuConfig` 桌面右键增强 |
 | `i18n.yaml` | `i18nConfig` 多语言与本地化 | `series.yaml` | `seriesConfig` 系列连载 |
 
-各配置领域的可用字段、默认值与逐项注释均以代码仓中的 `src/config/<domain>Config.ts` 为准。系统同样支持 `.yml` 后缀；空文件与纯注释文件视作不覆盖。
+各配置领域的可用字段、默认值与逐项注释均以代码仓中的 `themes/kinex/core-config/<domain>Config.ts` 为准。系统同样支持 `.yml` 后缀；空文件与纯注释文件视作不覆盖。
 
 `config/umami.yaml` 的 `websiteId` 与 `scriptUrl` 是可选的成对字段。省略两者时，`enable` 与 `shareUrl` 仍会启用公开统计读取；只有需要向 Umami 上报访问时才同时填写两者，单独填写任一字段不会加载采集脚本。
 
@@ -66,7 +66,7 @@ themeColor:
 
 `config/footer.html` 是唯一的非 YAML 入口，用于注入自定义页脚 HTML 代码（如备案号、统计脚本等）。
 
-- 同步时会原样拷贝至 `src/config/FooterConfig.html`；
+- 同步时会原样拷贝至 `themes/kinex/core-config/FooterConfig.html`；
 - 需要同时在 `footer.yaml` 中配置 `enable: true` 才会真正渲染注入。
 
 ### 大模型与 AI 索引配置 (`config/llms.yaml`)
@@ -116,7 +116,7 @@ customSections:
     but 'bioo' does not exist in type '{ avatar?: ...; name?: ...; bio?: ... }'.
     Did you mean to write 'bio'?
   config/post-list.yaml's layout.mode: Type '"gird"' is not assignable to type 'PostListMode'.
-  (Full context in generated src/user/user-config.ts)
+  (Full context in generated config/user-config.ts)
 ```
 
 系统会精准定位到是哪个文件、哪个字段写错了，并贴心提供 `Did you mean ...?` 的纠错建议。
@@ -175,7 +175,7 @@ customSections:
 
 ### 2. 完整导航预设清单速查表
 
-主题内置了 17 个开箱即用的页面预设（定义于 `src/config/navBarConfig.ts`）：
+主题内置了 17 个开箱即用的页面预设（定义于 `themes/kinex/core-config/navBarConfig.ts`）：
 
 | 预设名称 (`preset`) | 目标路由 | 对应功能与页面 |
 | --- | --- | --- |
@@ -207,13 +207,13 @@ customSections:
 - 裁剪对 `children` 递归生效；只作下拉容器（自身无 `url`）的分组若子项被全部裁掉，该分组也会一并隐藏，不会留下点不开的空下拉；
 - 站外链接（`https://...`）、锚点（`#top`）与始终存在的页面（`/`、`/archive/`、`/categories/`、`/tags/`）不受影响。
 
-也就是说：`config/moments.yaml` 里写 `enable: false` 之后，`config/nav-bar.yaml` 中所有指向 `/moments/` 的条目都无需删除即可自动隐身；重新开启时会照常出现（对应路由表见 `src/config/navBarConfig.ts`，实现见 `pruneUnavailableNavLinks()`）。
+也就是说：`config/moments.yaml` 里写 `enable: false` 之后，`config/nav-bar.yaml` 中所有指向 `/moments/` 的条目都无需删除即可自动隐身；重新开启时会照常出现（对应路由表见 `themes/kinex/core-config/navBarConfig.ts`，实现见 `pruneUnavailableNavLinks()`）。
 
 ---
 
-## 自动生成物说明 (`src/user/user-config.ts`)
+## 自动生成物说明 (`config/user-config.ts`)
 
-`src/user/user-config.ts` 是连接外部内容仓与博客代码引擎的**自动化桥接文件**。在执行同步时，系统会自动将所有 YAML 配置编译并提取为该 TypeScript 模块。
+`config/user-config.ts` 是连接外部内容仓与博客代码引擎的**自动化桥接文件**。在执行同步时，系统会自动将所有 YAML 配置编译并提取为该 TypeScript 模块。
 
 ### 注意事项与保障机制
 

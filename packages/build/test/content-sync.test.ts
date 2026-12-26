@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isValidSlug, renderPostMarkdown } from "../src/content-sync.ts";
+import { isValidSlug, renderPostMarkdown } from "../content-sync.ts";
 
 test("slug 只允许小写、数字与短横线", () => {
 	assert.equal(isValidSlug("hello-kinex"), true);

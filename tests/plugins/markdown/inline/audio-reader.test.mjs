@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { siteMarkdownProcessor } from "../../../../src/utils/markdown-processor.mjs";
+import { siteMarkdownProcessor } from "@kinex/theme/markdown-pipeline/markdown-processor.mjs";
 
 const renderer = await siteMarkdownProcessor.createRenderer({});
 

@@ -1,8 +1,8 @@
 /**
- * 基于 ts-json-schema-generator 从 src/types/*Config.ts 生成配置域 JSON Schema。
+ * 基于 ts-json-schema-generator 从 themes/kinex/core-types/*Config.ts 生成配置域 JSON Schema。
  *
  * 遵循原则：
- * 1. src/types/*Config.ts 是唯一的类型真源；
+ * 1. themes/kinex/core-types/*Config.ts 是唯一的类型真源；
  * 2. 产物 schema 输出至 .vscode/schemas/<file>.schema.json；
  * 3. 递归删除所有 required（用户 YAML 是局部覆盖）；
  * 4. 保持 additionalProperties: false（未定义属性报错）；
@@ -46,7 +46,7 @@ function generateSchemaForDomain(program, domain) {
 	const checker = program.getTypeChecker();
 	
 	// 定位模块源文件
-	let modulePath = domain.module.replace(/^@\//, "src/");
+	let modulePath = domain.module.replace(/^@kinex\/theme\//, "themes/kinex/");
 	if (!modulePath.endsWith(".ts")) modulePath += ".ts";
 	const sourceFile = program.getSourceFile(join(ROOT, modulePath));
 	if (!sourceFile) {

@@ -127,7 +127,7 @@ svelte({
 
 **根因**：`@components/…`、`@/config/…` 在包模式解析到 `node_modules`，Vite 依赖扫描器把它们当第三方依赖预打包；预打包不走插件管道，`kinex:overlay` 从未生效，island 读到包内默认配置。`astro build` 不预打包，所以只有 dev 不一致。
 
-**解法**：包模式下把 `ALIAS_NAMESPACES`（由 `src/integration/aliases.ts#THEME_ALIASES` 派生）写进 `optimizeDeps.exclude`；源码模式不需要。回归见 `tests/paths.test.mjs` 的 `prebundleExclude`。
+**解法**：包模式下把 `ALIAS_NAMESPACES`（由 `packages/astro-driver/integration/aliases.ts#THEME_ALIASES` 派生）写进 `optimizeDeps.exclude`；源码模式不需要。回归见 `tests/paths.test.mjs` 的 `prebundleExclude`。
 
 ---
 
@@ -206,7 +206,7 @@ svelte({
 
 **根因**：关闭的功能靠页面里的 `Astro.redirect("/404/")` 拦住，而入口的隐藏原先只写在默认导航结构的 `...(momentsConfig.enable ? [...] : [])` 分支里；内容仓的 `config/nav-bar.yaml` 是**整体替换**，条目根本不经过那些分支，于是「功能关了、入口还在」。
 
-**解法**：把「功能关闭 = 入口消失」收敛到解析层统一执行 —— 默认结构与内容仓声明式条目汇合后过一遍 `pruneUnavailableNavLinks()`（`src/utils/nav-utils.ts`，路由表在 `src/config/navBarConfig.ts`），按站内路由裁掉死链，空掉的下拉分组一并隐藏。回归见 `tests/nav-utils.test.mjs` 与 `tests/site/top-app-bar.spec.ts`。
+**解法**：把「功能关闭 = 入口消失」收敛到解析层统一执行 —— 默认结构与内容仓声明式条目汇合后过一遍 `pruneUnavailableNavLinks()`（`themes/kinex/core-utils/nav-utils.ts`，路由表在 `themes/kinex/core-config/navBarConfig.ts`），按站内路由裁掉死链，空掉的下拉分组一并隐藏。回归见 `tests/nav-utils.test.mjs` 与 `tests/site/top-app-bar.spec.ts`。
 
 **通用教训**：新增「整体替换」型配置领域时，默认结构里按 `xxx.enable` 写的条件分支无法自动继承；关闭状态影响面覆盖的所有消费方（导航、侧栏 `pages`、FAB、页脚）都要在解析层或渲染层显式尊重开关。
 
@@ -216,7 +216,7 @@ svelte({
 
 ### 4.1 rehype 插件改动不热更新（构建期缓存）
 
-**现象**：改了 `src/plugins/**/*.mjs`（如 File Tree 或 GitHub 卡片），dev server 页面 HTML 不变；即使重启 dev server，插件新增的 class 或 DOM 结构仍可能没有出现。
+**现象**：改了 `themes/kinex/**/*.mjs`（如 File Tree 或 GitHub 卡片），dev server 页面 HTML 不变；即使重启 dev server，插件新增的 class 或 DOM 结构仍可能没有出现。
 
 **根因**：rehype/remark 插件在 Markdown 编译期运行，Astro 的内容数据存储缓存了编译结果。只修改插件或样式文件不一定使文章内容缓存失效，因此新 CSS 可以已经加载，而页面仍使用旧 HTML。
 
@@ -260,7 +260,7 @@ pnpm.cmd astro dev --port 4321
 
 **现象**：Skills 等普通内容正常，但 About 页的 GitHub 卡片只剩无样式链接；检查 HTML 时 `.card-github` 节点仍然存在。
 
-**根因**：rehype 插件负责生成 DOM，`src/styles/markdown-extend.styl` 负责扩展卡片样式，两者是独立链路。若 `src/components/content/Markdown.astro` 遗漏全局样式导入，插件仍会生成正确 HTML，但卡片视觉完全丢失。这种情况清浏览器缓存不会解决。
+**根因**：rehype 插件负责生成 DOM，`themes/kinex/core-styles/markdown-extend.styl` 负责扩展卡片样式，两者是独立链路。若 `themes/kinex/content/Markdown.astro` 遗漏全局样式导入，插件仍会生成正确 HTML，但卡片视觉完全丢失。这种情况清浏览器缓存不会解决。
 
 **解法**：
 - `Markdown.astro` 必须保留 `<style lang="stylus" is:global>` 对 `markdown-extend.styl` 的导入；
@@ -273,7 +273,7 @@ pnpm.cmd astro dev --port 4321
 
 **现象**：Markdown 小组件已经命中自己的 CSS，但 `ul`/`ol` 仍出现意外的 margin 或 padding；提高组件选择器权重后计算样式仍不改变。File Tree 曾把嵌套目录设为 `padding-inline-start: 8px`，浏览器实际仍得到 Typography 注入的约 `1.625em`。
 
-**根因**：`Markdown.astro` 的根容器带有 `.prose`，`@tailwindcss/typography` 会为正文列表、标题、链接等后代生成排版规则。同时 `src/styles/markdown.css` 通过 `@import ... layer(components)` 接入；当冲突规则处于不同 cascade layer 时，层顺序先于选择器 specificity 决定胜负，所以继续堆叠 class 不一定有效。
+**根因**：`Markdown.astro` 的根容器带有 `.prose`，`@tailwindcss/typography` 会为正文列表、标题、链接等后代生成排版规则。同时 `themes/kinex/core-styles/markdown.css` 通过 `@import ... layer(components)` 接入；当冲突规则处于不同 cascade layer 时，层顺序先于选择器 specificity 决定胜负，所以继续堆叠 class 不一定有效。
 
 **解法**：
 
@@ -296,7 +296,7 @@ pnpm.cmd astro dev --port 4321
 
 **解法**：
 - 对纯 SSR、会影响布局且需要随 Swup 页面离开的样式，在服务器端按特征快照读取 CSS 源文件，并只在命中页 `<head>` 输出带 `data-swup-optional` 的内联 `<style>`；不要为加载 CSS 新增客户端脚本。
-- 服务器读取源码时使用 `resolve(process.cwd(), "src/styles/...")`。构建命令必须从仓库根目录执行；不要把预渲染模块路径当作源码定位依据。
+- 服务器读取源码时使用 `resolve(process.cwd(), "themes/kinex/core-styles/...")`。构建命令必须从仓库根目录执行；不要把预渲染模块路径当作源码定位依据。
 - `updateHead.persistTags` 必须同时排除 `link[data-swup-optional]` 与 `style[data-swup-optional]`，否则离开命中页后内联规则会遗留在持久外壳中。
 - 回归测试同时断言普通文章没有目标 CSS/JS 请求和可选样式节点，命中页只有一个样式节点且 computed style 生效；最后执行 `pnpm.cmd build` 覆盖预渲染路径。
 
@@ -518,7 +518,7 @@ snapshotPathTemplate: "{snapshotDir}/{testFileDir}/{testFileName}-snapshots/{arg
 **根因**：没有区分可编辑源文件、可重复生成的派生文件和框架缓存，也没有让生成器负责过期产物清理。
 
 **解法**：
-- 原始资产放 `src/assets/` 或 `public/images/`；
+- 原始资产放 `assets/` 或 `public/images/`；
 - 可重复生成的公开派生图放 `public/assets/<domain>/`，忽略目录内容并只跟踪 `.gitkeep`；
 - 生成器必须幂等、跳过有效输出并删除孤立产物；
 - `.astro/`、`dist/` 和 Lighthouse 报告始终保持忽略；
@@ -567,13 +567,13 @@ snapshotPathTemplate: "{snapshotDir}/{testFileDir}/{testFileName}-snapshots/{arg
 3. 纯色模式隐藏 Banner 后文档高度只剩内容，`/categories/`、`/tags/`、文章页等短页没有滚动条；
 4. `#page-height-extend`（`h-[300vh]`）在 `visit:start` 显示、`visit:end` + 200ms 隐藏，用来防止切页时滚动位置跳变，副作用是在切页边界强制开关滚动条，于是每次导航都横移一次（短→长在点击瞬间，长→短在到达后）。
 
-**解法**：`html { scrollbar-gutter: stable }`（`src/styles/main.css` base 层）常驻预留滚动条槽位，布局宽度与滚动条状态解耦。语义上正好是「有内容可滚动才显示滚动条」：Banner 模式与所有长页与今天逐像素一致，短页不显示滚动条、只留 15px 空槽位。`#page-height-extend` 不用动——它只决定抖动发生的时刻，不是根因。
+**解法**：`html { scrollbar-gutter: stable }`（`themes/kinex/core-styles/main.css` base 层）常驻预留滚动条槽位，布局宽度与滚动条状态解耦。语义上正好是「有内容可滚动才显示滚动条」：Banner 模式与所有长页与今天逐像素一致，短页不显示滚动条、只留 15px 空槽位。`#page-height-extend` 不用动——它只决定抖动发生的时刻，不是根因。
 
 **为什么不用 `overflow-y: scroll`（滚动条常显）**：短页会多出一条无意义的滚动条，实测其轨道色与页面底色差 (2,11,3)——而空槽位本就显示页面底色，顶栏右上角 15×64px 的差异也只有这一量级（暗色实测 Δ≤0.5，无可见差异）。常显滚动条还会让所有页面永远损失一条滚动条的宽度感。代价：旧版 Safari（< 18.2）忽略 `scrollbar-gutter`，退回原行为（无回归）；macOS 默认覆盖式滚动条，本来就不受影响。
 
 **不要顺手把满宽图层往槽位里撑**：顶栏、纹理画布这些满宽 fixed 图层的盒子宽度就是初始包含块宽度，槽位在盒子之外。直接加负 `margin-inline-end` 会连内容一起推出去（顶栏右侧图标组会横移 15px，反而是新的抖动）。真要像素级对齐，得改成「伪元素画 surface 并单独延伸」，收益只有上述 Δ≈2 的色阶，不值得。
 
-**延伸**：以 `body.style.overflow = "hidden"` 锁定页面滚动的代码（代码树全屏、Mermaid 全屏）必须走 `src/utils/scroll-lock.ts`，不得内联直接改。该工具**不能**用 `window.innerWidth - documentElement.clientWidth` 判断是否需要补偿：槽位预留生效时该差值在锁定后会变成 0，但布局宽度根本没变，补偿会把 `#top-row` 白窄 15px（1265 → 1250）。正确做法是用 `body` 的 border box 宽度锁定前后各测一次，只在真的变宽时补等量内边距。补偿只覆盖 `body` 内容盒内的常规流元素（`#top-row`、顶部栏），绝对定位的 `#main-layout` 只能靠槽位预留兜底。
+**延伸**：以 `body.style.overflow = "hidden"` 锁定页面滚动的代码（代码树全屏、Mermaid 全屏）必须走 `themes/kinex/core-utils/scroll-lock.ts`，不得内联直接改。该工具**不能**用 `window.innerWidth - documentElement.clientWidth` 判断是否需要补偿：槽位预留生效时该差值在锁定后会变成 0，但布局宽度根本没变，补偿会把 `#top-row` 白窄 15px（1265 → 1250）。正确做法是用 `body` 的 border box 宽度锁定前后各测一次，只在真的变宽时补等量内边距。补偿只覆盖 `body` 内容盒内的常规流元素（`#top-row`、顶部栏），绝对定位的 `#main-layout` 只能靠槽位预留兜底。
 
 **防回归**：`tests/site/layout-stability.spec.ts`（覆盖槽位预留、长短页宽度一致、长/短页双向导航、壁纸模式切换、页面滚动锁、无槽位时的补偿）。注意 Playwright 默认带 `--hide-scrollbars`，滚动条宽度为 0 时该契约完全不可观测，spec 必须显式关掉该默认参数。
 

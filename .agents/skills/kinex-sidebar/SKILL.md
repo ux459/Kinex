@@ -5,7 +5,7 @@ description: Working on the Kinex sidebar system, widgets, FAB floating controls
 
 # Kinex 侧栏 / FAB / Swup 持久壳
 
-`src/components/organisms/SideBar.astro` 是纯编排容器:过滤(`enable`)→ 分栏(`column`)→ 分停靠位(`slot`)→ 经中央注册表 `componentMap` 透传配置给 widget。所有行为由 `src/config/sidebarConfig.ts` 驱动,类型在 `src/types/sidebarConfig.ts`。
+`themes/kinex/feature-sidebar/SideBar.astro` 是纯编排容器:过滤(`enable`)→ 分栏(`column`)→ 分停靠位(`slot`)→ 经中央注册表 `componentMap` 透传配置给 widget。所有行为由 `themes/kinex/core-config/sidebarConfig.ts` 驱动,类型在 `themes/kinex/core-types/sidebarConfig.ts`。
 
 ## 核心红线
 
@@ -14,7 +14,7 @@ description: Working on the Kinex sidebar system, widgets, FAB floating controls
 3. **Swup 持久壳规则**:`#swup-container` 之外的元素(侧栏、TopAppBar、FAB、横幅等)不会被 Swup 重渲染。依赖当前路由的壳逻辑必须挂在 Swup 生命周期钩子(`content:replace` / `page:view`)或事件委托上;页面过滤读取 `#swup-container` 的 `data-current-page`,SSR 与 Swup 替换后都要成立。
 4. **测试必须覆盖两条路径**:直接刷新加载 + Swup 站内导航,缺一不可。
 5. **编排与宽度自动联动**:`arrangement: "single"`(默认,页框 85rem)/ `"dual"`(副栏接收 `column: "secondary"`,页框 96rem,≥1280px 生效,以下自动退化单栏);`side` 决定主栏物理侧。宽度由 `resolvePageWidth()` 自动解析,不提供手动覆盖。
-6. **FAB 契约**:`src/config/fabConfig.ts` 的 item 支持 `devices` 设备矩阵(SSR 阶段直接输出响应式类,CLS=0)与 `pages` 过滤;评论按钮在评论系统关闭时 0 DOM;FAB 不集成音乐播放器。
+6. **FAB 契约**:`themes/kinex/core-config/fabConfig.ts` 的 item 支持 `devices` 设备矩阵(SSR 阶段直接输出响应式类,CLS=0)与 `pages` 过滤;评论按钮在评论系统关闭时 0 DOM;FAB 不集成音乐播放器。
 7. **新增 widget**:遵循 `docs/common-components.md` 的新增 checklist,并阅读 `docs/sidebar-widgets.md` 的同类 widget 文档;可选 widget 关闭时遵循零额外负担(见 `kinex-feature` 技能)。
 
 ## 必读文档
@@ -23,9 +23,9 @@ description: Working on the Kinex sidebar system, widgets, FAB floating controls
 - `docs/sidebar-widgets.md` — 内置 widget 逐个文档与配置形状
 - `docs/fab-system.md` — FAB 与移动端悬浮目录架构、设备矩阵
 - `docs/common-components.md` — 新增可复用组件/侧栏 widget 流程(§3.1 checklist)
-- `src/pages/_AGENTS.md` — 页面层规则(thin route、SidebarPage、持久壳测试)
-- `src/config/sidebarConfig.ts` — 侧栏编排配置
-- `src/types/sidebarConfig.ts` — `SidebarPage` / `SidebarWidget` 权威类型
+- `themes/kinex/core-pages/AGENTS.md` — 页面层规则(thin route、SidebarPage、持久壳测试)
+- `themes/kinex/core-config/sidebarConfig.ts` — 侧栏编排配置
+- `themes/kinex/core-types/sidebarConfig.ts` — `SidebarPage` / `SidebarWidget` 权威类型
 
 ## 验证命令
 

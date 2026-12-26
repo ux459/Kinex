@@ -1,0 +1,7 @@
+[
+	{ "key": "posts", "pattern": "**/*.{md,mdx}", "schema": "postSchema" },
+	{ "key": "pages", "pattern": "**/*.{md,mdx}", "schema": "pagesSchema" },
+	{ "key": "moments", "pattern": "**/*.md", "schema": "momentSchema" },
+	{ "key": "spec", "pattern": "**/*.{md,mdx}", "schema": "specSchema" },
+	{ "key": "series", "pattern": "**/*.md", "schema": "seriesSchema" }
+]

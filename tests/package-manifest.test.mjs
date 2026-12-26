@@ -38,9 +38,9 @@ function findPackageRoot(entry, expectedName) {
 }
 
 /** Runs the check against a throwaway theme root. The script reads
- * package.json, src/ and tsconfig.json relative to its own location, so the
+ * package.json, themes/kinex and tsconfig.json relative to its own location, so the
  * fixture gets a copy of it — and the child runs from an unrelated cwd
- * (`src/`) to prove the check is cwd-independent. */
+ * to prove the check is cwd-independent. */
 function checkManifest(sources, extraDependencies = {}) {
 	const root = mkdtempSync(join(tmpdir(), "kinex-package-manifest-"));
 	try {
@@ -49,7 +49,7 @@ function checkManifest(sources, extraDependencies = {}) {
 			"tsconfig.json": JSON.stringify({
 				compilerOptions: { paths: { "@/*": ["src/*"] } },
 			}),
-			"src/integration/package.manifest.json": JSON.stringify({
+			"packages/astro-driver/integration/package.manifest.json": JSON.stringify({
 				extraDependencies,
 			}),
 			...sources,
@@ -68,7 +68,7 @@ function checkManifest(sources, extraDependencies = {}) {
 		return spawnSync(
 			process.execPath,
 			[join(root, "scripts/check-package-manifest.mjs")],
-			{ cwd: join(root, "src"), encoding: "utf8" },
+			{ cwd: root, encoding: "utf8" },
 		);
 	} finally {
 		rmSync(root, { recursive: true, force: true });
@@ -77,7 +77,7 @@ function checkManifest(sources, extraDependencies = {}) {
 
 test('a tokenizer comparing the string "from" is not read as an import', () => {
 	const result = checkManifest({
-		"src/registry.ts": [
+		"themes/kinex/registry.ts": [
 			'import { defineConfig } from "astro/config";',
 			"export function isImport(tokens, index) {",
 			"\tconst token = tokens[index];",
@@ -94,7 +94,7 @@ test('a tokenizer comparing the string "from" is not read as an import', () => {
 
 test("undeclared runtime imports still fail, type-only imports do not", () => {
 	const result = checkManifest({
-		"src/main.ts": [
+		"themes/kinex/main.ts": [
 			'import type { Options } from "type-only-package";',
 			'import pad from "left-pad";',
 			'const lazy = () => import("lazy-package");',
@@ -108,7 +108,7 @@ test("undeclared runtime imports still fail, type-only imports do not", () => {
 
 test("package manifest check rejects an undeclared dynamic runtime import", () => {
 	const result = checkManifest({
-		"src/integration/cli.mjs":
+		"themes/kinex/cli.mjs":
 			'export async function loadParser() { return import("jsonc-parser"); }\n',
 	});
 	assert.equal(result.status, 1);
@@ -118,7 +118,7 @@ test("package manifest check rejects an undeclared dynamic runtime import", () =
 test("package manifest check accepts a dynamic import shipped via extraDependencies", () => {
 	const result = checkManifest(
 		{
-			"src/integration/cli.mjs":
+			"themes/kinex/cli.mjs":
 				'export async function loadParser() { return import("jsonc-parser"); }\n',
 		},
 		{ "jsonc-parser": "^3.3.1" },
@@ -129,6 +129,7 @@ test("package manifest check accepts a dynamic import shipped via extraDependenc
 
 test("package manifest check parses a tsconfig with comments and trailing commas", () => {
 	const result = checkManifest({
+		"themes/kinex/empty.ts": "export {};\n",
 		"tsconfig.json": `{
 	"compilerOptions": {
 		// a real comment line

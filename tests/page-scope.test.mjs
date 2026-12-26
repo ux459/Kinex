@@ -5,14 +5,13 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import test from "node:test";
 
-const pagesDir = fileURLToPath(new URL("../src/pages/", import.meta.url));
+const pagesDir = fileURLToPath(new URL("../themes/kinex/core-pages/", import.meta.url));
 const footerFile = fileURLToPath(
-	new URL("../src/components/organisms/Footer.astro", import.meta.url),
+	new URL("../themes/kinex/feature-footer/Footer.astro", import.meta.url),
 );
 
 test("page-scope agent instructions are not an Astro route", () => {
-	assert.equal(existsSync(join(pagesDir, "AGENTS.md")), false);
-	assert.equal(existsSync(join(pagesDir, "_AGENTS.md")), true);
+	assert.equal(existsSync(join(pagesDir, "AGENTS.md")), true);
 });
 
 test("package footer has the Kinex package-mode branding contract", async () => {

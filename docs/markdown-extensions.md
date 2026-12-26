@@ -5,21 +5,21 @@
 
 > 本文档定义 Kinex 的 remark/rehype 扩展、生成式 Markdown 小组件、全局内容样式、缓存刷新和验证契约。
 
-已落地的作者语法以 `src/plugins/markdown/manifest.json` 为机器可读单一索引；字段含义、查询和维护流程见 [`markdown-syntax-manifest.md`](markdown-syntax-manifest.md)。未落地的研究能力不得提前登记。
+已落地的作者语法以 `themes/kinex/core-markdown/manifest.json` 为机器可读单一索引；字段含义、查询和维护流程见 [`markdown-syntax-manifest.md`](markdown-syntax-manifest.md)。未落地的研究能力不得提前登记。
 
 ## 1. 处理链与所有权
 
-`src/utils/markdown-processor.mjs` 是站点 Markdown 插件链的单一事实来源。Astro 页面渲染与构建期离线渲染必须共用 `siteRemarkPlugins` 和 `siteRehypePlugins`，不得在第二处复制插件配置。
+`themes/kinex/core-utils/markdown-processor.mjs` 是站点 Markdown 插件链的单一事实来源。Astro 页面渲染与构建期离线渲染必须共用 `siteRemarkPlugins` 和 `siteRehypePlugins`，不得在第二处复制插件配置。
 
 职责边界如下：
 
 | 层 | 位置 | 职责 |
 | --- | --- | --- |
-| 语法解析 | `src/plugins/markdown/code/`、remark 插件 | 把作者输入转换为稳定 AST，不拥有视觉样式 |
-| DOM 生成 | `src/plugins/markdown/containers/`、rehype 插件 | 输出语义 HTML、无障碍属性和稳定组件 class |
-| 可复用核心 | `src/plugins/markdown/core/` | 共享纯函数、图标和 SSR 原语，不查询浏览器状态 |
-| 组件样式 | `src/styles/markdown/` | 生成式小组件的 token 驱动样式 |
-| 样式入口 | `src/styles/markdown.css`、`src/components/content/Markdown.astro` | 确保全站文章页加载对应全局样式 |
+| 语法解析 | `themes/kinex/core-markdown/code/`、remark 插件 | 把作者输入转换为稳定 AST，不拥有视觉样式 |
+| DOM 生成 | `themes/kinex/core-markdown/containers/`、rehype 插件 | 输出语义 HTML、无障碍属性和稳定组件 class |
+| 可复用核心 | `themes/kinex/core-markdown/core/` | 共享纯函数、图标和 SSR 原语，不查询浏览器状态 |
+| 组件样式 | `themes/kinex/core-styles/markdown/` | 生成式小组件的 token 驱动样式 |
+| 样式入口 | `themes/kinex/core-styles/markdown.css`、`themes/kinex/content/Markdown.astro` | 确保全站文章页加载对应全局样式 |
 
 扩展默认在构建期完成。能由原生 HTML 表达的交互优先使用 `<details>/<summary>` 等 SSR 可用原语，不为静态内容增加 hydration、客户端脚本或网络请求。
 
@@ -41,7 +41,7 @@
 }
 ```
 
-原因不是普通 specificity 不足。`src/styles/main.css` 将 `markdown.css` 导入 `layer(components)`，而 Typography 规则可能位于不同层；cascade layer 顺序优先于选择器权重。遇到冲突时：
+原因不是普通 specificity 不足。`themes/kinex/core-styles/main.css` 将 `markdown.css` 导入 `layer(components)`，而 Typography 规则可能位于不同层；cascade layer 顺序优先于选择器权重。遇到冲突时：
 
 1. 先确定 Typography 是否应该拥有该节点；
 2. 完整小组件使用 `not-prose` 建立边界；
@@ -52,10 +52,10 @@
 
 ## 3. 样式入口
 
-- `src/styles/main.css` 全局导入 `src/styles/markdown.css`；后者再导入 `src/styles/markdown/*.css`。
-- `src/styles/markdown-typography.css` 是受限的 Typography 级联桥接入口：仅允许包含 `.markdown-content` 范围内、需要与 `@tailwindcss/typography` 同处 `utilities` 层的正文排版覆盖。不得把普通 Markdown 组件样式迁入该文件或借此建立新的通用优先级层。
-- `src/components/content/Markdown.astro` 以全局 Stylus 样式导入 `src/styles/markdown-extend.styl`，供历史 Markdown 扩展使用。
-- 新的独立小组件优先放入 `src/styles/markdown/`，由 `markdown.css` 显式导入；不要在文章、页面或插件生成的 HTML 中内联重复样式。
+- `themes/kinex/core-styles/main.css` 全局导入 `themes/kinex/core-styles/markdown.css`；后者再导入 `themes/kinex/core-styles/markdown/*.css`。
+- `themes/kinex/core-styles/markdown-typography.css` 是受限的 Typography 级联桥接入口：仅允许包含 `.markdown-content` 范围内、需要与 `@tailwindcss/typography` 同处 `utilities` 层的正文排版覆盖。不得把普通 Markdown 组件样式迁入该文件或借此建立新的通用优先级层。
+- `themes/kinex/content/Markdown.astro` 以全局 Stylus 样式导入 `themes/kinex/core-styles/markdown-extend.styl`，供历史 Markdown 扩展使用。
+- 新的独立小组件优先放入 `themes/kinex/core-styles/markdown/`，由 `markdown.css` 显式导入；不要在文章、页面或插件生成的 HTML 中内联重复样式。
 - 颜色、圆角、字体、间距和动效使用项目 token。生成式组件 class 必须稳定，不能依赖随机 ID 作为样式契约。
 
 ### 3.1 提示容器
@@ -81,7 +81,7 @@ Admonition 支持现有方括号标题、GitHub Alert 与常用的空格标题�
 
 类型集合为 `note | info | tip | important | warning | caution | details`。`remark-admonitions.mjs` 只负责在代码围栏之外归一化作者输入；方括号标题和 GitHub Alert 继续由既有 directive 管线解析，最终都进入 `rehype-component-admonition.mjs`。`details` 在内部使用独立指令名，避免 `rehype-components` 把渲染后的原生 `<details>` 再次当作待处理组件。
 
-组件根节点使用 `not-prose`，内部段落、列表、引用、代码与折叠标题的几何由 `markdown/admonitions.css` 完整拥有。不要把提示容器重新改成 `blockquote`，也不要把样式追加回 `markdown-extend.styl`：前者会泄漏通用引用样式，后者会让新旧样式入口重复竞争。独立演示页位于 `src/content/posts/admonitions.md`。
+组件根节点使用 `not-prose`，内部段落、列表、引用、代码与折叠标题的几何由 `markdown/admonitions.css` 完整拥有。不要把提示容器重新改成 `blockquote`，也不要把样式追加回 `markdown-extend.styl`：前者会泄漏通用引用样式，后者会让新旧样式入口重复竞争。独立演示页位于 `content/posts/admonitions.md`。
 
 ### 3.2 马克笔高亮
 
@@ -93,7 +93,7 @@ Marker 使用 `==内容==` 为正文中的短语提供原生 `<mark>` 高亮；�
 ==需要修正的条件=={.error}
 ```
 
-`remark-marker.mjs` 只在代码围栏和行内代码之外将作者语法改写为 text directive，再由 `rehype-component-marker.mjs` 输出带稳定 class 的语义化 `<mark>`。未知变体、空内容、未闭合语法和转义文本保留原文，避免不完整的文章内容被静默改写。样式位于 `markdown/marker.css`，只使用 M3E 语义色 token，不依赖客户端模块、动画或网络请求。独立演示页位于 `src/content/posts/marker-highlights.md`。
+`remark-marker.mjs` 只在代码围栏和行内代码之外将作者语法改写为 text directive，再由 `rehype-component-marker.mjs` 输出带稳定 class 的语义化 `<mark>`。未知变体、空内容、未闭合语法和转义文本保留原文，避免不完整的文章内容被静默改写。样式位于 `markdown/marker.css`，只使用 M3E 语义色 token，不依赖客户端模块、动画或网络请求。独立演示页位于 `content/posts/marker-highlights.md`。
 
 ### 3.3 缩写词
 
@@ -106,7 +106,7 @@ Abbreviations 使用标准定义行 `*[TERM]: Full expansion`，在当前文章�
 SSR-first output should keep LCP stable.
 ```
 
-术语须以字母或数字开始，后续仅允许字母、数字、句点、下划线、加号或连字符，最长 48 个字符。定义只在当前 Markdown 文档生效且不输出为正文；重复、非法或空定义保留为普通 Markdown。已定义术语可出现在普通文本和粗体等标准行内 Markdown 中，代码围栏、行内代码、链接、图片和原始 HTML 不会被改写。输出保留原生 `abbr` 语义与可访问名称，并以「原生 Popover 顶层 + CSS Anchor 定位」的 tooltip 在悬停、键盘聚焦或触屏点击时展示释义；因为气泡位于 top layer，越过正文边界的部分不会被侧栏或父级布局裁剪，也不使用浏览器原生 `title` 气泡。文档包含该语法时才动态加载 `src/utils/abbreviations.ts` 绑定交互；纯 SSR 与禁用时零客户端模块、hydration 或网络请求。独立演示页位于 `src/content/posts/markdown-abbreviations.md`。
+术语须以字母或数字开始，后续仅允许字母、数字、句点、下划线、加号或连字符，最长 48 个字符。定义只在当前 Markdown 文档生效且不输出为正文；重复、非法或空定义保留为普通 Markdown。已定义术语可出现在普通文本和粗体等标准行内 Markdown 中，代码围栏、行内代码、链接、图片和原始 HTML 不会被改写。输出保留原生 `abbr` 语义与可访问名称，并以「原生 Popover 顶层 + CSS Anchor 定位」的 tooltip 在悬停、键盘聚焦或触屏点击时展示释义；因为气泡位于 top layer，越过正文边界的部分不会被侧栏或父级布局裁剪，也不使用浏览器原生 `title` 气泡。文档包含该语法时才动态加载 `themes/kinex/markdown-abbreviations/abbreviations.ts` 绑定交互；纯 SSR 与禁用时零客户端模块、hydration 或网络请求。独立演示页位于 `content/posts/markdown-abbreviations.md`。
 
 ### 3.4 折叠面板
 
@@ -126,7 +126,7 @@ Collapse Panels 使用 `::: collapse` 包裹一个顶层无序列表，每个列
 
 容器选项 `expand` 默认展开所有普通面板；在 `accordion` 模式中只默认展开第一项。条目标题前缀 `:+` / `:-` 分别覆盖当前条目的初始展开或折叠状态，手风琴只采用第一个 `:+`。解析器只接受一个顶层无序列表，并要求每项具有独立标题段落和正文；混合内容、缺少正文或未知容器选项会保留为普通 Markdown，不猜测边界。
 
-渲染器组合 `core/disclosure.mjs` 输出原生 `<details>/<summary>`。手风琴通过文档内唯一的原生 `details[name]` 分组完成，不增加 hydration、客户端事件监听、模块或网络请求；普通模式允许多项同时展开。组件根节点使用 `not-prose`，紧凑连续面板、正文排版、窄屏间距、打印展开和 reduced-motion 降级由 `markdown/collapse-panels.css` 完整拥有。独立演示页位于 `src/content/posts/collapse-panels.md`。
+渲染器组合 `core/disclosure.mjs` 输出原生 `<details>/<summary>`。手风琴通过文档内唯一的原生 `details[name]` 分组完成，不增加 hydration、客户端事件监听、模块或网络请求；普通模式允许多项同时展开。组件根节点使用 `not-prose`，紧凑连续面板、正文排版、窄屏间距、打印展开和 reduced-motion 降级由 `markdown/collapse-panels.css` 完整拥有。独立演示页位于 `content/posts/collapse-panels.md`。
 
 ### 3.5 选项组
 
@@ -148,7 +148,7 @@ Bun 对应的完整 Markdown 正文。
 
 同步标识只接受字母、数字、点、下划线和连字符。具有相同标识且包含相同值的选项组会同步切换，并在读者主动切换后把该值写入独立的 `localStorage` 键；无标识的组互不影响。每组至少需要两个值不重复的选项，每个 `@tab` 标题后必须用空行分隔非空正文。标题支持行内 Markdown，正文支持完整块级 Markdown。前导混合内容、单选项、重复值、空正文或不完整结构会保留为普通 Markdown。
 
-SSR 输出不会预先隐藏任何面板，并重复输出每个面板标题，因此脚本不可用时仍能连续阅读全文。客户端模块只在页面实际包含 `.m3-option-group` 时动态加载，增强后才隐藏非活动面板并启用点击、方向键、Home/End、ARIA 状态、同 id 同步与记忆。初始化覆盖直接加载、Swup 内容替换和加密文章解锁；不使用 hydration、第三方依赖或网络请求。组件根节点使用 `not-prose`，选项栏保持单行并在自身范围内横向滑动；长标题截断但标签仍可点击，键盘切换只滚动该选项栏。窄屏边界和打印展开由 `markdown/option-groups.css` 完整拥有。独立演示页位于 `src/content/posts/option-groups.md`。
+SSR 输出不会预先隐藏任何面板，并重复输出每个面板标题，因此脚本不可用时仍能连续阅读全文。客户端模块只在页面实际包含 `.m3-option-group` 时动态加载，增强后才隐藏非活动面板并启用点击、方向键、Home/End、ARIA 状态、同 id 同步与记忆。初始化覆盖直接加载、Swup 内容替换和加密文章解锁；不使用 hydration、第三方依赖或网络请求。组件根节点使用 `not-prose`，选项栏保持单行并在自身范围内横向滑动；长标题截断但标签仍可点击，键盘切换只滚动该选项栏。窄屏边界和打印展开由 `markdown/option-groups.css` 完整拥有。独立演示页位于 `content/posts/option-groups.md`。
 
 ## 4. 缓存与刷新
 
@@ -213,7 +213,7 @@ Admonitions、Collapse Panels、Option Groups、Marker、File Tree、Code Tree�
 ## 7. 提交前检查
 
 - [ ] 插件已注册到统一 Markdown 处理链；
-- [ ] 作者语法已登记到 `src/plugins/markdown/manifest.json`，且路径、状态与运行时成本真实；
+- [ ] 作者语法已登记到 `themes/kinex/core-markdown/manifest.json`，且路径、状态与运行时成本真实；
 - [ ] SSR 输出无不必要脚本、hydration 或外部请求；
 - [ ] 完整小组件根节点包含 `not-prose`；
 - [ ] 列表、网格和工具栏的几何由组件样式明确拥有；

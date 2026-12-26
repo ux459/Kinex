@@ -3,15 +3,15 @@ import { mkdtempSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { definePlugin } from "../../sdk/src/index.ts";
-import { resolveGraph } from "../../runtime/src/graph.ts";
+import { definePlugin } from "../../sdk/index.ts";
+import { resolveGraph } from "../../runtime/graph.ts";
 import {
 	assertKinexArtifact,
 	createBuildPlans,
 	hashGraph,
 	readBuildManifest,
 	writeBuildManifest,
-} from "../src/plan.ts";
+} from "../plan.ts";
 
 function graphWith(version: string) {
 	return resolveGraph(

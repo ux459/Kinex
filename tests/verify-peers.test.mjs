@@ -7,7 +7,7 @@ import {
 	PEER_REQUIREMENTS,
 	reportPeerViolations,
 	verifyPeerRequirements,
-} from "../src/integration/verify-peers.ts";
+} from "../packages/astro-driver/integration/verify-peers.ts";
 
 const packageRoot = mkdtempSync(join(tmpdir(), "kinex-peers-theme-"));
 const projectRoot = mkdtempSync(join(tmpdir(), "kinex-peers-project-"));

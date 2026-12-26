@@ -12,8 +12,8 @@ async function readSource(relativePath) {
 
 describe("font CSS variable contract", () => {
 	it("keeps the composed mono stack one-way and acyclic", async () => {
-		const fontFaces = await readSource("src/styles/font-faces.css");
-		const main = await readSource("src/styles/main.css");
+		const fontFaces = await readSource("themes/kinex/core-styles/font-faces.css");
+		const main = await readSource("themes/kinex/core-styles/main.css");
 
 		assert.match(
 			fontFaces,

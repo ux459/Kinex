@@ -1,7 +1,7 @@
 # 动效库规范（M3E）— Kinex 主题
 
 > 记录站内动效令牌、动画插件与降级约定。新增动效先读本文档，
-> 动画插件放在 `src/utils/motion.ts`，回归测试放在 `tests/site/motion.spec.ts`。
+> 动画插件放在 `themes/kinex/core-utils/motion.ts`，回归测试放在 `tests/site/motion.spec.ts`。
 
 ---
 
@@ -25,11 +25,11 @@
 - **系统**：`prefers-reduced-motion: reduce` 媒体查询；
 - **站点手动**：`html.motion-reduced`（设置面板「Reduce motion」开关）。
 
-统一用 `prefersReducedMotion()`（`src/utils/motion.ts`）检测，降级时动画直接到位、不播过渡。
+统一用 `prefersReducedMotion()`（`themes/kinex/core-utils/motion.ts`）检测，降级时动画直接到位、不播过渡。
 
 ## 3. 动画插件（最小补丁）
 
-`src/utils/motion.ts` 提供可复用 Svelte action，声明式接入，无业务侵入：
+`themes/kinex/core-utils/motion.ts` 提供可复用 Svelte action，声明式接入，无业务侵入：
 
 ### `use:collapse` — 展开/折叠（高度 0↔auto）
 

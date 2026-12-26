@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
-import { resolveAnimeOptions } from "../../src/config/animeConfig.ts";
-import { animeData } from "../../src/data/anime.ts";
+import { resolveAnimeOptions } from "@kinex/theme/core-config/animeConfig.ts";
+import { animeData } from "../../data/anime.ts";
 import {
 	normalizeAnimeItem,
 	parseAnimeSnapshot,
 	sanitizeExternalLink,
 	sanitizeMediaUrl,
 	sortAnimeList,
-} from "../../src/utils/anime/normalize.ts";
-import { getAnimeList } from "../../src/utils/anime-data.ts";
+} from "@kinex/theme/core-utils/normalize.ts";
+import { getAnimeList } from "@kinex/theme/feature-anime/anime-data.ts";
 
 test.describe("Anime 数据源与配置解析契约", () => {
 	test("AnimeCard: 无封面外链仍暴露番剧标题", async ({ page }) => {
@@ -41,7 +41,7 @@ test.describe("Anime 数据源与配置解析契约", () => {
 				bilibili: { enable: false, vmid: "" },
 			},
 			snapshot: {
-				directory: "src/data/anime-snapshots",
+				directory: "data/anime-snapshots",
 				staleAfterDays: 30,
 				keepLastValid: true,
 			},
@@ -50,7 +50,7 @@ test.describe("Anime 数据源与配置解析契约", () => {
 		expect(defaultResolved.enable).toBe(true);
 		expect(defaultResolved.source.kind).toBe("local");
 		expect(defaultResolved.fallback).toBe("local");
-		expect(defaultResolved.snapshot.directory).toBe("src/data/anime-snapshots");
+		expect(defaultResolved.snapshot.directory).toBe("data/anime-snapshots");
 		expect(defaultResolved.snapshot.staleAfterDays).toBe(30);
 
 		// 快照模式路径遍历防御
@@ -67,7 +67,7 @@ test.describe("Anime 数据源与配置解析契约", () => {
 				bilibili: { enable: false, vmid: "" },
 			},
 			snapshot: {
-				directory: "src/data/anime-snapshots/../",
+				directory: "data/anime-snapshots/../",
 				staleAfterDays: 0,
 				keepLastValid: true,
 			},
@@ -76,7 +76,7 @@ test.describe("Anime 数据源与配置解析契约", () => {
 		expect(traversalResolved.source.kind).toBe("snapshot");
 		expect(traversalResolved.source.file).toBe("bangumi.json"); // 非法路径被纠正
 		expect(traversalResolved.snapshot.directory).toBe(
-			"src/data/anime-snapshots",
+			"data/anime-snapshots",
 		);
 		expect(traversalResolved.snapshot.staleAfterDays).toBe(30);
 		expect(traversalResolved.fallback).toBe("empty");
@@ -232,7 +232,7 @@ test.describe("Anime 数据源与配置解析契约", () => {
 			source: { kind: "local" },
 			fallback: "local",
 			snapshot: {
-				directory: "src/data/anime-snapshots",
+				directory: "data/anime-snapshots",
 				staleAfterDays: 30,
 				keepLastValid: true,
 			},
@@ -250,7 +250,7 @@ test.describe("Anime 数据源与配置解析契约", () => {
 			source: { kind: "local" },
 			fallback: "empty",
 			snapshot: {
-				directory: "src/data/anime-snapshots",
+				directory: "data/anime-snapshots",
 				staleAfterDays: 30,
 				keepLastValid: true,
 			},
@@ -263,7 +263,7 @@ test.describe("Anime 数据源与配置解析契约", () => {
 			source: { kind: "snapshot", file: "non_existent.json" },
 			fallback: "local",
 			snapshot: {
-				directory: "src/data/anime-snapshots",
+				directory: "data/anime-snapshots",
 				staleAfterDays: 30,
 				keepLastValid: true,
 			},
@@ -276,7 +276,7 @@ test.describe("Anime 数据源与配置解析契约", () => {
 			source: { kind: "snapshot", file: "non_existent.json" },
 			fallback: "empty",
 			snapshot: {
-				directory: "src/data/anime-snapshots",
+				directory: "data/anime-snapshots",
 				staleAfterDays: 30,
 				keepLastValid: true,
 			},

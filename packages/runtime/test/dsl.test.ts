@@ -6,7 +6,7 @@ import {
 	defineMotionPreset,
 	defineSite,
 	page,
-} from "../../sdk/src/index.ts";
+} from "../../sdk/index.ts";
 
 test("defineSite 拒绝与插件路由冲突的内容页前缀", () => {
 	assert.throws(

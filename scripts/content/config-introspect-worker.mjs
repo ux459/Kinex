@@ -1,9 +1,9 @@
 /**
- * 配置内省子进程：import 各 `src/config/<domain>Config.ts` 并把结果以 JSON 打到 stdout。
+ * 配置内省子进程：import 各 `themes/kinex/core-config/<domain>Config.ts` 并把结果以 JSON 打到 stdout。
  *
  * 两种模式：
  * - `--mode=effective`：直接 import，得到「主题默认值 ⊕ 内容仓覆盖」的生效值；
- * - `--mode=defaults`：注册 `config-introspect-hooks.mjs`，把 `src/user/user-config.ts`
+ * - `--mode=defaults`：注册 `config-introspect-hooks.mjs`，把 `config/user-config.ts`
  *   换成空覆盖层，于是 `withUserConfig()` 原样返回默认值字面量。
  *
  * 之所以独立成进程而不是在主进程里做：ESM 的模块缓存不可清除，
@@ -67,7 +67,7 @@ if (mode === "effective") {
 }
 
 for (const key of domains) {
-	const modulePath = resolve(root, "src", "config", `${key}Config.ts`);
+	const modulePath = resolve(root, "themes", "kinex", "core-config", `${key}Config.ts`);
 	try {
 		const module = await import(pathToFileURL(modulePath).href);
 		const value = module[`${key}Config`];

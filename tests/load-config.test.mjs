@@ -13,22 +13,23 @@ import { pathToFileURL } from "node:url";
 import {
 	invalidateConfigCache,
 	loadConfigModule,
-} from "../src/integration/resolve/load-config.ts";
-import { resolvePaths } from "../src/integration/resolve/paths.ts";
+} from "../packages/astro-driver/integration/resolve/load-config.ts";
+import { resolvePaths } from "../packages/astro-driver/integration/resolve/paths.ts";
 
 const roots = [];
 const world = () => {
 	const themeRoot = mkdtempSync(join(tmpdir(), "kinex-load-"));
 	const siteRoot = mkdtempSync(join(tmpdir(), "kinex-site-"));
 	roots.push(themeRoot, siteRoot);
-	mkdirSync(join(themeRoot, "src", "integration"), { recursive: true });
-	mkdirSync(join(themeRoot, "src", "config"), { recursive: true });
+	mkdirSync(join(themeRoot, "themes", "kinex", "core-utils"), { recursive: true });
+	mkdirSync(join(themeRoot, "themes", "kinex", "core-config"), { recursive: true });
+	writeFileSync(join(themeRoot, "themes", "kinex", "theme.json"), "{}\n");
 	writeFileSync(join(themeRoot, "package.json"), '{ "name": "kinex" }\n');
 	writeFileSync(join(siteRoot, "package.json"), '{ "name": "my-blog" }\n');
 	const paths = resolvePaths(
 		{},
 		pathToFileURL(`${siteRoot}/`).href,
-		pathToFileURL(join(themeRoot, "src", "integration", "index.ts")).href,
+		pathToFileURL(join(themeRoot, "themes", "kinex", "core-utils", "index.ts")).href,
 	);
 	return { themeRoot, siteRoot, paths };
 };
@@ -44,7 +45,7 @@ const bundlesFor = (paths, key) =>
 
 test("keeps exactly one bundle per config module across edits", async () => {
 	const { themeRoot, paths } = world();
-	const source = join(themeRoot, "src", "config", "siteConfig.ts");
+	const source = join(themeRoot, "themes", "kinex", "core-config", "siteConfig.ts");
 
 	writeFileSync(source, 'export const siteConfig = { site: "one" };\n');
 	const first = await loadConfigModule(paths, "siteConfig");
@@ -69,18 +70,18 @@ test("keeps exactly one bundle per config module across edits", async () => {
 test("leaves other modules' bundles alone when pruning", async () => {
 	const { themeRoot, paths } = world();
 	writeFileSync(
-		join(themeRoot, "src", "config", "siteConfig.ts"),
+		join(themeRoot, "themes", "kinex", "core-config", "siteConfig.ts"),
 		'export const siteConfig = { site: "a" };\n',
 	);
 	writeFileSync(
-		join(themeRoot, "src", "config", "musicConfig.ts"),
+		join(themeRoot, "themes", "kinex", "core-config", "musicConfig.ts"),
 		"export const musicConfig = { enable: false };\n",
 	);
 
 	await loadConfigModule(paths, "siteConfig");
 	await loadConfigModule(paths, "musicConfig");
 	writeFileSync(
-		join(themeRoot, "src", "config", "siteConfig.ts"),
+		join(themeRoot, "themes", "kinex", "core-config", "siteConfig.ts"),
 		'export const siteConfig = { site: "b" };\n',
 	);
 	invalidateConfigCache();
@@ -97,7 +98,7 @@ test("names the module when the user's config does not parse", async () => {
 	// straight back without ever bundling the broken file below.
 	invalidateConfigCache();
 	writeFileSync(
-		join(themeRoot, "src", "config", "siteConfig.ts"),
+		join(themeRoot, "themes", "kinex", "core-config", "siteConfig.ts"),
 		'export const siteConfig = { site: "x" ;\n', // missing closing brace
 	);
 
@@ -128,8 +129,8 @@ test("explains where to look when a config module is missing entirely", async ()
 
 test("falls back to the package copy for a sibling an override does not mirror", async () => {
 	const { themeRoot, siteRoot, paths } = world();
-	const themeConfig = join(themeRoot, "src", "config");
-	const userConfig = join(siteRoot, "kinex", "config");
+	const themeConfig = join(themeRoot, "themes", "kinex", "core-config");
+	const userConfig = join(siteRoot, "config");
 	mkdirSync(userConfig, { recursive: true });
 
 	// The package ships both modules.
@@ -159,8 +160,8 @@ test("falls back to the package copy for a sibling an override does not mirror",
 
 test("a mirrored sibling still wins over the package copy", async () => {
 	const { themeRoot, siteRoot, paths } = world();
-	const themeConfig = join(themeRoot, "src", "config");
-	const userConfig = join(siteRoot, "kinex", "config");
+	const themeConfig = join(themeRoot, "themes", "kinex", "core-config");
+	const userConfig = join(siteRoot, "config");
 	mkdirSync(userConfig, { recursive: true });
 
 	writeFileSync(

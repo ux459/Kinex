@@ -1,0 +1,80 @@
+---
+import MetaIcon from "@kinex/theme/ui-atom-meta-icon/MetaIcon.astro";
+import I18nKey from "@kinex/theme/core-i18n/i18nKey.ts";
+import { i18n } from "@kinex/theme/core-config/translation.ts";
+import Icon from "@iconify/svelte";
+import { resolveUmamiOptions, umamiConfig } from "@kinex/theme/core-config/index.ts";
+
+interface Props {
+	variant?: "profile" | "meta";
+	path?: string;
+	class?: string;
+	style?: string;
+}
+
+const { variant = "meta", path, class: className, style } = Astro.props;
+const enabled = Boolean(resolveUmamiOptions(umamiConfig)?.shareUrl);
+const pageViewsLabel = i18n(I18nKey.profileStatsPageViews);
+const visitsLabel = i18n(I18nKey.profileStatsVisits);
+const rootClass = [
+	"kinex-umami-stats",
+	`kinex-umami-stats--${variant}`,
+	className,
+]
+	.filter(Boolean)
+	.join(" ");
+---
+
+{enabled && (
+	<div
+		class={rootClass}
+		style={style}
+		data-kinex-umami
+		data-umami-path={path}
+	>
+		{variant === "profile" ? (
+			<>
+				<hr aria-hidden="true" />
+				<div>
+					<Icon icon="material-symbols:visibility-outline-rounded" aria-hidden="true" />
+					<span
+						data-kinex-umami-display
+						aria-live="polite"
+						aria-atomic="true"
+						aria-busy="true"
+					>
+						<span data-kinex-umami-metric>
+							{pageViewsLabel}
+							<span data-kinex-umami-pageviews data-kinex-umami-value>--</span>
+						</span>
+						<span class="kinex-umami-stats__separator" aria-hidden="true">·</span>
+						<span data-kinex-umami-metric>
+							{visitsLabel}
+							<span data-kinex-umami-visits data-kinex-umami-value>--</span>
+						</span>
+					</span>
+				</div>
+			</>
+		) : (
+			<>
+				<MetaIcon icon="material-symbols:visibility-outline-rounded" />
+				<span
+					data-kinex-umami-display
+					aria-live="polite"
+					aria-atomic="true"
+					aria-busy="true"
+				>
+					<span data-kinex-umami-metric>
+						{pageViewsLabel}
+						<span data-kinex-umami-pageviews data-kinex-umami-value>--</span>
+					</span>
+					<span class="kinex-umami-stats__separator" aria-hidden="true">·</span>
+					<span data-kinex-umami-metric>
+						{visitsLabel}
+						<span data-kinex-umami-visits data-kinex-umami-value>--</span>
+					</span>
+				</span>
+			</>
+		)}
+	</div>
+)}

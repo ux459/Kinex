@@ -22,8 +22,8 @@ import { parse } from "yaml";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
-const cliSource = join(ROOT, "src/integration/cli.mjs");
-const rangeSource = join(ROOT, "src/integration/version-range.mjs");
+const cliSource = join(ROOT, "packages/astro-driver/integration/cli.mjs");
+const rangeSource = join(ROOT, "packages/astro-driver/integration/version-range.mjs");
 const peers = {
 	astro: "^7.4.5",
 	svelte: "^5.57.3",
@@ -204,12 +204,13 @@ test("init rejects invalid manifest fields before scaffolding or updating", (t) 
 test("init leaves custom assets and starter-looking files outside the project alone", (t) => {
 	const fixture = createFixture();
 	t.after(() => fixture.cleanup());
-	const custom = join(fixture.project, "src/assets/astro.svg");
+	const custom = join(fixture.project, "assets/astro.svg");
 	const shared = join(fixture.project, "..", "shared");
 	mkdirSync(dirname(custom), { recursive: true });
 	mkdirSync(shared);
 	writeFileSync(custom, "<svg>custom</svg>");
 	writeFileSync(join(shared, "index.astro"), "Welcome");
+	mkdirSync(join(fixture.project, "src"), { recursive: true });
 	symlinkSync(shared, join(fixture.project, "src/pages"), "junction");
 	const result = fixture.runInit();
 	assert.equal(result.status, 0, result.stderr);

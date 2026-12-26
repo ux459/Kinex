@@ -44,14 +44,14 @@ yarn.lock
 .idea
 
 # generated font subsets
-src/assets/fonts/.subset/
+assets/fonts/.subset/
 
 # left behind by versions that wrote the icon collection to disk
-src/generated/local-icon-collections.ts
+themes/kinex/**/local-icon-collections.ts
 *.iml
 
 # anime snapshot data & downloaded covers
-src/data/anime-snapshots/*.json
+data/anime-snapshots/*.json
 public/assets/anime/covers/*
 !public/assets/anime/covers/.gitkeep
 
@@ -84,7 +84,7 @@ artifacts/lighthouse/*
 artifacts/kinex-ai-*
 
 # generated content materialized from MySQL by `kinex build`
-src/content/posts/*
-!src/content/posts/.gitkeep
-src/content/pages/*
-!src/content/pages/.gitkeep
+content/posts/*
+!content/posts/.gitkeep
+content/pages/*
+!content/pages/.gitkeep

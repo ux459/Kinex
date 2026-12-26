@@ -14,48 +14,58 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import {
 	normalisePath,
 	resolvePaths,
-} from "../src/integration/resolve/paths.ts";
+} from "../packages/astro-driver/integration/resolve/paths.ts";
 import {
 	buildOverrideRegistry,
 	overrideKey,
-} from "../src/integration/resolve/registry.ts";
+} from "../packages/astro-driver/integration/resolve/registry.ts";
 import {
 	normalizePage,
 	normalizePageSize,
 	paginationPages,
-} from "../src/utils/pagination.ts";
+} from "@kinex/theme/core-utils/pagination.ts";
 
 test("static and interactive pagers keep distinct package-mode overrides", () => {
 	const projectRoot = mkdtempSync(
 		join(tmpdir(), "kinex-pagination-overlay-"),
 	);
-	const packageDir = fileURLToPath(
-		new URL("../src/components/molecules/", import.meta.url),
-	);
-	const pagers = readdirSync(packageDir).filter((name) =>
-		/Pagination\.(astro|svelte)$/.test(name),
-	);
+	const pagers = [
+		{ plugin: "ui-molecule-pagination", name: "Pagination.astro" },
+		{ plugin: "ui-molecule-list-pagination", name: "ListPagination.svelte" },
+	];
 
 	try {
 		assert.equal(pagers.length, 2, "cover both pagination components");
-		const userDir = join(projectRoot, "src", "components", "molecules");
-		mkdirSync(userDir, { recursive: true });
 		writeFileSync(
 			join(projectRoot, "package.json"),
 			JSON.stringify({ name: "pagination-overlay-test" }),
 		);
-		for (const name of pagers) writeFileSync(join(userDir, name), "");
+		for (const { plugin, name } of pagers) {
+			const userDir = join(projectRoot, "themes", "kinex", plugin);
+			mkdirSync(userDir, { recursive: true });
+			writeFileSync(join(userDir, name), "");
+		}
 
 		const paths = resolvePaths(
 			{},
 			pathToFileURL(`${projectRoot}/`).href,
-			new URL("../src/integration/index.ts", import.meta.url).href,
+			new URL("../packages/astro-driver/integration/index.ts", import.meta.url).href,
 		);
 		const { overrides } = buildOverrideRegistry(paths);
-		for (const name of pagers) {
+		for (const { plugin, name } of pagers) {
+			const packageFile = fileURLToPath(
+				new URL(`../themes/kinex/${plugin}/${name}`, import.meta.url),
+			);
+			const userFile = join(
+				projectRoot,
+				"themes",
+				"kinex",
+				plugin,
+				name,
+			);
 			assert.equal(
-				overrides.get(overrideKey(join(packageDir, name))),
-				normalisePath(join(userDir, name)),
+				overrides.get(overrideKey(packageFile)),
+				normalisePath(userFile),
 				`${name} must resolve to its own mirrored override`,
 			);
 		}
@@ -117,7 +127,7 @@ test("optional page sizes preserve old configs and reject invalid values", () =>
 
 test("the post list page normalises pageSize before paginating", async () => {
 	const source = await readFile(
-		fileURLToPath(new URL("../src/pages/[...page].astro", import.meta.url)),
+		fileURLToPath(new URL("../themes/kinex/page-home/index.astro", import.meta.url)),
 		"utf8",
 	);
 	assert.match(source, /normalizePageSize\(postListConfig\.pageSize\)/);

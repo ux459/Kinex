@@ -50,7 +50,7 @@ Kinex 将全站所有远程数据流严格划分为两个独立的物理平面�
 ### 2.3 失败降级与重试机制
 1. **指数退避重试**：网络抖动时允许最多重试 1 次，重试间隔须采用指数退避（Backoff），严禁死循环重试。
 2. **静默降级原则**：
-   - 音乐：远端 API 失败时，无感降级为本地曲目（`src/data/music.ts`），绝不破版。
+   - 音乐：远端 API 失败时，无感降级为本地曲目（`data/music.ts`），绝不破版。
    - 番剧：抓取失败或返回空列表时，默认保留上一次成功的版本化快照（`snapshot.keepLastValid`；`anime:sync` 跳过覆盖、打印警告并以退出码 0 结束，设为 `false` 关闭保护）或显示友好空状态。
    - 评论：服务不可用时，优雅提示并提供重试入口，不得影响文章主体渲染与滚动。
 
@@ -62,9 +62,9 @@ Kinex 将全站所有远程数据流严格划分为两个独立的物理平面�
 
 ### 3.1 默认离线输入原则
 - 默认情况下，字体子集化只能使用**本地确定性输入**：
-  1. `src/content/` 下全部 Markdown / MDX 文章正文；
-  2. `src/i18n/languages/` 下全部 10 种语言词典；
-  3. `src/config/` 中的站点名称、描述、导航等静态配置；
+  1. `content/` 下全部 Markdown / MDX 文章正文；
+  2. `themes/kinex/core-i18n/languages/` 下全部 10 种语言词典；
+  3. `themes/kinex/core-config/` 中的站点名称、描述、导航等静态配置；
   4. 通用基础标点与高频字符集。
 
 ### 3.2 远程数据参与子集化的边界
@@ -73,7 +73,7 @@ Kinex 将全站所有远程数据流严格划分为两个独立的物理平面�
   provider 为 `meting` 或 `mixed`。除此之外不发起任何远程请求。
 - **番剧名称、动态内容等其余远端数据不得参与字体子集化。** 它们要先通过独立的数据拉取
   命令（如 `pnpm fetch:remote-data`）抓取并清洗为版本化的本地 JSON 快照
-  （如 `src/data/snapshots/*.json`），子集化脚本只读取落盘快照。
+  （如 `data/snapshots/*.json`），子集化脚本只读取落盘快照。
 - 该抓取的失败只产生告警并退化为仅使用本地文本，不会中断构建。
 
 ---
@@ -91,7 +91,7 @@ Kinex 将全站所有远程数据流严格划分为两个独立的物理平面�
 当未来全站全面抽取通用远程数据工具层时，推荐按以下结构统一组织，避免在各个组件内各自实现 `fetch`：
 
 ```text
-src/utils/remote-data/
+themes/kinex/core-utils/remote-data/
   client.ts          # 统一 fetch 请求执行、超时与 AbortSignal 管理
   cache.ts           # 内存 LRU 请求缓存与并发去重
   errors.ts          # 结构化错误类型，不硬编码 UI 文案

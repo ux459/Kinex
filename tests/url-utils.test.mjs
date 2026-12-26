@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { toAbsoluteUrl, url } from "../src/utils/url-utils.ts";
+import { toAbsoluteUrl, url } from "@kinex/theme/core-config/url-utils.ts";
 
 test("url() keeps external and data urls intact", () => {
 	assert.equal(

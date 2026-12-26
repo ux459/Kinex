@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { resolveUmamiOptions, umamiConfig } from "../../src/config/umamiConfig";
-import type { UmamiConfig } from "../../src/types/umamiConfig";
+import { resolveUmamiOptions, umamiConfig } from "@kinex/theme/core-config/umamiConfig.ts";
+import type { UmamiConfig } from "@kinex/theme/core-types/umamiConfig.ts";
 
 const umamiEnabled = resolveUmamiOptions(umamiConfig) !== null;
 const TEST_API_PATTERN = "http://127.0.0.1:4321/api/**";

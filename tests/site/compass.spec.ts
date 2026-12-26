@@ -7,7 +7,7 @@ import { expect, test } from "@playwright/test";
  * （loading → 淡出 → stagger 揭幕）；搜索即时过滤（每键收放，不闪加载器，与 MomentSection 分工一致），
  * 状态同步 URL（?group= / ?q=），刷新/分享/回退保留。
  * 分组标题与瓷砖均用站内既有语言（SectionTitle + card-bg 竖向卡），不引入额外装置。
- * 数据来自 src/data/compass.ts（本地数据源，4 组 / 11 条），
+ * 数据来自 data/compass.ts（本地数据源，4 组 / 11 条），
  * 覆盖「有 icon / 无 icon / 有 note / 无 note」四种形态；
  * 演示数据为纯英文（站点默认语言 en）；站点文案断言用英文，分组名来自数据。
  */

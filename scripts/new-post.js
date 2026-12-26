@@ -7,17 +7,17 @@ import path from "node:path";
  * 站点时区（IANA 名）解析。
  *
  * 必须用站点时区、不能用机器时区：`validatePublicationMetadata()`
- * （src/utils/content-date.ts）按 `siteConfig.timeZone` 把 `publishedAt` 映射成
+ * （themes/kinex/core-utils/content-date.ts）按 `siteConfig.timeZone` 把 `publishedAt` 映射成
  * 日历日期再与 `published` 比对，两者不在同一天会直接构建报错。
  * 若用「机器本地日期 + 固定偏移」，机器时区与站点时区不在同一天时
  * （例如 UTC 机器在 16:00–24:00 之间，此时站点时区已是次日）就会写出必然失败的文章。
  *
- * 优先级：`KINEX_TZ` 环境变量 → 内容仓覆盖层 → `src/config/siteConfig.ts` → 机器时区。
+ * 优先级：`KINEX_TZ` 环境变量 → 内容仓覆盖层 → `themes/kinex/core-config/siteConfig.ts` → 机器时区。
  */
 const SITE_TIME_ZONE_FILES = [
 	// 内容分离模式：由内容仓 config/site.yaml 生成，site 领域下可能有 timeZone
-	"src/user/user-config.ts",
-	"src/config/siteConfig.ts",
+	"config/user-config.ts",
+	"themes/kinex/core-config/siteConfig.ts",
 ];
 
 function readTimeZoneLiteral(file, { onlySiteDomain = false } = {}) {
@@ -85,7 +85,7 @@ if (!fileExtensionRegex.test(fileName)) {
 	fileName += ".md";
 }
 
-const targetDir = "./src/content/posts/";
+const targetDir = "./content/posts/";
 const fullPath = path.join(targetDir, fileName);
 
 if (fs.existsSync(fullPath)) {

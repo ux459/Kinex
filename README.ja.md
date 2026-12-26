@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/svg/kinex-logo.svg" width="96" height="96" alt="Kinex" />
+<img src="./docs/assets/svg/kinex-logo.svg" width="96" height="96" alt="Kinex" />
 
 # Kinex
 
@@ -20,8 +20,9 @@ Kinex でプラグインではない部分はブートストラッパーだけ�
 プラグインレジストリ、設定バス、データベース層、Astro ドライバー、テーマ、
 管理画面、ビルドパイプラインはすべてプラグインです。`kinex build` は
 `dist/<tenant>/` を出力し、直接の `astro build` はガードで拒否されます。
-現時点では Astro はファイルルーティングでページを生成しており、プラグインが
-ルーティングを引き受けるのは次の段階です。
+テーマは `themes/kinex/` の 198 個のプラグインで構成され、各ページ／エンドポイント
+プラグインが `astroSetup` で宣言した 32 本のルートを `kinexTheme()` が注入します。
+リポジトリ直下に `src/` やファイルルーティング用のページディレクトリはありません。
 
 ## 上流とライセンス
 

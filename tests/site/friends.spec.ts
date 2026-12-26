@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
  * 视觉约束对齐站点设计语言：PageHeader 页内大标题（装饰图标）、胶囊搜索条、
  * 官方 Chips 筛选原子、PostCard 风格卡片（hover 箭头 + #tag 弱文本标签）、
  * 筛选状态 URL 同步（?q= / ?tag=）。
- * 数据来自 src/data/friends.ts（getFriendsList 稳定顺序），断言基于默认数据集；
+ * 数据来自 data/friends.ts（getFriendsList 稳定顺序），断言基于默认数据集；
  * 站点默认语言为 en（siteConfig.lang），文案断言用英文。
  */
 

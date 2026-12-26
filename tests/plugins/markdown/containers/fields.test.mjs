@@ -3,8 +3,8 @@ import test from "node:test";
 import {
 	FieldComponent,
 	FieldGroupComponent,
-} from "../../../../src/plugins/markdown/containers/rehype-fields.mjs";
-import { siteMarkdownProcessor } from "../../../../src/utils/markdown-processor.mjs";
+} from "@kinex/theme/markdown-fields/rehype-fields.mjs";
+import { siteMarkdownProcessor } from "@kinex/theme/markdown-pipeline/markdown-processor.mjs";
 
 test("keeps spaced field directives inside fenced examples literal", async () => {
 	const renderer = await siteMarkdownProcessor.createRenderer({});

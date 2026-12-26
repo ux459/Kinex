@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isEncryptedMoment } from "../src/utils/moment-encryption.ts";
+import { isEncryptedMoment } from "@kinex/theme/core-utils/moment-encryption.ts";
 import {
 	decryptProtectedContent,
 	encryptProtectedContent,
 	ProtectedContentError,
-} from "../src/utils/password-protection.ts";
+} from "@kinex/theme/core-utils/password-protection.ts";
 
 const SECRET = JSON.stringify({
 	html: "<p>secret body</p>",

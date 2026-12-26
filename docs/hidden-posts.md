@@ -31,28 +31,28 @@ hidden: true
 
 | 出口 | 位置 | 机制 |
 | --- | --- | --- |
-| 首页分页 | `src/pages/[...page].astro` | `getListedPosts()` |
-| 归档页（含标签/分类筛选） | `src/pages/archive.astro` | `getListedPostsList()` |
-| 标签计数 | `src/utils/content-utils.ts#getTagList` | 列出版计数 |
-| 分类计数 | `src/utils/content-utils.ts#getCategoryList` | 列出版计数 |
-| 系列索引 / 系列详情 / 侧栏系列挂件 | `src/pages/series.astro`、`src/pages/series/[slug]/index.astro`、`src/components/molecules/Series.astro` | `getListedPostsList()` |
+| 首页分页 | `themes/kinex/page-home/index.astro` | `getListedPosts()` |
+| 归档页（含标签/分类筛选） | `themes/kinex/archive.astro` | `getListedPostsList()` |
+| 标签计数 | `themes/kinex/core-utils/content-utils.ts#getTagList` | 列出版计数 |
+| 分类计数 | `themes/kinex/core-utils/content-utils.ts#getCategoryList` | 列出版计数 |
+| 系列索引 / 系列详情 / 侧栏系列挂件 | `themes/kinex/series.astro`、`themes/kinex/page-series-detail/index.astro`、`themes/kinex/ui-molecule-series/Series.astro` | `getListedPostsList()` |
 | 文章内系列卡 | 两个文章路由的 `getStaticPaths` | 两条 `buildSeriesContexts` 链 |
-| 侧栏日历 | `src/utils/calendar-data.ts` | `getListedPosts()` |
-| 站点统计（篇数/字数/最近更新/运行天数） | `src/utils/site-stats.ts` | `getListedPosts()` |
-| RSS / Atom | `src/utils/feed.ts` | `getListedPosts()` |
-| FeedGuide 最近推送预览 | `src/components/organisms/FeedGuide.astro` | `getListedPosts()` |
-| llms.txt / llms-full.txt | `src/pages/llms*.txt.ts` | `getListedPosts()` |
-| 上一篇 / 下一篇 | `src/utils/post-visibility.ts#navigationForPost` | 公开页取 `listed` 链，隐藏页取 `full` 链 |
+| 侧栏日历 | `themes/kinex/core-utils/calendar-data.ts` | `getListedPosts()` |
+| 站点统计（篇数/字数/最近更新/运行天数） | `themes/kinex/core-utils/site-stats.ts` | `getListedPosts()` |
+| RSS / Atom | `themes/kinex/core-utils/feed.ts` | `getListedPosts()` |
+| FeedGuide 最近推送预览 | `themes/kinex/feature-article/FeedGuide.astro` | `getListedPosts()` |
+| llms.txt / llms-full.txt | `themes/kinex/llms*.txt.ts` | `getListedPosts()` |
+| 上一篇 / 下一篇 | `themes/kinex/core-utils/post-visibility.ts#navigationForPost` | 公开页取 `listed` 链，隐藏页取 `full` 链 |
 | 相关 / 随机阅读 | 两个文章路由的 `getStaticPaths` | 候选集只用列出版 |
-| Pagefind 站内搜索 | `src/components/content/Markdown.astro` + 文章路由标题 | 隐藏页不输出 `data-pagefind-body`（Pagefind 只索引带该属性的页面） |
-| sitemap.xml | `src/integration/sitemap.ts` | build:done 读回产物，剔除声明 `noindex` 的 URL |
+| Pagefind 站内搜索 | `themes/kinex/content/Markdown.astro` + 文章路由标题 | 隐藏页不输出 `data-pagefind-body`（Pagefind 只索引带该属性的页面） |
+| sitemap.xml | `packages/astro-driver/integration/sitemap.ts` | build:done 读回产物，剔除声明 `noindex` 的 URL |
 | 页面自身 | 两个文章路由 | `<meta name="robots" content="noindex, nofollow">` |
 
 ## 两条导航链：为什么不复用 `entry.data.prev*/next*`
 
 原实现是 `getSortedPosts()` 原地改写共享 entry 的 `data.nextSlug/prevSlug/...`。
 同一份 entry 既喂列表页又喂文章页，而列表页要「跳过隐藏文章」、隐藏页要「完整链路」，
-两种需求会互相覆盖。现在改为在 `src/utils/post-visibility.ts` 里按链各算一张
+两种需求会互相覆盖。现在改为在 `themes/kinex/core-utils/post-visibility.ts` 里按链各算一张
 `Map<slug, { prev, next }>`，由路由在 `getStaticPaths` 里选一条作为 props 传给页面，
 entry 本身不再被改写（schema 里的内部字段也随之移除）。
 
@@ -64,7 +64,7 @@ entry 本身不再被改写（schema 里的内部字段也随之移除）。
 
 ## 部署与包模式
 
-- 两种模式共用同一套实现（`src/integration/index.ts` 里的 `sitemapNoIndexExclusion`
+- 两种模式共用同一套实现（`packages/astro-driver/integration/index.ts` 里的 `sitemapNoIndexExclusion`
   排在 `@astrojs/sitemap` 之后），无需额外接线；
 - sitemap 过滤在 `astro:build:done` 读回产物，因此在 `pnpm dev` 下看不到 sitemap 差异，
   需要 `pnpm build` 后检查 `dist/sitemap-0.xml`；
@@ -80,6 +80,6 @@ node --test tests/post-visibility.test.mjs tests/sitemap-noindex.test.mjs tests/
 
 浏览器侧可对照 `tests/site/` 里现有用例的断言方式，检查：首页/归档/系列不含标题、
 直链 200 且正文可见、页面 `<head>` 有 `noindex`、`.markdown-content` 没有 `data-pagefind-body`。
-本仓库把内容放在独立内容仓（`src/content/` 是物化产物），因此没有可提交的 Playwright fixture：
+本仓库把内容放在独立内容仓（`content/` 是物化产物），因此没有可提交的 Playwright fixture：
 需要浏览器级验证时，临时在内容仓放一篇 `hidden: true` 的文章，`pnpm build` 后检查 `dist/`，
 验证完删除即可。

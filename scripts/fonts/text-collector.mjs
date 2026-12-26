@@ -2,10 +2,10 @@ import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { animeConfig } from "../../src/config/animeConfig.ts";
-import { fontConfig } from "../../src/config/fontConfig.ts";
-import { musicConfig } from "../../src/config/musicConfig.ts";
-import { buildMetingUrl } from "../../src/utils/music/meting.ts";
+import { animeConfig } from "@kinex/theme/core-config/animeConfig.ts";
+import { fontConfig } from "@kinex/theme/core-config/fontConfig.ts";
+import { musicConfig } from "@kinex/theme/core-config/musicConfig.ts";
+import { buildMetingUrl } from "@kinex/theme/feature-music/meting.ts";
 
 const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -40,17 +40,17 @@ export async function collectAllText() {
 		for (const ch of commonSymbols) charSet.add(ch);
 	}
 
-	// 2. 收集 src/content/ 下所有文章 Markdown / MDX，以及 src/data/ 下的页面数据实体
+	// 2. 收集 content/ 下所有文章 Markdown / MDX，以及 data/ 下的页面数据实体
 	if (fontConfig.subsetting?.includeContent ?? true) {
-		const contentFiles = await walkDirectory(join(projectRoot, "src/content"), [
+		const contentFiles = await walkDirectory(join(projectRoot, "content"), [
 			".md",
 			".mdx",
 		]);
-		// 项目 / 技能 / 时间线 / 设备 / 友链 / 罗盘的正文都住在 src/data/*.ts，
+		// 项目 / 技能 / 时间线 / 设备 / 友链 / 罗盘的正文都住在 data/*.ts，
 		// 与文章一样是会被渲染出来的站点文本。内容分离后这些文件由内容仓提供，
 		// 漏扫的直接后果是子集字体缺字。
 		// （.json 番剧快照不在此列，它受 allowRemoteText 单独管辖。）
-		const dataFiles = await walkDirectory(join(projectRoot, "src/data"), [
+		const dataFiles = await walkDirectory(join(projectRoot, "data"), [
 			".ts",
 			".js",
 		]);
@@ -62,9 +62,9 @@ export async function collectAllText() {
 		}
 	}
 
-	// 3. 收集 src/i18n/ 下全部 10 种语言词典
+	// 3. 收集 themes/kinex/core-i18n/ 下全部 10 种语言词典
 	if (fontConfig.subsetting?.includeI18n ?? true) {
-		const i18nFiles = await walkDirectory(join(projectRoot, "src/i18n"), [
+		const i18nFiles = await walkDirectory(join(projectRoot, "themes/kinex/core-i18n"), [
 			".ts",
 			".js",
 		]);
@@ -76,15 +76,15 @@ export async function collectAllText() {
 		}
 	}
 
-	// 4. 收集 src/config/ 下所有站点配置与导航，以及内容仓生成的用户配置覆盖层
+	// 4. 收集 themes/kinex/core-config/ 下所有站点配置与导航，以及内容仓生成的用户配置覆盖层
 	if (fontConfig.subsetting?.includeConfig ?? true) {
-		const configFiles = await walkDirectory(join(projectRoot, "src/config"), [
+		const configFiles = await walkDirectory(join(projectRoot, "themes/kinex/core-config"), [
 			".ts",
 			".js",
 		]);
 		// external 模式下站点标题、公告、分类标签等文本只存在于覆盖层里，
 		// 默认值那份反而不会被渲染。
-		const userConfigFiles = await walkDirectory(join(projectRoot, "src/user"), [
+		const userConfigFiles = await walkDirectory(join(projectRoot, "config"), [
 			".ts",
 			".js",
 		]);
@@ -115,7 +115,7 @@ async function collectMusicText(charSet) {
 
 	// 模式 A & D：本地模式 (local) 或 混合模式 (mixed) -> 扫描本地曲目数据
 	if (provider === "local" || provider === "mixed") {
-		const localMusicFile = join(projectRoot, "src/data/music.ts");
+		const localMusicFile = join(projectRoot, "data/music.ts");
 		if (existsSync(localMusicFile)) {
 			const text = await readFile(localMusicFile, "utf8");
 			for (const ch of text) {
@@ -196,8 +196,8 @@ async function collectMusicText(charSet) {
 async function collectAnimeText(charSet) {
 	if (!animeConfig.enable) return;
 
-	// 1. 扫描本地手写番剧数据 (src/data/anime.ts)
-	const localAnimeFile = join(projectRoot, "src/data/anime.ts");
+	// 1. 扫描本地手写番剧数据 (data/anime.ts)
+	const localAnimeFile = join(projectRoot, "data/anime.ts");
 	if (existsSync(localAnimeFile)) {
 		const text = await readFile(localAnimeFile, "utf8");
 		for (const ch of text) {
@@ -205,11 +205,11 @@ async function collectAnimeText(charSet) {
 		}
 	}
 
-	// 2. 若允许远端文本落盘分析，扫描已下载生成的本地快照 JSON (src/data/anime-snapshots/*.json)
+	// 2. 若允许远端文本落盘分析，扫描已下载生成的本地快照 JSON (data/anime-snapshots/*.json)
 	if (fontConfig.subsetting?.allowRemoteText ?? false) {
 		const snapshotDir = join(
 			projectRoot,
-			animeConfig.snapshot?.directory || "src/data/anime-snapshots",
+			animeConfig.snapshot?.directory || "data/anime-snapshots",
 		);
 		if (existsSync(snapshotDir)) {
 			const snapshotFiles = await walkDirectory(snapshotDir, [".json"]);

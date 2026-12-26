@@ -1,17 +1,17 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { contextMenuConfig } from "../../src/config/contextMenuConfig";
-import I18nKey from "../../src/i18n/i18nKey";
-import { en } from "../../src/i18n/languages/en";
-import { es } from "../../src/i18n/languages/es";
-import { id } from "../../src/i18n/languages/id";
-import { ja } from "../../src/i18n/languages/ja";
-import { ko } from "../../src/i18n/languages/ko";
-import { th } from "../../src/i18n/languages/th";
-import { tr } from "../../src/i18n/languages/tr";
-import { vi } from "../../src/i18n/languages/vi";
-import { zh_CN } from "../../src/i18n/languages/zh_CN";
-import { zh_TW } from "../../src/i18n/languages/zh_TW";
+import { contextMenuConfig } from "@kinex/theme/core-config/contextMenuConfig.ts";
+import I18nKey from "@kinex/theme/core-i18n/i18nKey.ts";
+import { en } from "@kinex/theme/core-i18n/languages/en.ts";
+import { es } from "@kinex/theme/core-i18n/languages/es.ts";
+import { id } from "@kinex/theme/core-i18n/languages/id.ts";
+import { ja } from "@kinex/theme/core-i18n/languages/ja.ts";
+import { ko } from "@kinex/theme/core-i18n/languages/ko.ts";
+import { th } from "@kinex/theme/core-i18n/languages/th.ts";
+import { tr } from "@kinex/theme/core-i18n/languages/tr.ts";
+import { vi } from "@kinex/theme/core-i18n/languages/vi.ts";
+import { zh_CN } from "@kinex/theme/core-i18n/languages/zh_CN.ts";
+import { zh_TW } from "@kinex/theme/core-i18n/languages/zh_TW.ts";
 
 const translations = [en, es, id, ja, ko, th, tr, vi, zh_CN, zh_TW];
 const contextMenuUiEnabled = contextMenuConfig.enable;
@@ -61,7 +61,7 @@ test("leaves no custom menu footprint when disabled", async ({ page }) => {
 test.describe("desktop context menu", () => {
 	test.skip(
 		!contextMenuUiEnabled,
-		"右键菜单默认关闭，请在 src/config/contextMenuConfig.ts 开启后运行 UI 测试",
+		"右键菜单默认关闭，请在 themes/kinex/core-config/contextMenuConfig.ts 开启后运行 UI 测试",
 	);
 
 	test.beforeEach(async ({ page }) => {

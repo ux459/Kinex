@@ -1,5 +1,5 @@
 /**
- * 内省用的模块钩子：把 `src/user/user-config.ts` 拦截成空覆盖层。
+ * 内省用的模块钩子：把 `config/user-config.ts` 拦截成空覆盖层。
  *
  * 由 `config-introspect-worker.mjs` 在 `--mode=defaults` 时通过 `module.register()` 注册。
  * 钩子跑在独立线程上，因此目标 URL 只能通过 `initialize` 的 `data` 传进来。

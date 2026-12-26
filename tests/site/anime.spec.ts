@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
  * 官方 Chips 状态筛选原子（单选、再点取消）、筛选状态 URL 同步（?status=）、
  * 本地筛选即时更新，结果分页。
  * 布局偏好独立存储（localStorage `kinex:anime-layout-mode`）：grid 海报网格 / list 横向卡。
- * 数据来自 src/data/anime.ts（经 utils/anime-data.getAnimeList 稳定顺序），
+ * 数据来自 data/anime.ts（经 utils/anime-data.getAnimeList 稳定顺序），
  * 断言基于 Mizuki 迁移数据集（5 条：watching×3/completed/planned，带真实封面与
  * Bilibili 外链）；站点默认语言为 en（siteConfig.lang），文案断言用英文。
  */

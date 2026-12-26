@@ -1,7 +1,7 @@
 /**
  * 内容反向导出：把代码仓侧的改动安全地回写内容仓。
  *
- * `content:sync` 是单向的（内容仓 -> 代码仓），且带裁剪：在 `src/content/posts/` 里新写的文章
+ * `content:sync` 是单向的（内容仓 -> 代码仓），且带裁剪：在 `content/posts/` 里新写的文章
  * 会在下一次 `pnpm dev`（首步就是 sync）被当作「内容仓已删除的文件」直接删掉。
  * 本脚本补齐反方向的通道，让那些改动先回到内容仓，再由 sync 正常物化回来。
  *
@@ -119,7 +119,7 @@ const SKIPPED_DIRECTORIES = new Set([
  */
 const EXPORT_PROTECTED_PATHS = Object.freeze([
 	...PROTECTED_PATHS,
-	"src/data/anime-snapshots/**",
+	"data/anime-snapshots/**",
 	"**/.gitkeep",
 ]);
 
@@ -552,7 +552,7 @@ function exemptionReason(repoRelative) {
  * 反转 `mounts`（内容仓目录 -> 代码仓目录），逐文件按内容哈希比对。
  *
  * 裁剪方向的顶层段规则与 `sync.mjs` 对称：**只有内容仓确实拥有的顶层段才参与**。
- * 否则 `public/favicon/`、`public/pagefind/`、`src/assets/fonts/` 这些主题自有目录
+ * 否则 `public/favicon/`、`public/pagefind/`、`assets/fonts/` 这些主题自有目录
  * 与构建产物会被一股脑倒进内容仓。未参与的顶层段会在计划里明确报出来，不做静默丢弃。
  */
 function buildFilePlan() {
@@ -693,7 +693,7 @@ function resolveYamlTarget(configDirectory, base) {
 /** 新建 YAML 文件时写在最前面的说明，与 eject 起步文件的口径一致。 */
 function fileHeader(domain) {
 	return [
-		`# ${domain.file}.yaml —— 覆盖主题的 src/config/${domain.key}Config.ts`,
+		`# ${domain.file}.yaml —— 覆盖主题的 themes/kinex/core-config/${domain.key}Config.ts`,
 		"# 由 pnpm content:export 写出：只含与主题默认值不同的键，",
 		"# 未列出的键继续跟随主题默认值（主题升级后新默认值会自动生效）。",
 		"",
@@ -831,7 +831,7 @@ try {
 	fail(
 		"Compare config",
 		error,
-		"Introspection spawns a child process to import src/config/*Config.ts and reads content repo config/*.yaml. " +
+		"Introspection spawns a child process to import themes/kinex/core-config/*Config.ts and reads content repo config/*.yaml. " +
 			"If YAML parsing or unknown filename fails, please fix the config in the content repo first.",
 	);
 }
@@ -1078,7 +1078,7 @@ if (options.scopeConfig && configPlan.stale.length > 0 && !options.force) {
 				.map((domain) => domain.file)
 				.join(", ")}`,
 		),
-		"Effective config is read from src/user/user-config.ts, produced by previous content:sync. " +
+		"Effective config is read from config/user-config.ts, produced by previous content:sync. " +
 			"When it does not match content repo config/, export will write stale values back, silently overwriting new changes in content repo. " +
 			"Please run pnpm content:sync first; if you intentionally want to overwrite content repo with code repo state, use --force.",
 	);
@@ -1339,7 +1339,7 @@ log("  2. Commit & push in content repo (this script intentionally does not comm
 log("  3. Return to code repository and run pnpm content:sync to re-align materialized files");
 
 warn(
-	"Code repository's src/content/, src/data/ etc. remain materialized artifacts: next content:sync will be based on content repository, " +
+	"Code repository's content/, data/ etc. remain materialized artifacts: next content:sync will be based on content repository, " +
 		"unexported local changes will still be pruned.",
 );
 

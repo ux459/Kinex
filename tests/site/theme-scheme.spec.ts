@@ -187,7 +187,7 @@ test.describe("color engine loading", () => {
 		await page.evaluate(async (moduleUrl) => {
 			const { applyCurrentScheme } = await import(moduleUrl);
 			applyCurrentScheme();
-		}, "/src/utils/theme-utils.ts");
+		}, "/themes/kinex/core-utils/theme-utils.ts");
 		await expect
 			.poll(() =>
 				page.evaluate(() =>

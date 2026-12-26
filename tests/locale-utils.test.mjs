@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import {
 	createGregorianDateFormatter,
 	resolveWeekStart,
-} from "../src/utils/locale-utils.ts";
+} from "@kinex/theme/core-utils/locale-utils.ts";
 
 describe("locale week start", () => {
 	it("prefers getWeekInfo over the legacy accessor", () => {

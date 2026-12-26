@@ -10,7 +10,7 @@ import {
 	swupOptions,
 	TRAILING_SLASH,
 	viteBuildShared,
-} from "../src/config/integrationsConfig.ts";
+} from "@kinex/theme/core-config/integrationsConfig.ts";
 
 /**
  * 这些断言守的是「两个 Astro 配置入口共享同一份选项」这个约定本身。

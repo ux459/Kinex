@@ -9,8 +9,8 @@ import { expect, test } from "@playwright/test";
  * 模式下文档恒高于视口、滚动条常驻，看不出问题；纯色背景（wallpaper-mode=none）
  * 模式下短页没有滚动条，Swup 切页时 `#page-height-extend` 又会临时开关滚动条，
  * 于是每次导航都抖动一次。契约由 `html { scrollbar-gutter: stable }`
- * （src/styles/main.css）保证：槽位常驻预留，滚动条只在真的有内容可滚动时出现，
- * 布局宽度因此与滚动条状态无关。`src/utils/scroll-lock.ts` 负责滚动锁场景。
+ * （themes/kinex/core-styles/main.css）保证：槽位常驻预留，滚动条只在真的有内容可滚动时出现，
+ * 布局宽度因此与滚动条状态无关。`themes/kinex/core-utils/scroll-lock.ts` 负责滚动锁场景。
  *
  * Playwright 默认注入 `--hide-scrollbars`，滚动条宽度被算成 0，本契约就完全
  * 观测不到；因此这里必须关掉该默认参数。这是本 spec 唯一偏离全局配置的地方，
@@ -226,7 +226,7 @@ test.describe("Layout width stability", () => {
 
 		await page.evaluate(() => {
 			// @ts-expect-error 动态导入浏览器侧主题模块
-			return import("/src/utils/setting-utils.ts").then((mod) => {
+			return import("/themes/kinex/core-utils/setting-utils.ts").then((mod) => {
 				mod.setWallpaperMode("banner");
 			});
 		});
@@ -235,7 +235,7 @@ test.describe("Layout width stability", () => {
 
 		await page.evaluate(() => {
 			// @ts-expect-error 动态导入浏览器侧主题模块
-			return import("/src/utils/setting-utils.ts").then((mod) => {
+			return import("/themes/kinex/core-utils/setting-utils.ts").then((mod) => {
 				mod.setWallpaperMode("none");
 			});
 		});
@@ -263,7 +263,7 @@ test.describe("Layout width stability", () => {
 		const beforeTopRow = await readTopRowGeometry(page);
 		await page.evaluate(async () => {
 			// @ts-expect-error 动态导入浏览器侧主题模块
-			const mod = await import("/src/utils/scroll-lock.ts");
+			const mod = await import("/themes/kinex/core-utils/scroll-lock.ts");
 			window.__kinexScrollRelease = mod.lockPageScroll();
 		});
 		await page.waitForTimeout(200);
@@ -307,7 +307,7 @@ test.describe("Layout width stability", () => {
 		const before = await readTopRowGeometry(page);
 		await page.evaluate(async () => {
 			// @ts-expect-error 动态导入浏览器侧主题模块
-			const mod = await import("/src/utils/scroll-lock.ts");
+			const mod = await import("/themes/kinex/core-utils/scroll-lock.ts");
 			window.__kinexScrollRelease = mod.lockPageScroll();
 		});
 		await page.waitForTimeout(200);

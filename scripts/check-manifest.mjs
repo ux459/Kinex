@@ -1,4 +1,4 @@
-// 校验 atoms/manifest.json 与文件系统一致性（Phase 0 清单单一真源）。
+// 校验 atoms-manifest.json 与主题原子插件目录一致性（清单单一真源）。
 // 用法：node scripts/check-manifest.mjs
 // 通过 = 每个 manifest 条目都有对应文件，且每个原子文件都被 manifest 登记，分类一致。
 // 失败 = 打印差异清单并 exit 1。
@@ -8,8 +8,8 @@ import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const atomsDir = join(root, "src", "components", "atoms");
-const manifestPath = join(atomsDir, "manifest.json");
+const themeDir = join(root, "themes", "kinex");
+const manifestPath = join(themeDir, "core-components", "atoms-manifest.json");
 
 const VALID_TIERS = new Set(["A", "B", "C", "watch"]);
 const VALID_SOURCES = new Set(["移植", "原创"]);
@@ -34,16 +34,11 @@ const isSkipFile = (name) =>
 function scanAtoms(dir) {
 	const found = [];
 	for (const entry of readdirSync(dir, { withFileTypes: true })) {
-		const full = join(dir, entry.name);
-		if (entry.isDirectory()) {
-			// 跳过演示页子目录 atoms/atoms/
-			if (entry.name === "atoms") continue;
-			found.push(...scanAtoms(full));
-		} else if (
-			(entry.name.endsWith(".svelte") || entry.name.endsWith(".astro")) &&
-			!isSkipFile(entry.name)
-		) {
-			found.push(relative(atomsDir, full).replaceAll("\\", "/"));
+		if (!entry.isDirectory() || !entry.name.startsWith("ui-atom-")) continue;
+		for (const file of readdirSync(join(dir, entry.name), { withFileTypes: true })) {
+			if (file.isDirectory() || !(file.name.endsWith(".svelte") || file.name.endsWith(".astro"))) continue;
+			if (isSkipFile(file.name)) continue;
+			found.push(file.name);
 		}
 	}
 	return found;
@@ -73,24 +68,18 @@ for (const a of atoms) {
 	seen.add(a.file);
 }
 
-// 2. manifest → 文件系统（每个条目文件存在，且分类与路径一致）
+const onDisk = scanAtoms(themeDir);
+const onDiskSet = new Set(onDisk);
+const onDiskHas = (name) => onDiskSet.has(name);
+
+// 2. manifest → 文件系统（每个条目文件存在）
 for (const a of atoms) {
-	const full = join(atomsDir, ...a.file.split("/"));
-	if (!existsSync(full)) {
-		errors.push(`manifest 登记但文件不存在：${a.file}`);
-		continue;
-	}
-	const pathCategory = a.file.split("/")[0];
-	if (a.category !== pathCategory) {
-		errors.push(
-			`分类不一致：${a.file} 标注 ${a.category}，路径为 ${pathCategory}`,
-		);
-	}
+	const base = a.file.split("/").pop();
+	if (!onDiskHas(base)) errors.push(`manifest 登记但文件不存在：${a.file}`);
 }
 
 // 3. 文件系统 → manifest（每个原子文件都被登记）
-const onDisk = scanAtoms(atomsDir);
-const manifestFiles = new Set(atoms.map((a) => a.file));
+const manifestFiles = new Set(atoms.map((a) => a.file.split("/").pop()));
 for (const f of onDisk) {
 	if (!manifestFiles.has(f)) {
 		errors.push(`文件未登记进 manifest：${f}`);

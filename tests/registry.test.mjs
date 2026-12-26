@@ -4,25 +4,28 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after } from "node:test";
 import { pathToFileURL } from "node:url";
-import { resolvePaths } from "../src/integration/resolve/paths.ts";
+import { resolvePaths } from "../packages/astro-driver/integration/resolve/paths.ts";
 import {
 	buildOverrideRegistry,
 	findLegacyIconImports,
 	findOrphanUserFiles,
 	overrideKey,
-} from "../src/integration/resolve/registry.ts";
+} from "../packages/astro-driver/integration/resolve/registry.ts";
 
 /** A package-mode layout: theme checkout + a user's site beside it. */
 function makeWorld() {
 	const themeRoot = mkdtempSync(join(tmpdir(), "kinex-pkg-"));
 	const siteRoot = mkdtempSync(join(tmpdir(), "kinex-site-"));
-	mkdirSync(join(themeRoot, "src", "integration"), { recursive: true });
+	mkdirSync(join(themeRoot, "themes", "kinex", "core-utils"), { recursive: true });
+	mkdirSync(join(themeRoot, "themes", "kinex", "core-config"), { recursive: true });
+	mkdirSync(join(themeRoot, "themes", "kinex", "data"), { recursive: true });
+	writeFileSync(join(themeRoot, "themes", "kinex", "theme.json"), "{}\n");
 	writeFileSync(join(themeRoot, "package.json"), '{ "name": "kinex" }\n');
 	writeFileSync(join(siteRoot, "package.json"), '{ "name": "my-blog" }\n');
 	const paths = resolvePaths(
 		{},
 		pathToFileURL(`${siteRoot}/`).href,
-		pathToFileURL(join(themeRoot, "src", "integration", "index.ts")).href,
+		pathToFileURL(join(themeRoot, "themes", "kinex", "core-utils", "index.ts")).href,
 	);
 	return { themeRoot, siteRoot, paths };
 }
@@ -47,49 +50,47 @@ after(() => {
 
 test("reports a config file that matches no module the package ships", () => {
 	const { themeRoot, siteRoot, paths } = world();
-	write(join(themeRoot, "src", "config", "site.ts"));
+	write(join(themeRoot, "themes", "kinex", "core-config", "site.ts"));
 	// The theme renamed siteConfig → site; the user's old file is now inert.
-	const stale = join(siteRoot, "kinex", "config", "siteConfig.ts");
+	const stale = join(siteRoot, "config", "siteConfig.ts");
 	write(stale);
-	write(join(siteRoot, "kinex", "config", "site.ts"));
+	write(join(siteRoot, "config", "site.ts"));
 
 	assert.deepEqual(findOrphanUserFiles(paths), [stale]);
 });
 
 test("accepts a config override written with a different extension", () => {
 	const { themeRoot, siteRoot, paths } = world();
-	write(join(themeRoot, "src", "config", "siteConfig.ts"));
-	write(join(siteRoot, "kinex", "config", "siteConfig.mjs"));
+	write(join(themeRoot, "themes", "kinex", "core-config", "siteConfig.ts"));
+	write(join(siteRoot, "config", "siteConfig.mjs"));
 
 	assert.deepEqual(findOrphanUserFiles(paths), []);
 });
 
 test("does not report data modules, even though dataDir sits inside configDir", () => {
-	// The trap: the config target maps `kinex/config/*` onto `src/config/*`,
-	// but data modules live in `src/data/*`. Scanning them under the config
+	// The trap: the config target maps `kinex/config/*` onto `themes/kinex/core-config/*`,
+	// but data modules live in `data/*`. Scanning them under the config
 	// target would flag every single one as an orphan.
 	const { themeRoot, siteRoot, paths } = world();
-	write(join(themeRoot, "src", "config", "siteConfig.ts"));
-	write(join(themeRoot, "src", "data", "friends.ts"));
-	write(join(siteRoot, "kinex", "config", "siteConfig.ts"));
-	const dataFile = join(siteRoot, "kinex", "config", "data", "friends.ts");
+	write(join(themeRoot, "themes", "kinex", "core-config", "siteConfig.ts"));
+	write(join(themeRoot, "themes", "kinex", "data", "friends.ts"));
+	write(join(siteRoot, "config", "siteConfig.ts"));
+	const dataFile = join(siteRoot, "data", "friends.ts");
 	write(dataFile);
 
 	assert.deepEqual(findOrphanUserFiles(paths), []);
 });
 
-test("reports a data module the package does not ship", () => {
+test("does not report user-owned data modules as orphan config", () => {
 	const { themeRoot, siteRoot, paths } = world();
-	write(join(themeRoot, "src", "data", "friends.ts"));
-	const stale = join(siteRoot, "kinex", "config", "data", "oldFriends.ts");
-	write(stale);
+	write(join(themeRoot, "themes", "kinex", "data", "friends.ts"));
+	write(join(siteRoot, "data", "oldFriends.ts"));
 
-	assert.deepEqual(findOrphanUserFiles(paths), [stale]);
+	assert.deepEqual(findOrphanUserFiles(paths), []);
 });
 
-test("never scans src/components or src/layouts, which hold the user's own files", () => {
-	const { themeRoot, siteRoot, paths } = world();
-	write(join(themeRoot, "src", "components", "atoms", "PostCard.astro"));
+test("only theme mirrors and config files are override targets", () => {
+	const { siteRoot, paths } = world();
 	// The user's own component, not an override attempt.
 	write(join(siteRoot, "src", "components", "MyWidget.astro"));
 	write(join(siteRoot, "src", "layouts", "MyLayout.astro"));
@@ -102,16 +103,19 @@ test("reports nothing inside the theme's own repository", () => {
 	// trivially matches and the warning must stay silent.
 	const themeRoot = mkdtempSync(join(tmpdir(), "kinex-repo-"));
 	worlds.push({ themeRoot, siteRoot: themeRoot });
-	mkdirSync(join(themeRoot, "src", "integration"), { recursive: true });
+	mkdirSync(join(themeRoot, "themes", "kinex", "core-utils"), { recursive: true });
+	mkdirSync(join(themeRoot, "themes", "kinex", "core-config"), { recursive: true });
+	mkdirSync(join(themeRoot, "themes", "kinex", "data"), { recursive: true });
+	writeFileSync(join(themeRoot, "themes", "kinex", "theme.json"), "{}\n");
 	writeFileSync(join(themeRoot, "package.json"), '{ "name": "kinex" }\n');
-	write(join(themeRoot, "src", "config", "siteConfig.ts"));
-	// The repository keeps data modules beside `src/config/`, not under it.
-	write(join(themeRoot, "src", "data", "friends.ts"));
+	write(join(themeRoot, "themes", "kinex", "core-config", "siteConfig.ts"));
+	// The repository keeps data modules beside `themes/kinex/core-config/`, not under it.
+	write(join(themeRoot, "themes", "kinex", "data", "friends.ts"));
 
 	const paths = resolvePaths(
 		{},
 		pathToFileURL(`${themeRoot}/`).href,
-		pathToFileURL(join(themeRoot, "src", "integration", "index.ts")).href,
+		pathToFileURL(join(themeRoot, "themes", "kinex", "core-utils", "index.ts")).href,
 	);
 	assert.equal(paths.isThemeRepo, true);
 	assert.deepEqual(findOrphanUserFiles(paths), []);
@@ -121,17 +125,17 @@ test("barrel files stay owned by the package at any depth", () => {
 	const { themeRoot, siteRoot, paths } = world();
 	// A nested barrel: the anchored pattern this replaces (`/^index\./`) let a
 	// user override it, breaking the named-export contract.
-	write(join(themeRoot, "src", "components", "atoms", "index.ts"));
-	write(join(themeRoot, "src", "components", "atoms", "PostCard.astro"));
-	write(join(siteRoot, "src", "components", "atoms", "index.ts"));
-	write(join(siteRoot, "src", "components", "atoms", "PostCard.astro"));
+	write(join(themeRoot, "themes", "kinex", "ui-molecule-anime-card", "index.ts"));
+	write(join(themeRoot, "themes", "kinex", "ui-molecule-anime-card", "AnimeCard.astro"));
+	write(join(siteRoot, "themes", "kinex", "ui-molecule-anime-card", "index.ts"));
+	write(join(siteRoot, "themes", "kinex", "ui-molecule-anime-card", "AnimeCard.astro"));
 
 	const { overrides } = buildOverrideRegistry(paths);
 	const barrelKey = overrideKey(
-		join(themeRoot, "src", "components", "atoms", "index.ts"),
+		join(themeRoot, "themes", "kinex", "ui-molecule-anime-card", "index.ts"),
 	);
 	const cardKey = overrideKey(
-		join(themeRoot, "src", "components", "atoms", "PostCard.astro"),
+		join(themeRoot, "themes", "kinex", "ui-molecule-anime-card", "AnimeCard.astro"),
 	);
 	assert.equal(
 		overrides.has(barrelKey),
@@ -143,9 +147,9 @@ test("barrel files stay owned by the package at any depth", () => {
 
 test("legacy icon migration scan ignores comments and string bodies", () => {
 	const { themeRoot, siteRoot, paths } = world();
-	const relativeIcon = join("atoms", "display", "Icon.svelte");
-	write(join(themeRoot, "src", "components", relativeIcon));
-	const userCopy = join(siteRoot, "src", "components", relativeIcon);
+	const relativeIcon = join("themes", "kinex", "ui-atom-icon", "Icon.svelte");
+	write(join(themeRoot, relativeIcon));
+	const userCopy = join(siteRoot, relativeIcon);
 	write(
 		userCopy,
 		`<script lang="ts">
@@ -167,9 +171,9 @@ const example = \`import Icon from "astro-icon";\`;
 
 test("legacy icon migration scan reads Astro frontmatter but not markup", () => {
 	const { themeRoot, siteRoot, paths } = world();
-	const relativeCard = join("atoms", "PostCard.astro");
-	write(join(themeRoot, "src", "components", relativeCard));
-	const userCopy = join(siteRoot, "src", "components", relativeCard);
+	const relativeCard = join("themes", "kinex", "ui-atom-post-card", "PostCard.astro");
+	write(join(themeRoot, relativeCard));
+	const userCopy = join(siteRoot, relativeCard);
 	write(
 		userCopy,
 		`---
@@ -199,9 +203,9 @@ const note = "astro-icon";
 
 test("legacy icon migration scan detects import, re-export, dynamic import, and require", () => {
 	const { themeRoot, siteRoot, paths } = world();
-	const relativeIcon = join("atoms", "display", "Icon.svelte");
-	write(join(themeRoot, "src", "components", relativeIcon));
-	const userCopy = join(siteRoot, "src", "components", relativeIcon);
+	const relativeIcon = join("themes", "kinex", "ui-atom-icon", "Icon.svelte");
+	write(join(themeRoot, relativeIcon));
+	const userCopy = join(siteRoot, relativeIcon);
 	// Registry construction is a snapshot; create the override before building it.
 	write(userCopy, "<script>\n</script>\n");
 	const { overrides } = buildOverrideRegistry(paths);

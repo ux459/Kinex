@@ -1,0 +1,59 @@
+---
+import { getImage } from "astro:assets";
+import MomentSection from "@kinex/theme/feature-moments/MomentSection.svelte";
+import I18nKey from "@kinex/theme/core-i18n/i18nKey.ts";
+import MainGridLayout from "@kinex/theme/core-layout/MainGridLayout.astro";
+import { resolveImageAsset } from "@kinex/theme/core-utils/asset-utils.ts";
+import { getSortedMoments } from "@kinex/theme/feature-article/content-utils.ts";
+import { resolveI18nText } from "@kinex/theme/core-config/i18n-utils.ts";
+import { url } from "@kinex/theme/core-config/url-utils.ts";
+import { momentsConfig, profileConfig } from "@kinex/theme/core-config/index.ts";
+
+if (!momentsConfig.enable) {
+	return Astro.redirect("/404/");
+}
+
+const pageTitle = resolveI18nText(momentsConfig.title, I18nKey.moments);
+const pageDescription = resolveI18nText(
+	momentsConfig.description,
+	I18nKey.momentsBanner,
+);
+
+const moments = await getSortedMoments();
+const avatarAsset = await resolveImageAsset(profileConfig.avatar ?? "");
+let avatar = typeof avatarAsset === "string" ? avatarAsset : avatarAsset.src;
+let avatarSrcset: string | undefined;
+let avatarWidth: number | undefined;
+let avatarHeight: number | undefined;
+if (typeof avatarAsset !== "string") {
+	const candidates = await Promise.all(
+		[64, 96].map(async (width) => ({
+			width,
+			image: await getImage({
+				src: avatarAsset,
+				width,
+				format: "webp",
+				quality: 72,
+			}),
+		})),
+	);
+	avatar = candidates[0].image.src;
+	avatarSrcset = candidates
+		.map(({ image, width }) => `${image.src} ${width}w`)
+		.join(", ");
+	avatarWidth = avatarAsset.width;
+	avatarHeight = avatarAsset.height;
+}
+const author = {
+	name: profileConfig.name,
+	avatar,
+	avatarSrcset,
+	avatarWidth,
+	avatarHeight,
+	url: url("/about/"),
+};
+---
+
+<MainGridLayout title={pageTitle} description={pageDescription} page="moments">
+    <MomentSection {moments} {author} title={pageTitle} subtitle={pageDescription} client:visible></MomentSection>
+</MainGridLayout>

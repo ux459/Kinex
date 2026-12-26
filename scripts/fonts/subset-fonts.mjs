@@ -10,11 +10,11 @@ import {
 import { basename, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import subsetFont from "subset-font";
-import { fontConfig } from "../../src/config/fontConfig.ts";
+import { fontConfig } from "@kinex/theme/core-config/fontConfig.ts";
 import { collectAllText } from "./text-collector.mjs";
 
 const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
-const subsetDir = join(projectRoot, "src/assets/fonts/.subset");
+const subsetDir = join(projectRoot, "assets/fonts/.subset");
 
 export function createWoff2Subset(sourceFont, text) {
 	return subsetFont(sourceFont, text, { targetFormat: "woff2" });

@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { getFontFallbackOptions } from "../src/integration/font-fallback.ts";
-import { FONT_ROLES } from "../src/types/fontConfig.ts";
+import { getFontFallbackOptions } from "../packages/astro-driver/integration/font-fallback.ts";
+import { FONT_ROLES } from "@kinex/theme/core-types/fontConfig.ts";
 import {
 	createFontRoleStyle,
 	getConfiguredFontRoles,
 	getFontsourceImports,
 	getLocalFontVariants,
 	resolveFontOptions,
-} from "../src/utils/font-options.ts";
+} from "@kinex/theme/core-config/font-options.ts";
 
 describe("Font Configuration & Resolver Tests", () => {
 	it("resolves system mode with zero fontsource imports and zero local variants", () => {
@@ -150,7 +150,7 @@ describe("Font Configuration & Resolver Tests", () => {
 					source: "local",
 					variants: [
 						{
-							file: "src/assets/fonts/Yozai-Medium.ttf",
+							file: "assets/fonts/Yozai-Medium.ttf",
 							weight: 500,
 							style: "normal",
 						},
@@ -229,7 +229,7 @@ describe("Font Configuration & Resolver Tests", () => {
 					source: "local",
 					variants: [
 						{
-							file: "src/assets/fonts/Mono.woff2",
+							file: "assets/fonts/Mono.woff2",
 							weight: 400,
 							style: "normal",
 						},
@@ -245,7 +245,7 @@ describe("Font Configuration & Resolver Tests", () => {
 					source: "local",
 					variants: [
 						{
-							file: "src/assets/fonts/MonoCjk.woff2",
+							file: "assets/fonts/MonoCjk.woff2",
 							weight: 400,
 							style: "normal",
 						},
@@ -318,7 +318,7 @@ describe("Font Configuration & Resolver Tests", () => {
 					source: "local",
 					variants: [
 						{
-							file: "src/assets/fonts/MonoCjk.woff2",
+							file: "assets/fonts/MonoCjk.woff2",
 							weight: 400,
 							style: "normal",
 						},
@@ -410,7 +410,7 @@ describe("Font Configuration & Resolver Tests", () => {
 					},
 					budget: { maxTotalBytes: 4194304, maxFamilyBytes: 2097152 },
 				}),
-			/local fonts must be font files under src\/assets\/fonts/,
+			/local fonts must be font files under assets\/fonts/,
 		);
 
 		// 2. Duplicate role rejection

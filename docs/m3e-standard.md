@@ -11,7 +11,7 @@
 1. **Personal（个性化 / HCT 动态配色）**：所有颜色由客户端引擎按 种子色相 × 风格 × 规范 × 明暗 实时计算（`mc-utils.ts`），而非硬编码。调色板随用户配置与明暗模式自适应生成完整 56 角色色彩方案。
 2. **Adaptive（自适应响应式与版心约束）**：以 5 类窗口尺寸类别（Window Size Classes）为基准自适应适配移动端、平板、桌面与超宽屏；大屏与超宽屏严格执行 840–1040dp 最大可读版心约束，杜绝长文无限横拉。
 3. **Expressive（富有表现力）**：全面吸纳 Material Design 3 Expressive（MD3/M3E）规范，引入交互形状变形（Shape morphing，如 ToggleButton/SplitButton/SearchBar）、微物理弹簧质感（Spring physics）、强调字体阶梯（Emphasized typescale）与色调表面层叠（Tonal surface hierarchy），在长文阅读的静谧舒适中注入灵动反馈。
-4. **令牌驱动与原子化**：组件只引用语义令牌（`--primary`、`--surface-container-high`…），UI 由 `src/components/atoms/` 下的原子组件组合而成，原子统一消费令牌与状态层。
+4. **令牌驱动与原子化**：组件只引用语义令牌（`--primary`、`--surface-container-high`…），UI 由 `themes/kinex/` 下的原子组件组合而成，原子统一消费令牌与状态层。
 5. **站内风格契约优先**：M3 规范与站点既有视觉冲突时，以站点既定风格契约为准（例：按钮与输入框圆角统一为 12px `--shape-corner-m` 而非 M3 胶囊；卡片采用 16px `--shape-corner-l`；对话框采用 28px `--shape-corner-xl`）。
 
 ---
@@ -132,7 +132,7 @@ variables.styl  --mc-* → 语义令牌（--primary、--surface-container-low…
 | 令牌 | 值 | 用途 |
 |---|---|---|
 | `--m3e-bp-sm/md/lg/xl/2xl` | 640 / 768 / 1024 / 1280 / 1536px | CSS 变量（JS 判断、内联样式） |
-| `bp-sm/md/lg/xl/2xl`（`src/styles/breakpoints.styl`） | 同上 | stylus 变量（组件 `@media` 编译期替换，`@import "../../../styles/breakpoints.styl"` 引入） |
+| `bp-sm/md/lg/xl/2xl`（`themes/kinex/core-styles/breakpoints.styl`） | 同上 | stylus 变量（组件 `@media` 编译期替换，`@import "../../../styles/breakpoints.styl"` 引入） |
 
 组件断点写法：`@media (min-width: bp-md)` / `@media (max-width: bp-md - 1px)`（stylus 0.64 会把变量型 min/max-width 规范化为 range 语法 `width >= 768px`，语义等价）。禁止在组件里散落硬编码断点值。
 
@@ -175,7 +175,7 @@ variables.styl  --mc-* → 语义令牌（--primary、--surface-container-low…
 
 ---
 
-## 4. 原子组件（src/components/atoms/）
+## 4. 原子组件（themes/kinex/）
 
 组件按 M3 分类存放于子目录：`action/`（按钮/操作）、`selection/`（选择控件）、`input/`（输入与表单）、`navigation/`（导航）、`overlay/`（弹层与反馈）、`feedback/`（进度/加载）、`display/`（数据展示）。下表文件列为相对路径。
 「来源」列标注：**移植** = 对齐官方 M3 / Compose / Material Web 的 token 与行为（含官方 `md-comp-*` 移植）；**原创** = 站点自研设计或博客域组合组件（含 `AccentBar`、`Slider`、`SearchPanel` 与 `blog/` 全套）。
@@ -291,7 +291,7 @@ variables.styl  --mc-* → 语义令牌（--primary、--surface-container-low…
 3. 优先引用已有 `--mc-*` / 语义令牌，禁止硬编码色值。
 
 ### 新增原子
-1. 在 `src/components/atoms/` 创建组件（交互用 Svelte，静态用 Astro）。
+1. 在 `themes/kinex/` 创建组件（交互用 Svelte，静态用 Astro）。
 2. 根元素挂 `m3-state-layer`（若需交互反馈），引用 `--m3e-*` / 语义令牌。
 3. 提供 `class` prop 透传；对外保持最小 props 集。
 
@@ -308,45 +308,45 @@ variables.styl  --mc-* → 语义令牌（--primary、--surface-container-low…
 
 | 文件 | 职责 |
 |---|---|
-| `src/utils/mc-utils.ts` | HCT 引擎：9 风格 × 2 规范 × 56 角色 → hex |
-| `src/utils/theme-utils.ts` | 角色 → `--mc-*` 映射、localStorage（`mc-style`/`mc-spec`/`mc-scheme-cache`）、`applyCurrentScheme`、`loadSchemeEngine` |
-| `src/utils/mc-types.ts` | 风格/规范的名称与类型（不含引擎，客户端代码从这里取，避免把引擎带进首屏） |
-| `src/utils/default-scheme-style.ts` | 站点默认配色的静态 CSS（仅服务端，静态导入引擎） |
-| `src/utils/setting-utils.ts` | 色相 / 明暗 / Expressive Code 主题联动 |
-| `src/utils/snackbar.ts` | Snackbar 事件总线 |
-| `src/utils/menu-bus.ts` | 菜单互斥事件总线（Menu/FABMenu 单开联动，`exclusive` 参数） |
-| `src/styles/variables.styl` | 全部设计令牌（颜色/形状/动效/高度/字体） |
-| `src/styles/main.css` | Tailwind 层序、状态层、组件类 |
-| `src/components/atoms/*` | 63 个原子组件（清单单一真源见 `manifest.json`） |
-| `src/components/atoms/manifest.json` | 原子清单单一真源（tier / source / landed），由 `pnpm check:manifest` 校验 |
-| `src/components/organisms/DisplaySettings.svelte` | 色相/风格/规范控制面板 |
-| `src/components/molecules/PageHeader.svelte` | 页面级标题（图标 + 标题 + 副标题），见 `docs/common-components.md` |
-| `src/components/molecules/SectionTitle.svelte` | 区块级标题（可选图标 + 标题 + 副标题），见 `docs/common-components.md` |
-| `src/components/molecules/Pagination.astro` / `ListPagination.svelte` | 静态文章链接 / 交互列表分页，共用 `styles/pagination.styl` 与 `utils/pagination.ts`，URL 与历史由页面编排层管理 |
-| `src/components/molecules/MomentCard.svelte` | 动态卡片（正文 + 画廊挂载点），见 `docs/common-components.md` |
-| `src/components/molecules/MomentGallery.svelte` | 动态图片画廊（网格 + 内联查看器两段式，编程式 Fancybox 灯箱） |
-| `src/components/molecules/Announcement.astro` | 公告侧栏 widget（Banner round，内容源 `announcementConfig`），见 `docs/common-components.md` §3.1 |
-| `src/components/molecules/LastUpdatedNotice.astro` | 文章最后更新提示（SSR 语义化日期 + UTC 日历天数），由 `src/utils/last-updated-notice.ts` 在首屏及 Swup 换页后校正 |
-| `src/components/molecules/ArticleDiscoveryItem.astro` | 文章内部延伸阅读链接行：使用 AccentBar、SSR 图标与整行状态层，按主题关联/稳定随机轨道映射 primary/tertiary 语义角色，无嵌套 Card、无客户端水合 |
-| `src/components/molecules/Series.astro` | 系列列表侧栏 widget（WidgetLayout + 复用 `CategoryList`，按最近更新排序，受 `seriesConfig.enable` 门控），见 `docs/sidebar-widgets.md` 第 11 节 |
-| `src/components/molecules/SeriesCard.astro` | 文章内系列块（系列名 + 第 N/共 M + 组内上一篇/下一篇，位置由 `seriesConfig.cardPosition` 决定），两条文章路由共用；无容器背景的分节，状态 pill 走 M3 tonal 配对 |
-| `src/components/organisms/ArticleDiscovery.astro` | 文章主 Card 内的延伸阅读编排：接收页面构建期选好的相关文章与随机文章，以分隔线和语义列表承接正文，随 Swup 主内容整体替换 |
-| `src/components/organisms/ArticleShare.svelte` | 文章主 Card 内的分享编排：链接复制、海报生成中状态、预览与下载 |
-| `src/utils/share-poster.ts` | 分享海报生成底层工具：动态按需加载 qrcode、读取当前主题色快照、Canvas 2D 绘制固定宽度、内容高度的海报并输出 PNG Blob |
-| `src/components/organisms/MomentSection.svelte` | 动态页主体（搜索/标签筛选/加载更多 + Fancybox 接线） |
-| `src/components/organisms/ProtectedMoment.svelte` | 受保护动态编排：复用 PasswordGate 解密 JSON 载荷，解锁后恢复 MomentCard 与 Markdown/图片运行时 |
-| `src/components/molecules/SkillCard.svelte` | 技能单项展示：图标、说明、离散等级标签与四段语义化 meter，不使用伪精确百分比 |
-| `src/components/organisms/SkillSection.svelte` | 技能页编排：消费传入的技能数据与分类清单，过滤关闭项并提供分类 chips 筛选 |
-| `src/components/molecules/AlbumCard.astro` / `AlbumCard.svelte` | 相册索引卡片（静态 SSR / 交互增强版本） |
-| `src/components/organisms/AlbumSection.svelte` | 相册索引页编排（筛选、排序与卡片列表） |
-| `src/components/organisms/AlbumGallery.svelte` | 相册详情画廊（grid / masonry、方向排序、原始比例与 Fancybox） |
-| `src/components/organisms/PasswordGate.svelte` / `ProtectedAlbum.svelte` | 受保护相册解锁与解密后的画廊编排；解锁后复用 AlbumGallery |
-| `src/utils/markdown-processor.mjs` | 站点统一 markdown 插件链（astro.config 与构建期离线渲染共用） |
-| `src/utils/layout-mode.ts` | 文章列表布局模式（list/grid）：访客偏好存取、FLIP 切换动效 |
-| `src/utils/masonry.ts` | 瀑布流打包（grid row-span + 最短列分配，无绝对定位） |
-| `src/utils/responsive-utils.ts` | 侧栏响应式布局（single/dual 编排三列 grid 类、主/副栏定位类）+ 页框宽度自动解析（`resolvePageWidth`） |
-| `src/utils/site-stats.ts` | 站点统计汇总（文章/动态/分类/标签/总字数/运行天数，模块级备忘化） |
-| `src/utils/calendar-data.ts` | 日历日期聚合（dateKey → 当日文章，模块级备忘化；经 `/widget-data/calendar.json` 输出一份，不进页面 HTML） |
+| `themes/kinex/core-utils/mc-utils.ts` | HCT 引擎：9 风格 × 2 规范 × 56 角色 → hex |
+| `themes/kinex/core-utils/theme-utils.ts` | 角色 → `--mc-*` 映射、localStorage（`mc-style`/`mc-spec`/`mc-scheme-cache`）、`applyCurrentScheme`、`loadSchemeEngine` |
+| `themes/kinex/core-utils/mc-types.ts` | 风格/规范的名称与类型（不含引擎，客户端代码从这里取，避免把引擎带进首屏） |
+| `themes/kinex/core-utils/default-scheme-style.ts` | 站点默认配色的静态 CSS（仅服务端，静态导入引擎） |
+| `themes/kinex/core-utils/setting-utils.ts` | 色相 / 明暗 / Expressive Code 主题联动 |
+| `themes/kinex/core-utils/snackbar.ts` | Snackbar 事件总线 |
+| `themes/kinex/core-utils/menu-bus.ts` | 菜单互斥事件总线（Menu/FABMenu 单开联动，`exclusive` 参数） |
+| `themes/kinex/core-styles/variables.styl` | 全部设计令牌（颜色/形状/动效/高度/字体） |
+| `themes/kinex/core-styles/main.css` | Tailwind 层序、状态层、组件类 |
+| `themes/kinex/*` | 63 个原子组件（清单单一真源见 `manifest.json`） |
+| `themes/kinex/core-components/atoms-manifest.json` | 原子清单单一真源（tier / source / landed），由 `pnpm check:manifest` 校验 |
+| `themes/kinex/feature-display/DisplaySettings.svelte` | 色相/风格/规范控制面板 |
+| `themes/kinex/ui-molecule-page-header/PageHeader.svelte` | 页面级标题（图标 + 标题 + 副标题），见 `docs/common-components.md` |
+| `themes/kinex/ui-molecule-section-title/SectionTitle.svelte` | 区块级标题（可选图标 + 标题 + 副标题），见 `docs/common-components.md` |
+| `themes/kinex/ui-molecule-pagination/Pagination.astro` / `ListPagination.svelte` | 静态文章链接 / 交互列表分页，共用 `styles/pagination.styl` 与 `utils/pagination.ts`，URL 与历史由页面编排层管理 |
+| `themes/kinex/ui-molecule-moment-card/MomentCard.svelte` | 动态卡片（正文 + 画廊挂载点），见 `docs/common-components.md` |
+| `themes/kinex/ui-molecule-moment-gallery/MomentGallery.svelte` | 动态图片画廊（网格 + 内联查看器两段式，编程式 Fancybox 灯箱） |
+| `themes/kinex/ui-molecule-announcement/Announcement.astro` | 公告侧栏 widget（Banner round，内容源 `announcementConfig`），见 `docs/common-components.md` §3.1 |
+| `themes/kinex/ui-molecule-last-updated-notice/LastUpdatedNotice.astro` | 文章最后更新提示（SSR 语义化日期 + UTC 日历天数），由 `themes/kinex/core-utils/last-updated-notice.ts` 在首屏及 Swup 换页后校正 |
+| `themes/kinex/ui-molecule-article-discovery-item/ArticleDiscoveryItem.astro` | 文章内部延伸阅读链接行：使用 AccentBar、SSR 图标与整行状态层，按主题关联/稳定随机轨道映射 primary/tertiary 语义角色，无嵌套 Card、无客户端水合 |
+| `themes/kinex/ui-molecule-series/Series.astro` | 系列列表侧栏 widget（WidgetLayout + 复用 `CategoryList`，按最近更新排序，受 `seriesConfig.enable` 门控），见 `docs/sidebar-widgets.md` 第 11 节 |
+| `themes/kinex/ui-molecule-series-card/SeriesCard.astro` | 文章内系列块（系列名 + 第 N/共 M + 组内上一篇/下一篇，位置由 `seriesConfig.cardPosition` 决定），两条文章路由共用；无容器背景的分节，状态 pill 走 M3 tonal 配对 |
+| `themes/kinex/feature-article/ArticleDiscovery.astro` | 文章主 Card 内的延伸阅读编排：接收页面构建期选好的相关文章与随机文章，以分隔线和语义列表承接正文，随 Swup 主内容整体替换 |
+| `themes/kinex/feature-article/ArticleShare.svelte` | 文章主 Card 内的分享编排：链接复制、海报生成中状态、预览与下载 |
+| `themes/kinex/core-utils/share-poster.ts` | 分享海报生成底层工具：动态按需加载 qrcode、读取当前主题色快照、Canvas 2D 绘制固定宽度、内容高度的海报并输出 PNG Blob |
+| `themes/kinex/feature-moments/MomentSection.svelte` | 动态页主体（搜索/标签筛选/加载更多 + Fancybox 接线） |
+| `themes/kinex/feature-encryption/ProtectedMoment.svelte` | 受保护动态编排：复用 PasswordGate 解密 JSON 载荷，解锁后恢复 MomentCard 与 Markdown/图片运行时 |
+| `themes/kinex/ui-molecule-skill-card/SkillCard.svelte` | 技能单项展示：图标、说明、离散等级标签与四段语义化 meter，不使用伪精确百分比 |
+| `themes/kinex/feature-skills/SkillSection.svelte` | 技能页编排：消费传入的技能数据与分类清单，过滤关闭项并提供分类 chips 筛选 |
+| `themes/kinex/ui-molecule-album-card/AlbumCard.astro` / `AlbumCard.svelte` | 相册索引卡片（静态 SSR / 交互增强版本） |
+| `themes/kinex/feature-albums/AlbumSection.svelte` | 相册索引页编排（筛选、排序与卡片列表） |
+| `themes/kinex/feature-albums/AlbumGallery.svelte` | 相册详情画廊（grid / masonry、方向排序、原始比例与 Fancybox） |
+| `themes/kinex/feature-encryption/PasswordGate.svelte` / `ProtectedAlbum.svelte` | 受保护相册解锁与解密后的画廊编排；解锁后复用 AlbumGallery |
+| `themes/kinex/core-utils/markdown-processor.mjs` | 站点统一 markdown 插件链（astro.config 与构建期离线渲染共用） |
+| `themes/kinex/core-utils/layout-mode.ts` | 文章列表布局模式（list/grid）：访客偏好存取、FLIP 切换动效 |
+| `themes/kinex/core-utils/masonry.ts` | 瀑布流打包（grid row-span + 最短列分配，无绝对定位） |
+| `themes/kinex/core-utils/responsive-utils.ts` | 侧栏响应式布局（single/dual 编排三列 grid 类、主/副栏定位类）+ 页框宽度自动解析（`resolvePageWidth`） |
+| `themes/kinex/core-utils/site-stats.ts` | 站点统计汇总（文章/动态/分类/标签/总字数/运行天数，模块级备忘化） |
+| `themes/kinex/core-utils/calendar-data.ts` | 日历日期聚合（dateKey → 当日文章，模块级备忘化；经 `/widget-data/calendar.json` 输出一份，不进页面 HTML） |
 
 ---
 
@@ -355,7 +355,7 @@ variables.styl  --mc-* → 语义令牌（--primary、--surface-container-low…
 ### 9.1 当前状态（2026-08）
 
 - **site 级测试保留**（`tests/site/`，真实页面）：视觉回归（4 页面 × light/dark）、axe 双模式、TOC、文章页（copy-link）、SSR 图标渲染、reduced-motion。
-- **atoms 级测试已移除**：原子测试页（`src/pages/atoms-*-test.astro`）、演示页（`src/components/atoms/*Demo.svelte`）、`tests/atoms/`（spec + helpers）已删除；**组件文件全部保留**（含 Tier B/C 库存原子）。历史测试记录在 git 中可追溯，未来组件落地/复用时按本节约定重建。
+- **atoms 级测试已移除**：原子测试页（`themes/kinex/atoms-*-test.astro`）、演示页（`themes/kinex/*Demo.svelte`）、`tests/atoms/`（spec + helpers）已删除；**组件文件全部保留**（含 Tier B/C 库存原子）。历史测试记录在 git 中可追溯，未来组件落地/复用时按本节约定重建。
 - 组件质量仍以官方 Material Web（`research/material-web/tokens/versions/v0_192`）为基准。
 
 ### 9.2 运行

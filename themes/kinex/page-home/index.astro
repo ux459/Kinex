@@ -1,0 +1,26 @@
+---
+import Pagination from "@kinex/theme/ui-molecule-pagination/Pagination.astro";
+import PostPage from "@kinex/theme/feature-article/PostPage.astro";
+import type { GetStaticPaths } from "astro";
+import { postListConfig } from "@kinex/theme/core-config/postListConfig.ts";
+import MainGridLayout from "@kinex/theme/core-layout/MainGridLayout.astro";
+import { getListedPosts } from "@kinex/theme/feature-article/content-utils.ts";
+import { normalizePageSize } from "@kinex/theme/core-utils/pagination.ts";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const allBlogPosts = await getListedPosts();
+	return paginate(allBlogPosts, {
+		pageSize: normalizePageSize(postListConfig.pageSize),
+	});
+}) satisfies GetStaticPaths;
+// https://github.com/withastro/astro/issues/6507#issuecomment-1489916992
+
+const { page } = Astro.props;
+
+const len = page.data.length;
+---
+
+<MainGridLayout page="home">
+    <PostPage page={page}></PostPage>
+    <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
+</MainGridLayout>

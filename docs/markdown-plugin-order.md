@@ -1,6 +1,6 @@
 # Markdown 插件顺序规范
 
-本规范约束 Kinex 的 Markdown 处理链顺序，适用于 `src/utils/markdown-processor.mjs` 中的 `siteRemarkPlugins`、`siteRehypePlugins`，以及所有会读取或写入 Markdown AST、HAST 和 `remarkPluginFrontmatter` 的插件。
+本规范约束 Kinex 的 Markdown 处理链顺序，适用于 `themes/kinex/core-utils/markdown-processor.mjs` 中的 `siteRemarkPlugins`、`siteRehypePlugins`，以及所有会读取或写入 Markdown AST、HAST 和 `remarkPluginFrontmatter` 的插件。
 
 语法字段和样式包归属以 [`markdown-syntax-manifest.md`](./markdown-syntax-manifest.md) 为准，按需资源生命周期以 [`markdown-on-demand-loading.md`](./markdown-on-demand-loading.md) 为准。
 
@@ -91,9 +91,9 @@
 ## 4. 新增或调整插件的流程
 
 1. 先在本规范中确定插件所属阶段，并写出至少一条前置或后置依赖。
-2. 在 `src/utils/markdown-processor.mjs` 中修改唯一的注册数组；不得在 Astro 页面、内容适配器或测试中复制链条。
+2. 在 `themes/kinex/core-utils/markdown-processor.mjs` 中修改唯一的注册数组；不得在 Astro 页面、内容适配器或测试中复制链条。
 3. 为输入 AST、输出 AST/HAST 和非法输入回退增加 Node 测试；若插件影响页面资源，再增加 `<head>`、computed style 和 Swup 导航测试。
-4. 若插件产生新的作者语法，先更新 `src/plugins/markdown/manifest.json`，再更新本规范中的阶段表。
+4. 若插件产生新的作者语法，先更新 `themes/kinex/core-markdown/manifest.json`，再更新本规范中的阶段表。
 5. 清理 `.astro/data-store.json` 后验证一次，排除 Markdown 编译缓存造成的假结果；开发测试若复用旧服务，必须重启 Astro。
 6. 提交前至少运行：
 

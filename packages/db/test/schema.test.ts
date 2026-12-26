@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { assertTenantColumns, schemaSql, tables, toCreateTableSql } from "../src/schema.ts";
+import { assertTenantColumns, schemaSql, tables, toCreateTableSql } from "../schema.ts";
 
 test("每张租户表都带 tenant_id 且索引以 tenant_id 开头", () => {
 	assert.deepEqual(assertTenantColumns(), []);

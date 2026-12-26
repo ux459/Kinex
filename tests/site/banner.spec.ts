@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { resolveBannerState } from "../../src/utils/banner-state";
+import { resolveBannerState } from "@kinex/theme/core-utils/banner-state.ts";
 
 function isBannerAsset(value: string): boolean {
 	return /\/assets\/(?:images\/)?banner\//.test(decodeURIComponent(value));

@@ -1012,7 +1012,7 @@ if (resolved.mode === "external") {
 		}
 
 		if (configState.footerPath) {
-			const footerTarget = join(ROOT, "src/config/FooterConfig.html");
+			const footerTarget = join(ROOT, "config/FooterConfig.html");
 			if (
 				!existsSync(footerTarget) ||
 				!readFileSync(configState.footerPath).equals(readFileSync(footerTarget))

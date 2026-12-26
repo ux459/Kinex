@@ -10,10 +10,10 @@ description: Extending or integrating Kinex's optional desktop context menu, inc
 ## 先读这些文档
 
 - `docs/context-menu-system.md`：菜单动作契约、Markdown 能力契约与验证清单
-- `src/types/contextMenuConfig.ts`：动作 id 的类型边界
-- `src/config/contextMenuConfig.ts`：默认开关与显示顺序
-- `src/components/organisms/ContextMenu.svelte`：菜单生命周期、键盘行为与动作分发
-- `src/layouts/MainGridLayout.astro`：`client:load` 挂载边界
+- `themes/kinex/core-types/contextMenuConfig.ts`：动作 id 的类型边界
+- `themes/kinex/core-config/contextMenuConfig.ts`：默认开关与显示顺序
+- `themes/kinex/feature-navigation/ContextMenu.svelte`：菜单生命周期、键盘行为与动作分发
+- `themes/kinex/core-layout/MainGridLayout.astro`：`client:load` 挂载边界
 - `docs/m3e-standard.md` 与 `DESIGN.md`：形状、颜色、图标、动效和无障碍要求
 
 如果动作针对 Markdown 内容，再读：
@@ -21,14 +21,14 @@ description: Extending or integrating Kinex's optional desktop context menu, inc
 - `docs/markdown-on-demand-loading.md`
 - `docs/markdown-extensions.md`
 - `docs/markdown-syntax-manifest.md`
-- `src/plugins/markdown/manifest.json`
+- `themes/kinex/core-markdown/manifest.json`
 
 ## 工作边界
 
 1. 菜单 organism 负责浏览器事件、当前目标、路由生命周期、焦点和动作编排；不要把这些职责放进 Markdown remark/rehype 插件。
 2. Markdown 插件负责语法解析、语义 DOM 和自身的运行时模块。菜单通过稳定的 `data-md-feature` 能力根节点协调，不读取插件私有 class，也不复制解析逻辑。
 3. 菜单动作必须先判断目标是否具备能力；没有目标能力时不渲染该行，而不是显示一个不可用的假按钮。
-4. 复用已有运行时工具。比如复制页面链接必须调用 `src/utils/copy-page-link.ts`，不能再次实现 `navigator.share()` 或另一套 Snackbar 文案。
+4. 复用已有运行时工具。比如复制页面链接必须调用 `themes/kinex/core-utils/copy-page-link.ts`，不能再次实现 `navigator.share()` 或另一套 Snackbar 文案。
 5. 关闭 `contextMenuConfig.enable` 时必须保持零 DOM、零监听器、零网络请求和零额外 bundle 负担。
 6. 所有 UI 文案进入 `I18nKey` 和十个 locale；图标使用本地离线图标集合；形状、颜色和动效使用 M3E token。
 
@@ -60,4 +60,4 @@ description: Extending or integrating Kinex's optional desktop context menu, inc
 - 未命中 Markdown 语法时没有专用资源或菜单行
 - 禁用菜单时没有客户端足迹
 - 直接加载和 Swup 导航均通过
-- 必要时同步 `src/plugins/markdown/manifest.json`、Markdown 测试和 package-mode 路径
+- 必要时同步 `themes/kinex/core-markdown/manifest.json`、Markdown 测试和 package-mode 路径

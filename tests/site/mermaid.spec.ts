@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { createMermaidConfig } from "../../src/utils/mermaid-config.ts";
+import { createMermaidConfig } from "@kinex/theme/markdown-mermaid/mermaid-config.ts";
 
 const POST_PATH = "/posts/markdown-extended/";
 const DEMO_PATH = "/posts/markdown-mermaid/";

@@ -5,9 +5,9 @@
 ## 分层总览
 
 ```text
-内容层       src/content + src/data + 用户图片（可选：独立内容仓库）
-源码层       src/content + src/components + src/layouts + src/pages
-配置层       src/config + src/types + astro.config.mjs
+内容层       content/ + data/ + assets/ + public/（可选：独立内容仓库）
+插件层       themes/kinex/（198 个页面、端点、组件、内容与配置插件）
+配置层       config/ + content.config.ts + astro.config.mjs
 校验层       astro check + manifest check + type-check + Playwright
 构建层       Astro build  ->  dist/
 托管层       Vercel / Netlify / GitHub Pages / 其他静态托管平台
@@ -19,17 +19,17 @@
 
 | 层 | 位置 | 部署职责 |
 | --- | --- | --- |
-| 内容 | `src/content/`、`src/data/`、`public/images/` | 文章、说说、系列实体、站点数据实体与用户图片。默认随仓库维护；也可迁到独立内容仓库，构建前由 `pnpm content:sync` 物化到同样的路径。边界与双仓 CI 见 `docs/content-separation/README.md`。 |
-| 源码 | `src/` | 页面、布局、组件、Markdown 内容和运行时脚本。组件组合遵循 `atoms → molecules → organisms → layouts → pages`。 |
-| 配置 | `src/config/`、`src/types/`、`astro.config.mjs` | 设置站点 URL、`base` 路径、站点标识、语言、主题和功能开关。部署前优先检查 `src/config/siteConfig.ts` 与 `astro.config.mjs`。迁到独立内容仓后，这里仍是默认值与配置文档的真源，用户覆盖走内容仓 `config/*.yaml`，见 `docs/content-separation/config-overlay.md`。 |
-| 资产 | `src/assets/`、`public/images/`、`public/assets/` | 保存原始媒体，并在构建前生成可重复创建的响应式派生资源。目录边界见 `docs/asset-pipeline.md`。 |
+| 内容 | `content/`、`data/`、`public/images/` | 文章、说说、系列实体、站点数据实体与用户图片。默认随仓库维护；也可迁到独立内容仓库，构建前由 `pnpm content:sync` 物化到同样的路径。边界与双仓 CI 见 `docs/content-separation/README.md`。 |
+| 主题插件 | `themes/kinex/` | 页面、布局、组件、Markdown 内容与配置插件；组件组合遵循 `atoms → molecules → organisms → layouts → pages`。 |
+| 配置 | `themes/kinex/core-config/`、`themes/kinex/core-types/`、`astro.config.mjs` | 设置站点 URL、`base` 路径、站点标识、语言、主题和功能开关。部署前优先检查 `themes/kinex/core-config/siteConfig.ts` 与 `astro.config.mjs`。迁到独立内容仓后，这里仍是默认值与配置文档的真源，用户覆盖走内容仓 `config/*.yaml`，见 `docs/content-separation/config-overlay.md`。 |
+| 资产 | `assets/`、`public/images/`、`public/assets/` | 保存原始媒体，并在构建前生成可重复创建的响应式派生资源。目录边界见 `docs/asset-pipeline.md`。 |
 | 校验 | `rules/`、`tests/`、`scripts/` | 在发布前检查类型、Astro 产物、组件清单、无障碍和关键页面行为。 |
 | 构建 | `dist/`（生成目录） | `astro build` 生成的静态发布产物。不要手工编辑；每次发布都应从干净构建重新生成。 |
 | 托管 | 平台项目设置 | 使用仓库构建命令生成 `dist/`，将发布目录指向 `dist/`，并按平台要求配置站点域名与环境变量。 |
 
 ## 标准部署流程
 
-1. 在 [`src/config/siteConfig.ts`](src/config/siteConfig.ts) 和 [`astro.config.mjs`](astro.config.mjs) 中确认 `site`、`base` 与站点标识。
+1. 在 [`themes/kinex/core-config/siteConfig.ts`](themes/kinex/core-config/siteConfig.ts) 和 [`astro.config.mjs`](astro.config.mjs) 中确认 `site`、`base` 与站点标识。
 2. 安装锁定依赖：`pnpm.cmd install --frozen-lockfile`。
 3. 执行发布前检查：`npx.cmd astro check`、`pnpm.cmd check:manifest`、`pnpm.cmd type-check`；涉及页面或交互时，再运行对应的 Playwright 用例。
 4. 构建：`pnpm.cmd build`（等价于 `astro build`），确认 `dist/` 生成且无构建错误。
@@ -56,7 +56,7 @@ GitHub Actions 的 [`ci.yml`](.github/workflows/ci.yml) 运行 Biome、`astro ch
 ## 相关文档
 
 - [`README.md`](README.md)：首次运行与常用命令
-- [`src/config/README.md`](src/config/README.md)：配置契约
+- [`themes/kinex/core-config/README.md`](themes/kinex/core-config/README.md)：配置契约
 - [`docs/content-separation/`](docs/content-separation/README.md)：独立内容仓库、物化规则、配置覆盖与双仓 CI
 - [`docs/atomic-structure.md`](docs/atomic-structure.md)：组件分层
 - [`docs/m3e-standard.md`](docs/m3e-standard.md)：M3E 令牌与组件标准

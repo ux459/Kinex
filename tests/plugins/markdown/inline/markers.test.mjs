@@ -4,8 +4,8 @@ import { test } from "node:test";
 import {
 	remarkMarker,
 	rewriteMarkerSyntax,
-} from "../../../../src/plugins/markdown/remark-marker.mjs";
-import { siteMarkdownProcessor } from "../../../../src/utils/markdown-processor.mjs";
+} from "@kinex/theme/markdown-marker/remark-marker.mjs";
+import { siteMarkdownProcessor } from "@kinex/theme/markdown-pipeline/markdown-processor.mjs";
 
 const renderer = await siteMarkdownProcessor.createRenderer({});
 

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { getMarkdownStylesheetAssets } from "../../src/utils/markdown-assets.ts";
-import { createMarkdownSyntaxSnapshot } from "../../src/utils/markdown-syntaxes.mjs";
+import { getMarkdownStylesheetAssets } from "@kinex/theme/core-markdown/markdown-assets.ts";
+import { createMarkdownSyntaxSnapshot } from "@kinex/theme/core-markdown/markdown-syntaxes.mjs";
 
 test("resolves only manifest-declared Markdown stylesheet packs", async () => {
 	assert.deepEqual(

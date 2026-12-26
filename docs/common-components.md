@@ -1,6 +1,6 @@
 # 通用组件规范（molecules）— Kinex 主题
 
-> 记录 `src/components/molecules/` 中**跨页面 / 区块复用**的通用组件：
+> 记录 `themes/kinex/molecules/` 中**跨页面 / 区块复用**的通用组件：
 > 职责、Props、用法与新增约定。配套文档：
 > `atomic-structure.md`（分层）、`m3e-standard.md`（令牌与原子）、`animation.md`（动效库）、
 > `sidebar-system.md`（侧栏编排）、`sidebar-widgets.md`（侧栏组件文档）、`fab-system.md`（FAB 与悬浮目录系统）。

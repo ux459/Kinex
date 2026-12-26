@@ -33,10 +33,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Check plugin graph and build entry points
-        run: node packages/cli/src/bin.ts check
+        run: node packages/cli/bin.ts check
 
       - name: Build static site
-        run: node packages/cli/src/bin.ts build --tenant default
+        run: node packages/cli/bin.ts build --tenant default
         env:
           KINEX_TENANTS: default
 

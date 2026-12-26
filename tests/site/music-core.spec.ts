@@ -2,15 +2,15 @@ import { expect, test } from "@playwright/test";
 import {
 	type ResolvedMusicOptions,
 	resolveMusicOptions,
-} from "../../src/config/musicConfig";
-import type { MusicConfig } from "../../src/types/musicConfig";
+} from "@kinex/theme/core-config/musicConfig.ts";
+import type { MusicConfig } from "@kinex/theme/core-types/musicConfig.ts";
 import {
 	buildMetingUrl,
 	createMusicRuntime,
 	nextTrackIndex,
 	parseMetingSong,
 	previousTrackIndex,
-} from "../../src/utils/music";
+} from "@kinex/theme/feature-music/index.ts";
 
 class MockAudio extends EventTarget {
 	preload = "";

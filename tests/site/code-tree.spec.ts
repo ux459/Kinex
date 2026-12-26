@@ -96,7 +96,7 @@ test.describe("Markdown interactive code trees", () => {
 		await expect(fileItems.nth(0)).toHaveAttribute("aria-selected", "true");
 		await expect(panels.nth(0)).toBeVisible();
 
-		// Click Button 1 (src/styles/button.styl)
+		// Click Button 1 (themes/kinex/core-styles/button.styl)
 		await fileButtons.nth(1).click();
 		await expect(fileButtons.nth(1)).toHaveClass(
 			/\bm3-code-tree__file-btn--active\b/,

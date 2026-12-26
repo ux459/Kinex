@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { createDisclosure } from "../../../../src/plugins/markdown/core/disclosure.mjs";
+import { createDisclosure } from "@kinex/theme/core-markdown/disclosure.mjs";
 
 test("builds a reusable native disclosure without client scripting", () => {
 	const disclosure = createDisclosure({

@@ -117,7 +117,7 @@
           }
         }
       ],
-      "description": "本地播放列表（provider 为 local, custom, mixed 时生效；未填时默认读取 src/data/music.ts）"
+      "description": "本地播放列表（provider 为 local, custom, mixed 时生效；未填时默认读取 data/music.ts）"
     },
     "meting": {
       "anyOf": [

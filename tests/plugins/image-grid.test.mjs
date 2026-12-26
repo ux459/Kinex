@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { siteMarkdownProcessor } from "../../src/utils/markdown-processor.mjs";
+import { siteMarkdownProcessor } from "@kinex/theme/markdown-pipeline/markdown-processor.mjs";
 
 // unified() 返回配置型处理器，需经 createRenderer 取得真正的渲染器（与 Astro 构建期同一条插件链）
 const renderer = await siteMarkdownProcessor.createRenderer({});

@@ -2,23 +2,23 @@ import { expect, type Page, test } from "@playwright/test";
 import {
 	commentConfig,
 	resolveCommentOptions,
-} from "../../src/config/commentConfig";
-import I18nKey from "../../src/i18n/i18nKey";
-import { en } from "../../src/i18n/languages/en";
-import { es } from "../../src/i18n/languages/es";
-import { id } from "../../src/i18n/languages/id";
-import { ja } from "../../src/i18n/languages/ja";
-import { ko } from "../../src/i18n/languages/ko";
-import { th } from "../../src/i18n/languages/th";
-import { tr } from "../../src/i18n/languages/tr";
-import { vi } from "../../src/i18n/languages/vi";
-import { zh_CN } from "../../src/i18n/languages/zh_CN";
-import { zh_TW } from "../../src/i18n/languages/zh_TW";
+} from "@kinex/theme/core-config/commentConfig.ts";
+import I18nKey from "@kinex/theme/core-i18n/i18nKey.ts";
+import { en } from "@kinex/theme/core-i18n/languages/en.ts";
+import { es } from "@kinex/theme/core-i18n/languages/es.ts";
+import { id } from "@kinex/theme/core-i18n/languages/id.ts";
+import { ja } from "@kinex/theme/core-i18n/languages/ja.ts";
+import { ko } from "@kinex/theme/core-i18n/languages/ko.ts";
+import { th } from "@kinex/theme/core-i18n/languages/th.ts";
+import { tr } from "@kinex/theme/core-i18n/languages/tr.ts";
+import { vi } from "@kinex/theme/core-i18n/languages/vi.ts";
+import { zh_CN } from "@kinex/theme/core-i18n/languages/zh_CN.ts";
+import { zh_TW } from "@kinex/theme/core-i18n/languages/zh_TW.ts";
 import type {
 	CommentConfig,
 	GiscusConfig,
 	WalineConfig,
-} from "../../src/types/commentConfig";
+} from "@kinex/theme/core-types/commentConfig.ts";
 import { customWalineOptions } from "../fixtures/waline-options";
 
 const translations = [en, es, id, ja, ko, th, tr, vi, zh_CN, zh_TW];
@@ -938,7 +938,7 @@ test.describe("Comment System - Configuration & Architecture", () => {
 
 		const result = await page.evaluate(async () => {
 			// @ts-expect-error 此绝对 URL 由 Vite 在浏览器中解析。
-			const { loadScriptOnce } = await import("/src/utils/script-loader.ts");
+			const { loadScriptOnce } = await import("/themes/kinex/core-utils/script-loader.ts");
 
 			// Mock 创建一个测试用的 inline blob script URL
 			const blob = new Blob(

@@ -4,8 +4,8 @@ import { test } from "node:test";
 import {
 	remarkContentAnnotations,
 	rewriteContentAnnotationDefinitions,
-} from "../../../../src/plugins/markdown/remark-content-annotations.mjs";
-import { siteMarkdownProcessor } from "../../../../src/utils/markdown-processor.mjs";
+} from "@kinex/theme/markdown-content-annotations/remark-content-annotations.mjs";
+import { siteMarkdownProcessor } from "@kinex/theme/markdown-pipeline/markdown-processor.mjs";
 
 const renderer = await siteMarkdownProcessor.createRenderer({});
 

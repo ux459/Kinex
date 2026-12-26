@@ -1,15 +1,15 @@
 /**
  * 配置内省：分别取出「主题默认值」与「当前生效值」，供 `config-diff.mjs` 求差。
  *
- * 难点在于「主题默认值」拿不到：`src/config/<domain>Config.ts` 里的
+ * 难点在于「主题默认值」拿不到：`themes/kinex/core-config/<domain>Config.ts` 里的
  * `withUserConfig(domain, defaults)` 返回的已经是「默认值 ⊕ 用户覆盖」，
  * 直接 import 只能得到生效值。
  *
  * 解法是起一个子进程，用 Node 的 `module.registerHooks()` 把
- * `src/user/user-config.ts` 这个模块拦截成空覆盖层，再在该进程里 import 各配置模块，
+ * `config/user-config.ts` 这个模块拦截成空覆盖层，再在该进程里 import 各配置模块，
  * `withUserConfig()` 于是原样返回默认值字面量。这样做的好处是：
  *
- * - **不改任何运行时源码**：不需要在 `src/utils/config-overlay.ts` 里加默认值注册表。
+ * - **不改任何运行时源码**：不需要在 `themes/kinex/core-config/config-overlay.ts` 里加默认值注册表。
  *   注册表方案会把每个领域的默认值对象钉在模块作用域里，让 tree-shaking 无法丢弃它们，
  *   等于为了一个构建期工具给客户端 bundle 增重。
  * - **不落盘**：不需要「临时把 user-config.ts 换成空模块再还原」。
@@ -104,12 +104,12 @@ function runWorker(root, mode) {
  *   overrides: Record<string, unknown> | null,
  *   errors: {key: string, message: string}[],
  * }}
- *   `overrides` 是代码仓当前已物化的覆盖层（`src/user/user-config.ts` 的
+ *   `overrides` 是代码仓当前已物化的覆盖层（`config/user-config.ts` 的
  *   `userConfigOverrides`），供调用方与内容仓 YAML 现状交叉校验；读不到时为 `null`。
  */
 export function introspectConfig(root) {
-	if (!existsSync(join(root, "src", "config"))) {
-		fail(`No src/config/ found under ${root}, cannot introspect config. Please run at code repository root.`);
+	if (!existsSync(join(root, "themes", "kinex", "core-config"))) {
+		fail(`No themes/kinex/core-config/ found under ${root}, cannot introspect config. Please run at code repository root.`);
 	}
 
 	const defaults = runWorker(root, "defaults");

@@ -8,9 +8,9 @@
 	},
 
 	"mounts": {
-		"content": "src/content",
-		"data": "src/data",
-		"assets": "src/assets",
+		"content": "content",
+		"data": "data",
+		"assets": "assets",
 		"public": "public"
 	},
 

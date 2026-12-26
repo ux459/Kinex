@@ -199,7 +199,7 @@ test.describe("layout shift motion primitive", () => {
 	test("animates a target displaced by source resizing", async ({ page }) => {
 		await page.goto("/archive/");
 		const result = await page.evaluate(async () => {
-			const { observeLayoutShifts } = await import("/src/utils/motion.ts");
+			const { observeLayoutShifts } = await import("/themes/kinex/core-utils/motion.ts");
 			const host = document.createElement("div");
 			const source = document.createElement("div");
 			const target = document.createElement("div");
@@ -240,7 +240,7 @@ test.describe("layout shift motion primitive", () => {
 		await page.emulateMedia({ reducedMotion: "reduce" });
 		await page.goto("/archive/");
 		const animationCount = await page.evaluate(async () => {
-			const { observeLayoutShifts } = await import("/src/utils/motion.ts");
+			const { observeLayoutShifts } = await import("/themes/kinex/core-utils/motion.ts");
 			const host = document.createElement("div");
 			const source = document.createElement("div");
 			const target = document.createElement("div");

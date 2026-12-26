@@ -1,16 +1,16 @@
 import { expect, test } from "@playwright/test";
-import { musicConfig, resolveMusicOptions } from "../../src/config/musicConfig";
-import I18nKey from "../../src/i18n/i18nKey";
-import { en } from "../../src/i18n/languages/en";
-import { es } from "../../src/i18n/languages/es";
-import { id } from "../../src/i18n/languages/id";
-import { ja } from "../../src/i18n/languages/ja";
-import { ko } from "../../src/i18n/languages/ko";
-import { th } from "../../src/i18n/languages/th";
-import { tr } from "../../src/i18n/languages/tr";
-import { vi } from "../../src/i18n/languages/vi";
-import { zh_CN } from "../../src/i18n/languages/zh_CN";
-import { zh_TW } from "../../src/i18n/languages/zh_TW";
+import { musicConfig, resolveMusicOptions } from "@kinex/theme/core-config/musicConfig.ts";
+import I18nKey from "@kinex/theme/core-i18n/i18nKey.ts";
+import { en } from "@kinex/theme/core-i18n/languages/en.ts";
+import { es } from "@kinex/theme/core-i18n/languages/es.ts";
+import { id } from "@kinex/theme/core-i18n/languages/id.ts";
+import { ja } from "@kinex/theme/core-i18n/languages/ja.ts";
+import { ko } from "@kinex/theme/core-i18n/languages/ko.ts";
+import { th } from "@kinex/theme/core-i18n/languages/th.ts";
+import { tr } from "@kinex/theme/core-i18n/languages/tr.ts";
+import { vi } from "@kinex/theme/core-i18n/languages/vi.ts";
+import { zh_CN } from "@kinex/theme/core-i18n/languages/zh_CN.ts";
+import { zh_TW } from "@kinex/theme/core-i18n/languages/zh_TW.ts";
 import { mountMusicClient, remountMusicClient } from "../fixtures/music-client";
 
 const translations = [en, es, id, ja, ko, th, tr, vi, zh_CN, zh_TW];

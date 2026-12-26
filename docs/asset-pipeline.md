@@ -9,10 +9,9 @@
 
 | 目录 | 职责 | Git 策略 | 页面是否直接引用 |
 | --- | --- | --- | --- |
-| `src/assets/` | 受 Astro/Vite 管理的原始资产，如 banner、头像、文章封面和本地音乐封面 | 提交原始文件 | 通过 import、`resolveImageAsset()` 或 `astro:assets` 引用 |
+| `assets/` | 受 Astro/Vite 管理的原始资产，如 banner、头像、文章封面和本地音乐封面 | 提交原始文件 | 通过 import、`resolveImageAsset()` 或 `astro:assets` 引用 |
 | `public/images/` | 必须保留稳定公开 URL 的原始内容，如动态原图 | 提交原始文件 | 可以直接引用 `/images/...` |
 | `public/assets/<domain>/` | 可重复生成的派生文件，如动态响应式缩略图 | 忽略生成文件，只提交 `.gitkeep` | 可以引用稳定的派生 URL |
-| `src/generated/` | 构建前生成、参与编译的源码数据（目前没有生成器使用；图标集合已改为虚拟模块） | 按具体生成器约定提交 | 只能由代码导入，不能作为公开 URL |
 | `.astro/`、`dist/`、`artifacts/` | 框架缓存、最终构建产物和本地审计报告 | 全部忽略 | 禁止写入配置或内容数据 |
 
 生成文件必须满足以下约束：
@@ -35,7 +34,7 @@
 
 Astro 图片优化有两类输入，不能混为一谈：
 
-- `src/assets/` 中的本地图片应先解析为 `ImageMetadata`，再交给 `getImage()` 或 Astro `<Image>`；项目统一使用 `resolveImageAsset()` 兼容配置中的相对路径。
+- `assets/` 中的本地图片应先解析为 `ImageMetadata`，再交给 `getImage()` 或 Astro `<Image>`；项目统一使用 `resolveImageAsset()` 兼容配置中的相对路径。
 - `public/` 中的文件是公开 URL。它们不会自动变成 `ImageMetadata`；需要多尺寸版本时，使用项目生成器写入 `public/assets/<domain>/`。
 
 开发环境中，Astro 可能生成形如 `/_image/?href=/@fs/C:/...` 的内部地址。这只是开发期图片服务协议：
@@ -45,7 +44,7 @@ Astro 图片优化有两类输入，不能混为一谈：
 - 本项目把 `sharp` 作为直接依赖，因为 Astro 图片服务和动态缩略图生成器都需要它；安装后应重启 dev server；
 - 生产验收以 `pnpm.cmd build` 后的 preview 为准，不能根据 dev 内部 URL 推断最终 CDN/静态文件地址。
 
-若本地图片没有进入 Astro 管线，先检查配置路径能否被 `src/utils/asset-utils.ts` 的显式图片 glob 命中。不要扩大 glob 到整个仓库来掩盖路径问题。
+若本地图片没有进入 Astro 管线，先检查配置路径能否被 `themes/kinex/core-utils/asset-utils.ts` 的显式图片 glob 命中。不要扩大 glob 到整个仓库来掩盖路径问题。
 
 ---
 
@@ -71,7 +70,7 @@ Astro 图片优化有两类输入，不能混为一谈：
 
 ### 3.3 本地音乐封面
 
-本地封面必须放在 `src/assets/` 并通过 `resolveImageAsset()` 进入 Astro 管线。服务端生成 64/128 像素候选后，应把本地 `cover`、`coverSrcset` 和 `coverSizes` 一并传给客户端播放器。
+本地封面必须放在 `assets/` 并通过 `resolveImageAsset()` 进入 Astro 管线。服务端生成 64/128 像素候选后，应把本地 `cover`、`coverSrcset` 和 `coverSizes` 一并传给客户端播放器。
 
 远端 Meting 数据只能补全远端歌曲信息，不能覆盖配置中已有的本地封面。播放器或 Meting 脚本应在播放、展开歌单等明确意图后加载，初始页面不得请求第三方接口或封面。
 
@@ -82,10 +81,10 @@ Astro 图片优化有两类输入，不能混为一谈：
 图标统一走 `atoms/display/Icon.svelte`，不按渲染生命周期分叉：
 
 - 它在构建期从虚拟模块 `virtual:kinex-icons`（摇树后的本地集合）输出内联服务端 SVG，无论页面有没有 hydration 岛，HTML 里都有成品图标。
-- 裸名（无 `prefix:`）指向项目自己的 `src/icons/*.svg`，由该组件回退 `local:` 前缀，调用方无需关心。
+- 裸名（无 `prefix:`）指向项目根 `icons/*.svg`，由该组件回退 `local:` 前缀，调用方无需关心。
 - 禁止业务组件直接导入在线 Iconify 组件，避免首屏访问 Iconify API，也避免 SSR 阶段输出空图标。
 
-`src/integration/vite/icon/collections.ts` 会扫描项目实际使用的图标名，从已安装的 `@iconify-json/*` 集合生成最小本地数据，由 `src/integration/vite/icon/regeneration.ts` 以虚拟模块 `virtual:kinex-icons` 提供，不写入磁盘，源码模式与 npm 包模式走同一条路径。无需手动命令；但**图标名拼错不会自动修复**——未知图标名只会输出一条警告（指出图标名和所在文件）并被跳过，该图标渲染为空，构建不会失败。
+`packages/astro-driver/integration/vite/icon/collections.ts` 会扫描项目实际使用的图标名，从已安装的 `@iconify-json/*` 集合生成最小本地数据，由 `packages/astro-driver/integration/vite/icon/regeneration.ts` 以虚拟模块 `virtual:kinex-icons` 提供，不写入磁盘，源码模式与 npm 包模式走同一条路径。无需手动命令；但**图标名拼错不会自动修复**——未知图标名只会输出一条警告（指出图标名和所在文件）并被跳过，该图标渲染为空，构建不会失败。
 
 图标回归至少应覆盖：
 

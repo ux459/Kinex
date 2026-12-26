@@ -171,7 +171,7 @@ const CONFIG_DEFAULTS = {
  * 不直接拷贝仓库里的那份，是为了让夹具与主题源码解耦——
  * 这里要测的是导出脚本的行为，不是运行时合并器本身。
  */
-const CONFIG_OVERLAY_MODULE = `import { userConfigOverrides } from "../user/user-config.ts";
+const CONFIG_OVERLAY_MODULE = `import { userConfigOverrides } from "../../../config/user-config.ts";
 
 function isPlainObject(value) {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -244,14 +244,14 @@ function createFixture({ contentRepoGit = true, manifest } = {}) {
 	);
 
 	// 配置层：20 个可导出领域各一个模块，外加合并器与（空的）覆盖层生成物。
-	write(code, "src/utils/config-overlay.ts", CONFIG_OVERLAY_MODULE);
-	write(code, "src/user/user-config.ts", EMPTY_USER_CONFIG);
+	write(code, "themes/kinex/core-config/config-overlay.ts", CONFIG_OVERLAY_MODULE);
+	write(code, "config/user-config.ts", EMPTY_USER_CONFIG);
 	for (const domain of EXPORTABLE_DOMAINS) {
 		const defaults = CONFIG_DEFAULTS[domain.key] ?? { enable: true };
 		write(
 			code,
-			`src/config/${domain.key}Config.ts`,
-			`import { withUserConfig } from "../utils/config-overlay.ts";\n\n` +
+			`themes/kinex/core-config/${domain.key}Config.ts`,
+			`import { withUserConfig } from "./config-overlay.ts";\n\n` +
 				`export const ${domain.key}Config = withUserConfig(${JSON.stringify(
 					domain.key,
 				)}, ${JSON.stringify(defaults, null, "\t")});\n`,
@@ -265,10 +265,10 @@ function createFixture({ contentRepoGit = true, manifest } = {}) {
 	write(code, "public/favicon/favicon.ico", "icon\n");
 	write(code, "public/assets/moments/thumbnails/a-192.webp", "thumb\n");
 	write(code, "public/assets/anime/covers/x.webp", "cover\n");
-	write(code, "src/assets/fonts/.subset/x.woff2", "font\n");
-	write(code, "src/data/anime-snapshots/bangumi.json", "{}\n");
-	write(code, "src/data/anime-snapshots/.gitkeep", "");
-	write(code, "src/components/Card.astro", "<div>card</div>\n");
+	write(code, "assets/fonts/.subset/x.woff2", "font\n");
+	write(code, "data/anime-snapshots/bangumi.json", "{}\n");
+	write(code, "data/anime-snapshots/.gitkeep", "");
+	write(code, "themes/kinex/Card.astro", "<div>card</div>\n");
 
 	commitAll(code, "chore: initial code");
 
@@ -300,7 +300,7 @@ async function effectiveConfig(codeRoot) {
 // diffConfig：deepMerge 的逆运算
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** 与 `src/utils/config-overlay.ts` 逐行等价，用于验证「合并 ∘ 差分 ≡ 恒等」。 */
+/** 与 `themes/kinex/core-config/config-overlay.ts` 逐行等价，用于验证「合并 ∘ 差分 ≡ 恒等」。 */
 function deepMerge(base, override) {
 	if (!isPlainObject(base) || !isPlainObject(override)) return override;
 	const merged = { ...base };
@@ -446,7 +446,7 @@ describe("content:export 安全闸门", () => {
 		const root = mkdtempSync(join(tmpdir(), "kinex-export-local-"));
 		fixtures.push(root);
 		initRepo(root);
-		write(root, "src/content/posts/mine.md", "# Mine\n");
+		write(root, "content/posts/mine.md", "# Mine\n");
 
 		const output = expectFailure(() => exportRun(root, ["--yes"]));
 
@@ -498,7 +498,7 @@ describe("content:export 安全闸门", () => {
 	it("内容仓工作区脏时拒绝，并列出将被覆盖的脏文件", () => {
 		const { code, content } = createFixture();
 		write(content, "content/posts/uncommitted.md", "# 未提交\n");
-		write(code, "src/content/posts/new.md", "# New\n");
+		write(code, "content/posts/new.md", "# New\n");
 
 		const output = expectFailure(() => exportRun(code, ["--yes"]));
 
@@ -519,7 +519,7 @@ describe("content:export 安全闸门", () => {
 
 	it("内容仓不是 git 仓库时降级为告警而非拒绝", () => {
 		const { code, content } = createFixture({ contentRepoGit: false });
-		write(code, "src/content/posts/new.md", "# New\n");
+		write(code, "content/posts/new.md", "# New\n");
 
 		const output = exportRun(code, ["--yes"]);
 
@@ -592,7 +592,7 @@ describe("content:export 安全闸门", () => {
 describe("content:export 预演与范围", () => {
 	it("默认只预演，不写盘，且两侧仓库都不变脏", () => {
 		const { code, content } = createFixture();
-		write(code, "src/content/posts/new.md", "# New\n");
+		write(code, "content/posts/new.md", "# New\n");
 		const contentBefore = git(content, ["status", "--porcelain", "-uall"]);
 
 		const output = exportRun(code);
@@ -610,7 +610,7 @@ describe("content:export 预演与范围", () => {
 
 	it("--dry-run 优先于 --yes，避免脚本化调用误写", () => {
 		const { code, content } = createFixture();
-		write(code, "src/content/posts/new.md", "# New\n");
+		write(code, "content/posts/new.md", "# New\n");
 
 		const output = exportRun(code, ["--yes", "--dry-run"]);
 
@@ -620,10 +620,10 @@ describe("content:export 预演与范围", () => {
 
 	it("--posts 只导出内容文件，--config 只导出配置", () => {
 		const { code, content } = createFixture();
-		write(code, "src/content/posts/new.md", "# New\n");
+		write(code, "content/posts/new.md", "# New\n");
 		write(
 			code,
-			"src/user/user-config.ts",
+			"config/user-config.ts",
 			`export const userConfigOverrides = { site: { title: "只改配置" } };
 export const userConfigSources = [];
 `,
@@ -639,7 +639,7 @@ export const userConfigSources = [];
 		assert.doesNotMatch(posts, /nav-bar\.yaml excluded from export/i);
 
 		rmSync(join(content, "content/posts/new.md"));
-		write(code, "src/content/posts/another.md", "# Another\n");
+		write(code, "content/posts/another.md", "# Another\n");
 		exportRun(code, ["--yes", "--config", "--force"]);
 		assert.equal(existsSync(join(content, "config/site.yaml")), true);
 		assert.equal(
@@ -665,11 +665,11 @@ export const userConfigSources = [];
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe("content:export 内容文件导出", () => {
-	it("救回在 src/content/ 里新写的文章，含中文目录名", () => {
+	it("救回在 content/ 里新写的文章，含中文目录名", () => {
 		const { code, content } = createFixture();
-		write(code, "src/content/posts/rescued.md", "# 被救回的文章\n");
-		write(code, "src/content/posts/高等数学/index.md", "# 高等数学\n");
-		write(code, "src/data/skills.ts", "export const skills = [];\n");
+		write(code, "content/posts/rescued.md", "# 被救回的文章\n");
+		write(code, "content/posts/高等数学/index.md", "# 高等数学\n");
+		write(code, "data/skills.ts", "export const skills = [];\n");
 
 		const output = exportRun(code, ["--yes"]);
 
@@ -688,7 +688,7 @@ describe("content:export 内容文件导出", () => {
 
 	it("按内容哈希更新已存在的文件，哈希相同则跳过", () => {
 		const { code, content } = createFixture();
-		write(code, "src/content/posts/hello.md", "# Hello, edited\n");
+		write(code, "content/posts/hello.md", "# Hello, edited\n");
 
 		const output = exportRun(code, ["--yes"]);
 
@@ -700,7 +700,7 @@ describe("content:export 内容文件导出", () => {
 
 	it("只差 CRLF 的文本不算改动，避免整仓假 diff", () => {
 		const { code, content } = createFixture();
-		write(code, "src/content/posts/hello.md", "# Hello\r\n");
+		write(code, "content/posts/hello.md", "# Hello\r\n");
 
 		const output = exportRun(code, ["--yes"]);
 
@@ -748,13 +748,13 @@ describe("content:export 内容文件导出", () => {
 				{
 					schemaVersion: 1,
 					source: { type: "path", path: content },
-					keep: ["src/data/theme-owned.ts"],
+					keep: ["data/theme-owned.ts"],
 				},
 				null,
 				2,
 			)}\n`,
 		);
-		write(code, "src/data/theme-owned.ts", "export const owned = true;\n");
+		write(code, "data/theme-owned.ts", "export const owned = true;\n");
 
 		exportRun(code, ["--yes"]);
 
@@ -783,7 +783,7 @@ describe("content:export 内容文件导出", () => {
 	it("默认绝不删除内容仓文件，--prune 才删且先备份", () => {
 		const { code, content } = createFixture();
 		// 代码仓侧删掉一篇已物化的文章。
-		rmSync(join(code, "src/content/posts/hello.md"));
+		rmSync(join(code, "content/posts/hello.md"));
 
 		const reported = exportRun(code, ["--yes"]);
 		assert.match(reported, /not deleted by default, requires --prune/i);
@@ -815,7 +815,7 @@ describe("content:export 内容文件导出", () => {
 
 	it("被覆盖的文件先进备份，备份目录自动写进内容仓 .gitignore", () => {
 		const { code, content } = createFixture();
-		write(code, "src/content/posts/hello.md", "# 覆盖后的内容\n");
+		write(code, "content/posts/hello.md", "# 覆盖后的内容\n");
 
 		exportRun(code, ["--yes"]);
 
@@ -839,7 +839,7 @@ describe("content:export 配置导出", () => {
 		const { code, content } = createFixture();
 		write(
 			code,
-			"src/user/user-config.ts",
+			"config/user-config.ts",
 			`export const userConfigOverrides = {
 	site: { title: "我的博客", themeColor: { hue: 262 } },
 	llms: { excludeTags: ["日记"] },
@@ -865,7 +865,7 @@ export const userConfigSources = [];
 		const { code, content } = createFixture();
 		write(
 			code,
-			"src/user/user-config.ts",
+			"config/user-config.ts",
 			`export const userConfigOverrides = {
 	comment: {
 		enable: true,
@@ -907,7 +907,7 @@ export const userConfigSources = [];
 		syncRun(code);
 		write(
 			code,
-			"src/user/user-config.ts",
+			"config/user-config.ts",
 			`export const userConfigOverrides = {
 	site: { title: "新标题", themeColor: { hue: 262 } },
 	llms: { enable: false },
@@ -958,7 +958,7 @@ export const userConfigSources = [];
 
 	it("footer.html 反向导出到 config/footer.html", () => {
 		const { code, content } = createFixture();
-		write(code, "src/config/FooterConfig.html", "<p>我的页脚</p>\n");
+		write(code, "config/FooterConfig.html", "<p>我的页脚</p>\n");
 
 		exportRun(code, ["--yes", "--config"]);
 
@@ -969,7 +969,7 @@ export const userConfigSources = [];
 		const { code, content } = createFixture();
 		write(
 			code,
-			"src/user/user-config.ts",
+			"config/user-config.ts",
 			`export const userConfigOverrides = {
 	comment: { twikoo: { envId: "https://my-twikoo.vercel.app" } },
 	anime: { token: "ghp_0123456789abcdefghijklmnopqrstuvwxyz" },
@@ -1012,18 +1012,18 @@ export const userConfigSources = [];
 		const { code } = createFixture();
 		write(
 			code,
-			"src/user/user-config.ts",
+			"config/user-config.ts",
 			`export const userConfigOverrides = { site: { title: "我的博客" } };
 export const userConfigSources = [];
 `,
 		);
-		const before = read(code, "src/user/user-config.ts");
+		const before = read(code, "config/user-config.ts");
 
 		const output = exportRun(code, ["--yes", "--config", "--force"]);
 
 		assert.match(output, /passed type checking/i);
 		assert.equal(
-			read(code, "src/user/user-config.ts"),
+			read(code, "config/user-config.ts"),
 			before,
 			"校验期间写入的生成物必须原样还原",
 		);
@@ -1031,7 +1031,7 @@ export const userConfigSources = [];
 
 	it("绝不改动代码仓的 .gitignore、git 索引与 kinex.content.json", () => {
 		const { code } = createFixture();
-		write(code, "src/content/posts/new.md", "# New\n");
+		write(code, "content/posts/new.md", "# New\n");
 		const gitignore = read(code, ".gitignore");
 		const manifest = read(code, "kinex.content.json");
 		const index = git(code, ["diff", "--cached", "--name-only"]);
@@ -1051,17 +1051,17 @@ export const userConfigSources = [];
 describe("content:export 往返不变式", () => {
 	it("文件：export -> sync 后两侧内容全等，再次 export 报告无改动", () => {
 		const { code, content } = createFixture();
-		write(code, "src/content/posts/rescued.md", "# 被救回的文章\n");
-		write(code, "src/content/posts/概率论/index.md", "# 概率论（改过）\n");
-		write(code, "src/content/posts/毛概/index.md", "# 毛概\n");
+		write(code, "content/posts/rescued.md", "# 被救回的文章\n");
+		write(code, "content/posts/概率论/index.md", "# 概率论（改过）\n");
+		write(code, "content/posts/毛概/index.md", "# 毛概\n");
 
 		exportRun(code, ["--yes", "--posts"]);
 		syncRun(code);
 
 		for (const [repoPath, contentPath] of [
-			["src/content/posts/rescued.md", "content/posts/rescued.md"],
-			["src/content/posts/概率论/index.md", "content/posts/概率论/index.md"],
-			["src/content/posts/毛概/index.md", "content/posts/毛概/index.md"],
+			["content/posts/rescued.md", "content/posts/rescued.md"],
+			["content/posts/概率论/index.md", "content/posts/概率论/index.md"],
+			["content/posts/毛概/index.md", "content/posts/毛概/index.md"],
 		]) {
 			assert.equal(
 				read(code, repoPath),
@@ -1080,7 +1080,7 @@ describe("content:export 往返不变式", () => {
 		// 模拟「覆盖层被手工改过，内容仓 YAML 还没跟上」的救援场景。
 		write(
 			code,
-			"src/user/user-config.ts",
+			"config/user-config.ts",
 			`export const userConfigOverrides = {
 	site: { title: "我的博客", themeColor: { hue: 262 }, favicon: [{ src: "/f.png" }] },
 	profile: { name: "我", links: [{ name: "Blog", url: "https://me.example" }] },

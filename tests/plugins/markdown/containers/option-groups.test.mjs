@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { rewriteOptionGroups } from "../../../../src/plugins/markdown/remark-option-groups.mjs";
-import { siteMarkdownProcessor } from "../../../../src/utils/markdown-processor.mjs";
+import { rewriteOptionGroups } from "@kinex/theme/markdown-option-groups/remark-option-groups.mjs";
+import { siteMarkdownProcessor } from "@kinex/theme/markdown-pipeline/markdown-processor.mjs";
 
 const renderer = await siteMarkdownProcessor.createRenderer({});
 

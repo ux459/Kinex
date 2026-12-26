@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { siteMarkdownProcessor } from "../../src/utils/markdown-processor.mjs";
+import { siteMarkdownProcessor } from "@kinex/theme/markdown-pipeline/markdown-processor.mjs";
 
 // Render issue #44 through the production processor, then exercise the actual
 // article styles without adding regression-only content to published posts.

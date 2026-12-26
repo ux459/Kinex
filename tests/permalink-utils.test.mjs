@@ -1,6 +1,6 @@
 ﻿import assert from "node:assert/strict";
 import test from "node:test";
-import { permalinkConfig } from "../src/config/permalinkConfig.ts";
+import { permalinkConfig } from "@kinex/theme/core-config/permalinkConfig.ts";
 import {
 	clearPostIdMap,
 	comparePublishedDatesAscending,
@@ -10,13 +10,13 @@ import {
 	getPostNumericId,
 	hasCustomPermalink,
 	initPostIdMap,
-} from "../src/utils/permalink-utils.ts";
+} from "@kinex/theme/core-config/permalink-utils.ts";
 import {
 	getPostUrl,
 	getPostUrlByAlias,
 	getPostUrlBySlug,
 	removeFileExtension,
-} from "../src/utils/url-utils.ts";
+} from "@kinex/theme/core-config/url-utils.ts";
 
 test("removeFileExtension removes markdown extensions properly", () => {
 	assert.equal(removeFileExtension("my-post.md"), "my-post");
@@ -130,7 +130,7 @@ test("generatePermalinkSlug handles custom permalink, aliases, and global templa
 	const posts = [
 		{
 			id: "my-first-post.md",
-			filePath: "src/content/posts/My-First-Post.md",
+			filePath: "content/posts/My-First-Post.md",
 			data: {
 				title: "My First Post",
 				published: new Date("2024-05-18T10:20:30Z"),
@@ -201,7 +201,7 @@ test("getPostUrl resolves correct URL according to precedence", () => {
 	clearPostIdMap();
 	const sample = {
 		id: "article-1.md",
-		filePath: "src/content/posts/article-1.md",
+		filePath: "content/posts/article-1.md",
 		data: {
 			published: new Date("2024-01-01T00:00:00Z"),
 			category: "Dev",

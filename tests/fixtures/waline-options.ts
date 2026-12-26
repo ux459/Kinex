@@ -2,7 +2,7 @@ import type {
 	WalineConfig,
 	WalineEmojiInfo,
 	WalineEmojiPresets,
-} from "../../src/types/commentConfig.ts";
+} from "@kinex/theme/core-types/commentConfig.ts";
 
 export const customWalineOptions = {
 	locale: {

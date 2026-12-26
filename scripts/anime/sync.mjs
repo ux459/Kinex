@@ -3,11 +3,11 @@ import { fileURLToPath } from "node:url";
 import {
 	animeConfig,
 	resolveAnimeOptions,
-} from "../../src/config/animeConfig.ts";
+} from "@kinex/theme/core-config/animeConfig.ts";
 import {
 	normalizeAnimeItem,
 	sortAnimeList,
-} from "../../src/utils/anime/normalize.ts";
+} from "@kinex/theme/core-utils/normalize.ts";
 import { loadEnvFile } from "./load-env.mjs";
 import { fetchBangumiData } from "./providers/bangumi.mjs";
 import { fetchBilibiliData } from "./providers/bilibili.mjs";
@@ -55,7 +55,7 @@ async function syncProvider(providerName, targetDir, keepLastValid) {
 		const bgmConfig = animeConfig.providers?.bangumi;
 		if (!bgmConfig?.userId || bgmConfig.userId === "your-bangumi-id") {
 			throw new Error(
-				"Bangumi userId is not configured in src/config/animeConfig.ts",
+				"Bangumi userId is not configured in themes/kinex/core-config/animeConfig.ts",
 			);
 		}
 		fetchResult = await fetchBangumiData(bgmConfig);
@@ -63,7 +63,7 @@ async function syncProvider(providerName, targetDir, keepLastValid) {
 		const biliConfig = animeConfig.providers?.bilibili;
 		if (!biliConfig?.vmid || biliConfig.vmid === "your-bilibili-vmid") {
 			throw new Error(
-				"Bilibili vmid is not configured in src/config/animeConfig.ts",
+				"Bilibili vmid is not configured in themes/kinex/core-config/animeConfig.ts",
 			);
 		}
 		fetchResult = await fetchBilibiliData(biliConfig);

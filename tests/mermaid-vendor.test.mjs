@@ -18,10 +18,10 @@ import {
 	mermaidVendorUrl,
 	resolveMermaidVendor,
 	kinexMermaidVendor,
-} from "../src/integration/vite/mermaid-vendor.ts";
+} from "../packages/astro-driver/integration/vite/mermaid-vendor.ts";
 
-const src = fileURLToPath(new URL("../src", import.meta.url));
-const loaderPath = join(src, "utils", "mermaid-loader.ts");
+const themeRoot = fileURLToPath(new URL("../themes/kinex", import.meta.url));
+const loaderPath = join(themeRoot, "markdown-mermaid", "mermaid-loader.ts");
 
 /** Relative module specifiers in a minified ES module. */
 function relativeImports(code) {
@@ -97,7 +97,7 @@ describe("mermaidVendorUrl", () => {
 });
 
 describe("kinex:mermaid-vendor", () => {
-	const paths = { packageSrc: src };
+	const paths = { themeRoot };
 	const vendor = { version: "12.3.0", distDir: "/unused" };
 	const target = () => ({ base: "/blog/", assets: "_astro" });
 
@@ -131,7 +131,7 @@ describe("kinex:mermaid-vendor", () => {
 
 	it("leaves every other module, and a missing browser build, alone", () => {
 		const plugin = kinexMermaidVendor(paths, vendor, target);
-		assert.equal(plugin.load(join(src, "utils", "mermaid.ts")), null);
+		assert.equal(plugin.load(join(themeRoot, "core-utils", "mermaid.ts")), null);
 		const without = kinexMermaidVendor(paths, null, target);
 		assert.equal(without.load(loaderPath), null);
 	});
@@ -161,7 +161,7 @@ describe("kinex:mermaid-vendor", () => {
 				}
 			}
 		};
-		walk(src);
+		walk(themeRoot);
 		assert.deepEqual(offenders, []);
 	});
 });

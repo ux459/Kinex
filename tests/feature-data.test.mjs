@@ -6,7 +6,7 @@ import {
 	resolveProjectsData,
 	resolveSkillsData,
 	resolveTimelineData,
-} from "../src/utils/feature-data.ts";
+} from "@kinex/theme/core-config/feature-data.ts";
 
 describe("Feature Data & Resolver Tests", () => {
 	it("filterByDisabledKeys correctly filters items by key/id/name/title", () => {

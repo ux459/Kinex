@@ -6,7 +6,7 @@
 
 ### 1. 启用统计
 
-编辑 `src/config/umamiConfig.ts`：
+编辑 `themes/kinex/core-config/umamiConfig.ts`：
 
 ```ts
 import type { UmamiConfig } from "@/types/umamiConfig";

@@ -1,10 +1,10 @@
 /**
  * 内容清理：把代码仓从 `external` 模式的物化状态还原成「主题自带内容」的纯净状态。
  *
- * 清理范围严格限定在**挂载目标 + 配置生成物**（`src/content/`、`src/data/`、`src/assets/`、
- * `public/`、`src/user/user-config.ts`、`src/config/FooterConfig.html`）之内。
- * 主题源码（`src/components/`、`src/config/*.ts`、`src/utils/` 等）里的未提交改动**不属于清理范围**，
- * 绝不会被回滚——这是本脚本与「`git checkout -- src/`」的根本区别。
+ * 清理范围严格限定在**挂载目标 + 配置生成物**（`content/`、`data/`、`assets/`、
+ * `public/`、`config/user-config.ts`、`config/FooterConfig.html`）之内。
+ * 主题源码（`themes/kinex/`、`themes/kinex/core-config/*.ts`、`themes/kinex/core-utils/` 等）里的未提交改动**不属于清理范围**，
+ * 绝不会被回滚——这是本脚本与「`git checkout -- content/`」的根本区别。
  *
  * 三类文件的处理方式各不相同，必须区分，否则 eject 之后的仓库会被漏清理或误删：
  *
@@ -14,7 +14,7 @@
  * | 未跟踪 | 未 eject 的仓库里新物化进来的文章 | 备份后删除 |
  * | 被 .gitignore 忽略 | **eject 之后**的全部物化内容 | 备份后删除（`git clean -x`） |
  *
- * 第三类是最容易漏掉的一环：`pnpm content:eject` 会把 `/src/content/` 等路径写进 `.gitignore`，
+ * 第三类是最容易漏掉的一环：`pnpm content:eject` 会把 `/content/` 等路径写进 `.gitignore`，
  * 此后 `git status` 对它们完全沉默，只看 status 的清理脚本会「什么都没清掉却报告成功」。
  *
  * 构建期生成物（说说缩略图、番剧封面与快照、子集字体）虽然同样被忽略，但重建代价高昂
@@ -72,7 +72,7 @@ const ROOT = process.cwd();
  */
 const CLEAN_PROTECTED_PATHS = Object.freeze([
 	...PROTECTED_PATHS,
-	"src/data/anime-snapshots/**",
+	"data/anime-snapshots/**",
 	"**/.gitkeep",
 ]);
 
@@ -80,8 +80,8 @@ const CLEAN_PROTECTED_PATHS = Object.freeze([
 const CLEAN_EXCLUDES = Object.freeze([
 	"/public/assets/anime/covers/**",
 	"/public/assets/moments/thumbnails/**",
-	"/src/assets/fonts/.subset/**",
-	"/src/data/anime-snapshots/**",
+	"/assets/fonts/.subset/**",
+	"/data/anime-snapshots/**",
 	"**/.gitkeep",
 	// 配置生成物由脚本自己按语义处理（user-config.ts 必须存在，否则构建直接失败）。
 	`/${GENERATED_CONFIG_FILE}`,
@@ -257,7 +257,7 @@ if (options.help) {
 			"  --no-backup           Skip .content-backup/ snapshot backup (not recommended)",
 			"  --keep-working-copy   Keep .content-src/ content repository working copy to avoid re-fetching next time",
 			"",
-			"Clean scope: content mount targets (src/content, src/data, src/assets, public) and config artifacts.",
+			"Clean scope: content mount targets (content, data, assets, public) and config artifacts.",
 			"Uncommitted changes in theme source code are out of scope and will not be rolled back.",
 		].join("\n"),
 	);
@@ -303,14 +303,17 @@ const scopeDirectories = [...new Set(Object.values(mounts).map(toPosix))];
 /**
  * 清理会对挂载目标执行 `git clean -ffdx`，因此目标必须足够具体。
  *
- * 若清单把某个挂载点指向 `src` 或仓库根，`-x` 会把开发者尚未提交的源码草稿、
- * 本地脚本与被忽略的工具产物一起删掉。宁可拒绝执行，也不冒这个风险。
+ * 若清单把某个挂载点指向仓库根、`src`、`themes`、`packages` 等源码目录，`-x` 会把开发者
+ * 尚未提交的源码草稿、本地脚本与被忽略的工具产物一起删掉。宁可拒绝执行，也不冒这个风险。
  */
 const UNSAFE_SCOPE = new Set([
 	"",
 	".",
 	"/",
 	"src",
+	"themes",
+	"packages",
+	"config",
 	"scripts",
 	"tests",
 	"node_modules",
@@ -322,7 +325,7 @@ for (const directory of scopeDirectories) {
 			new Error(
 				`Mount target ${directory || "(repo root)"} is too broad, refusing to clean`,
 			),
-			`Please point it to a more specific directory (e.g. src/content) in ${MANIFEST_FILE} mounts. ` +
+			`Please point it to a more specific directory (e.g. content) in ${MANIFEST_FILE} mounts. ` +
 				"Running git clean -x on this directory would delete uncommitted source code.",
 		);
 	}

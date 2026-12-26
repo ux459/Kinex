@@ -6,7 +6,7 @@ import {
 	parseVersion,
 	rangesIntersect,
 	versionSatisfies,
-} from "../src/integration/version-range.mjs";
+} from "../packages/astro-driver/integration/version-range.mjs";
 
 /**
  * `init --update` rewrites a declared range when, and only when, it shares no

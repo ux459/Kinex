@@ -14,7 +14,7 @@ import {
 	buildIconCollections,
 	collectLocalIcons,
 	ICON_PREFIXES,
-} from "../src/integration/vite/icon/collections.ts";
+} from "../packages/astro-driver/integration/vite/icon/collections.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));

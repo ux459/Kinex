@@ -1,11 +1,11 @@
 ---
 name: kinex-writing
-description: Writing blog posts and moments for a Kinex blog - frontmatter schemas, drafts, pinned posts, encrypted posts, images, tags, categories, and the new-post scaffold. Use when creating or editing content under src/content/.
+description: Writing blog posts and moments for a Kinex blog - frontmatter schemas, drafts, pinned posts, encrypted posts, images, tags, categories, and the new-post scaffold. Use when creating or editing content under content/.
 ---
 
 # Kinex 内容写作(文章与动态)
 
-内容放在 `src/content/posts/`(文章,支持 `.md`/`.mdx`)与 `src/content/moments/`(动态,仅 `.md`)。Schema 定义在 `src/content.config.ts`。相册不属于 Content Collection，改用 `kinex-data`。
+内容放在 `content/posts/`(文章,支持 `.md`/`.mdx`)与 `content/moments/`(动态,仅 `.md`)。Schema 定义在 `content.config.ts`。相册不属于 Content Collection，改用 `kinex-data`。
 
 ## 文章 frontmatter
 
@@ -55,9 +55,9 @@ hideHomeContent: true   # 加密内容在首页隐藏(默认 true)
 
 ## 系列(series)
 
-- 系列实体放在 `src/content/series/<slug>.md`，frontmatter 为 `title`（必填）、`status: "ongoing" | "completed"`（默认 `ongoing`）、`defaultCategory`（可选）；正文是可选系列总览。实体须平铺在该目录根下，slug 即单个路由段（`/series/<slug>/`），不要用 `a/b` 嵌套目录。
+- 系列实体放在 `content/series/<slug>.md`，frontmatter 为 `title`（必填）、`status: "ongoing" | "completed"`（默认 `ongoing`）、`defaultCategory`（可选）；正文是可选系列总览。实体须平铺在该目录根下，slug 即单个路由段（`/series/<slug>/`），不要用 `a/b` 嵌套目录。
 - 文章用 `series` 填系列 slug、`seriesOrder` 填系列内位置；一篇文章最多属于一个系列，两者都可省略（省略即普通文章）。
-- 分类回退链：`post.category` → `series.defaultCategory` → 未分类，显式 `category` 始终优先；单一解析点为 `resolveSeriesPostCategory`（`src/utils/series-utils.ts`）。
+- 分类回退链：`post.category` → `series.defaultCategory` → 未分类，显式 `category` 始终优先；单一解析点为 `resolveSeriesPostCategory`（`themes/kinex/core-utils/series-utils.ts`）。
 - 阅读顺序：`seriesOrder` 优先；仅部分文章标注时，未标注项按发布日期排在标注项之后，同序再按 slug 兜底。
 - 未知 slug 静默容忍，不产生死链、不阻断构建，每个未知 slug 仅在构建日志打印一次 `[series] ...` 警告。
 - 站内入口为 `/series/`（每系列一张卡片的索引）与 `/series/<slug>/`（系列总览 + 有序文章列表）。
@@ -78,27 +78,27 @@ hideHomeContent: true   # 加密内容在首页隐藏(默认 true)
 
 ## 工作流
 
-1. 脚手架:`pnpm.cmd new-post <filename>` 生成 `src/content/posts/<filename>.md` 骨架(含按站点时区算好的 `published` + `publishedAt`,见「日期与排序」);
+1. 脚手架:`pnpm.cmd new-post <filename>` 生成 `content/posts/<filename>.md` 骨架(含按站点时区算好的 `published` + `publishedAt`,见「日期与排序」);
 2. 写正文:自定义语法直接使用,无需任何启用开关(见 `kinex-markdown-syntax` 技能);图片可用相对路径引用同目录资源;
 3. 本地预览:`pnpm.cmd dev` 后访问 `http://localhost:4321`。
 
 ## 现成范例(demo 文章即文档)
 
-`src/content/posts/` 下的示例文章同时是语法文档,写作前可参考:`markdown.md`(基础)、`markdown-extended.md`(扩展语法)、`admonitions.md`、`spoilers.md`、`steps.md`、`option-groups.md`、`collapse-panels.md`、`marker-highlights.md`、`markdown-abbreviations.md`、`markdown-mermaid.md`、`expressive-code.md`、`encrypted-demo.md`(加密)、`video.md`、`image-grid-demo/`(图片画廊)、`markdown-includes.md`(文件包含)。
+`content/posts/` 下的示例文章同时是语法文档,写作前可参考:`markdown.md`(基础)、`markdown-extended.md`(扩展语法)、`admonitions.md`、`spoilers.md`、`steps.md`、`option-groups.md`、`collapse-panels.md`、`marker-highlights.md`、`markdown-abbreviations.md`、`markdown-mermaid.md`、`expressive-code.md`、`encrypted-demo.md`(加密)、`video.md`、`image-grid-demo/`(图片画廊)、`markdown-includes.md`(文件包含)。
 
 ## 注意事项
 
 - 正式发布前删除或保持 `draft: false`;不要提交带真实密码的加密文章到公开仓库;
 - 站点级设置(语言、主题色等)不属于文章 frontmatter,见 `kinex-config` 技能;
-- frontmatter 字段校验失败会导致构建报错,先对照 `src/content.config.ts` 的 schema 排查。
+- frontmatter 字段校验失败会导致构建报错,先对照 `content.config.ts` 的 schema 排查。
 
 ## 必读文档
 
-- `src/content.config.ts` — posts/moments 的 zod schema 权威定义
+- `content.config.ts` — posts/moments 的 zod schema 权威定义
 - `scripts/new-post.js` — `pnpm new-post` 脚手架行为
-- `src/content/posts/` — 示例文章(语法活文档)
-- `src/content/moments/` — 动态示例
+- `content/posts/` — 示例文章(语法活文档)
+- `content/moments/` — 动态示例
 
 ## npm 包模式内容路径
 
-在运行 `npx.cmd kinex init` 初始化的项目中，将文章和 moments 写入 `kinex/content/posts/` 与 `kinex/content/moments/`。不要编辑 `node_modules/kinex/src/content/`；包模式路径以及 include/图片的归属规则见 `docs/npm-package-mode.md` 和 `docs/packaging-contract.md`。
+在运行 `npx.cmd kinex init` 初始化的项目中，将文章和 moments 写入 `kinex/content/posts/` 与 `kinex/content/moments/`。不要编辑 `node_modules/kinex/content/`；包模式路径以及 include/图片的归属规则见 `docs/npm-package-mode.md` 和 `docs/packaging-contract.md`。

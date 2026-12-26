@@ -3,7 +3,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import {
 	commentConfig,
 	resolveCommentOptions,
-} from "../../src/config/commentConfig";
+} from "@kinex/theme/core-config/commentConfig.ts";
 
 const options = resolveCommentOptions(commentConfig);
 const enabled = options?.provider === "waline";

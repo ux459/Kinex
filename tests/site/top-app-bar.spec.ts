@@ -1,17 +1,17 @@
 import { expect, test } from "@playwright/test";
-import { aboutConfig } from "../../src/config/aboutConfig";
-import { albumsConfig } from "../../src/config/albumsConfig";
-import { animeConfig } from "../../src/config/animeConfig";
-import { compassConfig } from "../../src/config/compassConfig";
-import { devicesConfig } from "../../src/config/devicesConfig";
-import { friendsConfig } from "../../src/config/friendsConfig";
-import { momentsConfig } from "../../src/config/momentsConfig";
-import { projectsConfig } from "../../src/config/projectsConfig";
-import { skillsConfig } from "../../src/config/skillsConfig";
-import { timelineConfig } from "../../src/config/timelineConfig";
+import { aboutConfig } from "@kinex/theme/core-config/aboutConfig.ts";
+import { albumsConfig } from "@kinex/theme/core-config/albumsConfig.ts";
+import { animeConfig } from "@kinex/theme/core-config/animeConfig.ts";
+import { compassConfig } from "@kinex/theme/core-config/compassConfig.ts";
+import { devicesConfig } from "@kinex/theme/core-config/devicesConfig.ts";
+import { friendsConfig } from "@kinex/theme/core-config/friendsConfig.ts";
+import { momentsConfig } from "@kinex/theme/core-config/momentsConfig.ts";
+import { projectsConfig } from "@kinex/theme/core-config/projectsConfig.ts";
+import { skillsConfig } from "@kinex/theme/core-config/skillsConfig.ts";
+import { timelineConfig } from "@kinex/theme/core-config/timelineConfig.ts";
 
 /**
- * 功能开关 → 对应导航路由（与 `src/config/navBarConfig.ts` 的裁剪表同源）。
+ * 功能开关 → 对应导航路由（与 `themes/kinex/core-config/navBarConfig.ts` 的裁剪表同源）。
  * 关闭的功能页面会重定向 `/404/`，导航入口必须一并消失，因此这里按开关断言。
  */
 const featureRoutes: Array<[string, boolean, string]> = [

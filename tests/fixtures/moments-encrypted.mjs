@@ -2,7 +2,7 @@ import { appendFile, rm, writeFile } from "node:fs/promises";
 
 // Created only by this spec and removed afterwards; never ship demo content.
 const file = new URL(
-	"../../src/content/moments/zz-encrypted-probe.md",
+	"../../content/moments/zz-encrypted-probe.md",
 	import.meta.url,
 );
 let owned = false;

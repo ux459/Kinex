@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { getSourceMarkdownSyntaxSnapshot } from "../../src/utils/markdown-source-syntaxes.mjs";
+import { getSourceMarkdownSyntaxSnapshot } from "@kinex/theme/markdown-pipeline/markdown-source-syntaxes.mjs";
 
 test("detects Expressive Code from normalized fenced-code syntax", () => {
 	assert.deepEqual(

@@ -38,9 +38,9 @@ export const SUPPORTED_SCHEMA_VERSION = 1;
  * 保持这一映射意味着 `banner.src: "assets/images/..."` 等现存配置写法语义不变。
  */
 export const DEFAULT_MOUNTS = Object.freeze({
-	content: "src/content",
-	data: "src/data",
-	assets: "src/assets",
+	content: "content",
+	data: "data",
+	assets: "assets",
 	public: "public",
 });
 
@@ -50,7 +50,7 @@ export const DEFAULT_MOUNTS = Object.freeze({
  * 这些路径与内容仓可能拥有的目录共享同一个顶层段（如 `public/assets/`），
  * 若不豁免，会在每次同步时被误删并触发不必要的重新生成。
  *
- * 注意：`src/data/anime-snapshots/**` 刻意**不在**本表内——它是「基线 / last-known-good」
+ * 注意：`data/anime-snapshots/**` 刻意**不在**本表内——它是「基线 / last-known-good」
  * 而非纯生成物：内容仓可以提供快照文件（含纯静态 JSON 数据源），同步方向接受并物化，
  * 命中本表才会报错。导出/清理侧对快照的另行豁免见 export.mjs 与 clean.mjs 的独立清单；
  * 完整契约见 docs/content-separation/README.md 与 docs/remote-data-system.md。
@@ -58,7 +58,7 @@ export const DEFAULT_MOUNTS = Object.freeze({
 export const PROTECTED_PATHS = Object.freeze([
 	"public/assets/anime/covers/**",
 	"public/assets/moments/thumbnails/**",
-	"src/assets/fonts/.subset/**",
+	"assets/fonts/.subset/**",
 ]);
 
 const DISABLED_VALUES = new Set(["0", "false", "off", "no"]);
@@ -261,14 +261,18 @@ function resolveSource(manifest, envOrigins) {
 
 const RESERVED_MOUNT_SOURCE_ROOTS = new Set([".git", "node_modules"]);
 const RESERVED_MOUNT_TARGET_ROOTS = new Set([
+	".",
 	".git",
 	".astro",
 	".content-backup",
 	".content-src",
 	".export-backup",
+	"config",
 	"node_modules",
+	"packages",
 	"scripts",
 	"tests",
+	"themes",
 ]);
 
 function normalizeMountDirectory(value, label) {
@@ -308,9 +312,9 @@ function validateMountBoundaries(mounts) {
 		if (RESERVED_MOUNT_SOURCE_ROOTS.has(sourceRoot)) {
 			fail(`mounts.${source} cannot access reserved directory ${sourceRoot}/.`);
 		}
-		if (target.toLowerCase() === "src") {
+		if (target.toLowerCase() === "src" || target.toLowerCase() === ".") {
 			fail(
-				`mounts.${source} points to the entire src/, which is too broad. Please use a more specific target directory.`,
+				`mounts.${source} points to a repository source root (${target}/), which is too broad. Please use a more specific target directory.`,
 			);
 		}
 		if (RESERVED_MOUNT_TARGET_ROOTS.has(targetRoot)) {

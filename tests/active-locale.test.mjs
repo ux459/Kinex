@@ -3,11 +3,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { zh_CN } from "../src/i18n/languages/zh_CN.ts";
-import { LOCALE_NAMES, resolveLocaleName } from "../src/i18n/locale-aliases.ts";
-import { kinexActiveLocale } from "../src/integration/vite/active-locale.ts";
+import { zh_CN } from "@kinex/theme/core-i18n/languages/zh_CN.ts";
+import { LOCALE_NAMES, resolveLocaleName } from "@kinex/theme/core-i18n/locale-aliases.ts";
+import { kinexActiveLocale } from "../packages/astro-driver/integration/vite/active-locale.ts";
 
-const src = fileURLToPath(new URL("../src", import.meta.url));
+const themeRoot = fileURLToPath(new URL("../themes/kinex", import.meta.url));
 
 describe("resolveLocaleName", () => {
 	it("maps configured languages and regional aliases, ignoring case", () => {
@@ -29,7 +29,7 @@ describe("locale modules", () => {
 	// The build imports `./languages/<name>.ts` and its export `<name>`.
 	it("exist under the name the build imports them by", () => {
 		for (const name of LOCALE_NAMES) {
-			const file = join(src, "i18n", "languages", `${name}.ts`);
+			const file = join(themeRoot, "core-i18n", "languages", `${name}.ts`);
 			assert.ok(existsSync(file), `${name}.ts is missing`);
 			assert.match(
 				readFileSync(file, "utf8"),
@@ -40,8 +40,8 @@ describe("locale modules", () => {
 });
 
 describe("kinexActiveLocale", () => {
-	const plugin = kinexActiveLocale({ packageSrc: src }, "zh_cn");
-	const target = join(src, "i18n", "active-locale.ts");
+	const plugin = kinexActiveLocale({ themeRoot }, "zh_cn");
+	const target = join(themeRoot, "core-config", "active-locale.ts");
 
 	it("only applies to builds", () => {
 		assert.equal(plugin.apply, "build");
@@ -49,7 +49,7 @@ describe("kinexActiveLocale", () => {
 
 	it("replaces active-locale.ts with the configured language alone", () => {
 		const code = plugin.load(target);
-		assert.match(code, /import \{ zh_CN \} from "\.\/languages\/zh_CN\.ts";/);
+		assert.match(code, /import \{ zh_CN \} from "@kinex\/theme\/core-i18n\/languages\/zh_CN\.ts";/);
 		assert.match(code, /export function getActiveTranslation\(\)/);
 		assert.doesNotMatch(code, /languages\/en\.ts/);
 		// Windows ids use backslashes; Vite may append a query.
@@ -57,19 +57,19 @@ describe("kinexActiveLocale", () => {
 	});
 
 	it("leaves every other module alone", () => {
-		assert.equal(plugin.load(join(src, "i18n", "translation.ts")), null);
-		assert.equal(plugin.load(join(src, "i18n", "locales.ts")), null);
+		assert.equal(plugin.load(join(themeRoot, "core-i18n", "translation.ts")), null);
+		assert.equal(plugin.load(join(themeRoot, "core-i18n", "locales.ts")), null);
 	});
 
 	it("includes only missing English entries in a non-English build", () => {
 		const home = zh_CN.home;
 		try {
 			delete zh_CN.home;
-			const code = kinexActiveLocale({ packageSrc: src }, "zh_CN").load(
+			const code = kinexActiveLocale({ themeRoot }, "zh_CN").load(
 				target,
 			);
 			assert.match(code, /const fallback = \{"home":"Home"\}/);
-			assert.doesNotMatch(code, /languages\/en\.ts/);
+			assert.doesNotMatch(code, /core-i18n\/languages\/en\.ts/);
 		} finally {
 			zh_CN.home = home;
 		}
@@ -78,8 +78,8 @@ describe("kinexActiveLocale", () => {
 	it("falls back to English for an unknown language", () => {
 		for (const lang of ["fr", "constructor", "__proto__"]) {
 			assert.equal(resolveLocaleName(lang), "en");
-			const code = kinexActiveLocale({ packageSrc: src }, lang).load(target);
-			assert.match(code, /import \{ en \} from "\.\/languages\/en\.ts";/);
+			const code = kinexActiveLocale({ themeRoot }, lang).load(target);
+			assert.match(code, /import \{ en \} from "@kinex\/theme\/core-i18n\/languages\/en\.ts";/);
 		}
 	});
 });

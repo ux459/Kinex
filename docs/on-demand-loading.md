@@ -24,18 +24,18 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `src/config/commentConfig.ts` | 配置单一真源 + `resolveCommentOptions()` 校验 |
-| `src/types/commentConfig.ts` | 配置类型（字段带中文注释） |
-| `src/components/organisms/comment/CommentSection.astro` | 消费方：短路 + 动态导入 |
-| `src/components/organisms/comment/Twikoo.astro` | 特性组件：样式内嵌 + 运行时懒加载 |
-| `src/components/organisms/comment/Giscus.astro` | 第二个 Provider 参考实现：一次性脚本注入 + 主题事件同步 |
-| `src/components/organisms/comment/Waline.astro` | 第三个 Provider 参考实现：局部内联样式 + M3E token 适配 + 本地化加载/错误/无 JavaScript 提示 |
-| `src/utils/waline-runtime.ts` | Waline 自定义元素：JS/CSS 按需加载、超时重试、控件增强、Swup 实例销毁与异步竞态防护 |
-| `src/utils/emoji-tokens.ts` | 表情统一处理 API（纯函数）：表情包 → 键/图片/语义标签目录，按 Waline 实际渲染规则解析与回写 `:key:` 和 `<img class="wl-emoji">` |
-| `src/utils/emoji-input.ts` | 表情输入框：以 SDK 的 `<textarea>` 为隐藏模型，在其后渲染可编辑表面，把表情显示为图标 |
-| `src/utils/waline-emoji.ts` | Waline 表情接线：预取表情包 `info.json` 作为内联表情包交给 Waline，并导出输入框挂载函数；仅在启用表情时动态加载 |
-| `src/types/stylus.d.ts` | `stylus` 包最小类型声明（构建期编译样式用） |
-| `src/utils/script-loader.ts` | `loadScriptOnce(url, timeoutMs?)` 动态加载第三方 SDK 并去重；失败或超时后清理缓存以允许重试 |
+| `themes/kinex/core-config/commentConfig.ts` | 配置单一真源 + `resolveCommentOptions()` 校验 |
+| `themes/kinex/core-types/commentConfig.ts` | 配置类型（字段带中文注释） |
+| `themes/kinex/feature-comment/CommentSection.astro` | 消费方：短路 + 动态导入 |
+| `themes/kinex/feature-comment/Twikoo.astro` | 特性组件：样式内嵌 + 运行时懒加载 |
+| `themes/kinex/feature-comment/Giscus.astro` | 第二个 Provider 参考实现：一次性脚本注入 + 主题事件同步 |
+| `themes/kinex/feature-comment/Waline.astro` | 第三个 Provider 参考实现：局部内联样式 + M3E token 适配 + 本地化加载/错误/无 JavaScript 提示 |
+| `themes/kinex/feature-comment/waline-runtime.ts` | Waline 自定义元素：JS/CSS 按需加载、超时重试、控件增强、Swup 实例销毁与异步竞态防护 |
+| `themes/kinex/core-utils/emoji-tokens.ts` | 表情统一处理 API（纯函数）：表情包 → 键/图片/语义标签目录，按 Waline 实际渲染规则解析与回写 `:key:` 和 `<img class="wl-emoji">` |
+| `themes/kinex/core-utils/emoji-input.ts` | 表情输入框：以 SDK 的 `<textarea>` 为隐藏模型，在其后渲染可编辑表面，把表情显示为图标 |
+| `themes/kinex/feature-comment/waline-emoji.ts` | Waline 表情接线：预取表情包 `info.json` 作为内联表情包交给 Waline，并导出输入框挂载函数；仅在启用表情时动态加载 |
+| `themes/kinex/core-types/stylus.d.ts` | `stylus` 包最小类型声明（构建期编译样式用） |
+| `themes/kinex/core-utils/script-loader.ts` | `loadScriptOnce(url, timeoutMs?)` 动态加载第三方 SDK 并去重；失败或超时后清理缓存以允许重试 |
 
 Waline 的工具栏、RSS、位置与浏览器/系统图标由 `Icon.svelte` 在启用的评论组件内 SSR 输出到惰性模板，不增加图标网络请求。运行时保留 SDK 的节点与事件，通过局部 `MutationObserver` 为后续回复表单和切换状态补齐图标、状态层、上传按钮键盘入口与取消按钮；页面断开时同时销毁观察器。RSS 页脚保留 SDK 的本地化文字和订阅链接，两个入口始终可见并按空间换行。评论框照搬主题 Twikoo 编辑区的线条设计：编辑框在前、资料字段在后，都是 `--surface-container-low` 底色加 1px `outline-variant` 描边与 `--shape-corner-m` 圆角，资料字段前是 `--surface-container` 的固定标签段；聚焦时描边转为 `--primary` 并加 2px `--primary-container` 光环。操作行沿用 Twikoo 的 2.75rem 控件和内容：圆形图标按钮在前、按钮在后；Markdown 指南链接与纯字数统计隐藏，配置了字数上限时才保留计数与超限提示。按钮用 `--secondary-container` 色调（Twikoo 的 `--surface-container-high` 与暗色卡片同色，看不出按钮），提交用 `--primary`；手机上按钮单独占一整行并分摊宽度。reaction 数量和加载图标共享同一中心锚点。样式仍只在 Waline 启用时输出。
 
@@ -54,7 +54,7 @@ Waline 的工具栏、RSS、位置与浏览器/系统图标由 `Icon.svelte` 在
 配置默认关闭，字段留空由用户填写：
 
 ```ts
-// src/config/commentConfig.ts
+// themes/kinex/core-config/commentConfig.ts
 export const commentConfig: CommentConfig = {
 	enable: false,        // 默认关闭，零负担模板
 	provider: "none",
@@ -131,7 +131,7 @@ const twikooStyles = await new Promise<string>((resolve, reject) => {
 
 配套：
 
-- `stylus` 无类型声明，需要 `src/types/stylus.d.ts` 提供最小 `declare module`；
+- `stylus` 无类型声明，需要 `themes/kinex/core-types/stylus.d.ts` 提供最小 `declare module`；
 - **不要**用 `import.meta.env` 做开关：config 文件可能被 Node 上下文（如 `astro.config.mjs`）
   导入，那里 `import.meta.env` 为 `undefined`，会直接崩溃；开关一律走 config 字面量。
 
@@ -141,11 +141,11 @@ const twikooStyles = await new Promise<string>((resolve, reject) => {
 （持久侧栏里的音乐播放器、全站纹理）如果也内联，同一份 CSS 会在每个 HTML 里
 重复一遍——两者合计约 24 KB／页，而且换页时随 HTML 重新下载。
 
-这类样式走 `src/utils/shell-stylesheets.ts`：
+这类样式走 `themes/kinex/core-utils/shell-stylesheets.ts`：
 
 - 仍然不经过 Astro 的 CSS 管线（构建期 Stylus 编译，或 `?raw` 读取），所以不会
   被提升进共享 CSS；
-- 由端点 `src/pages/shell-styles/[sheet].css.ts` 输出成
+- 由端点 `themes/kinex/endpoint-shell-styles/sheet.css.ts` 输出成
   `/shell-styles/<name>.<内容哈希>.css`，全站一份，可长期缓存；
 - 组件用 `getShellStylesheetHref(name)` 取地址并输出 `<link rel="stylesheet">`；
 - 特性关闭时 `getShellStylesheets()` 不含该项：既不输出文件，也不输出 `<link>`，
@@ -190,9 +190,9 @@ const twikooStyles = await new Promise<string>((resolve, reject) => {
 
 | 内容 | 做法 | 不能破坏的约束 |
 | --- | --- | --- |
-| 界面文案（10 份词典，约 155 KB） | 构建期替换模块：`src/integration/vite/active-locale.ts` 在生产构建里把 `src/i18n/active-locale.ts` 换成只导入 `siteConfig.lang` 那一份的版本 | 客户端代码只能经 `i18n()` / `active-locale.ts` 取词典，不得直接导入 `locales.ts` 或多份 `languages/*.ts`（见 `src/i18n/AGENTS.md`） |
-| Mermaid（约 5 MB） | 构建期替换模块：`src/integration/vite/mermaid-vendor.ts` 把 `src/utils/mermaid-loader.ts` 换成按地址加载 Mermaid 自带浏览器构建的版本，不经 Vite 打包 | 运行时只有 `mermaid-loader.ts` 可以 `import("mermaid")`（类型导入除外）；`tests/mermaid-vendor.test.mjs` 会拦住（见 `docs/markdown-on-demand-loading.md`） |
-| 配色引擎（`src/utils/mc-utils.ts`，约 88 KB） | 运行时按需加载：默认配色由服务端写进 HTML，访客自选的配色从 `localStorage` 的 `mc-scheme-cache` 恢复，引擎只在需要重新计算或打开显示设置面板时由 `theme-utils.ts` 的 `loadSchemeEngine()` 下载 | 会进首屏的模块只能从 `src/utils/mc-types.ts` 取名称与类型，不得静态导入 `mc-utils.ts` |
+| 界面文案（10 份词典，约 155 KB） | 构建期替换模块：`packages/astro-driver/integration/vite/active-locale.ts` 在生产构建里把 `themes/kinex/core-i18n/active-locale.ts` 换成只导入 `siteConfig.lang` 那一份的版本 | 客户端代码只能经 `i18n()` / `active-locale.ts` 取词典，不得直接导入 `locales.ts` 或多份 `languages/*.ts`（见 `themes/kinex/core-i18n/AGENTS.md`） |
+| Mermaid（约 5 MB） | 构建期替换模块：`packages/astro-driver/integration/vite/mermaid-vendor.ts` 把 `themes/kinex/markdown-mermaid/mermaid-loader.ts` 换成按地址加载 Mermaid 自带浏览器构建的版本，不经 Vite 打包 | 运行时只有 `mermaid-loader.ts` 可以 `import("mermaid")`（类型导入除外）；`tests/mermaid-vendor.test.mjs` 会拦住（见 `docs/markdown-on-demand-loading.md`） |
+| 配色引擎（`themes/kinex/core-utils/mc-utils.ts`，约 88 KB） | 运行时按需加载：默认配色由服务端写进 HTML，访客自选的配色从 `localStorage` 的 `mc-scheme-cache` 恢复，引擎只在需要重新计算或打开显示设置面板时由 `theme-utils.ts` 的 `loadSchemeEngine()` 下载 | 会进首屏的模块只能从 `themes/kinex/core-utils/mc-types.ts` 取名称与类型，不得静态导入 `mc-utils.ts` |
 
 两条"构建期替换模块"的共同点：
 
@@ -241,9 +241,9 @@ pnpm.cmd build
 - **Waline 开启态夹具**：`tests/fixtures/content/waline/config/comment.yaml` 只开启 Waline
   并填入不会被访问的 `serverURL`，SDK、样式、表情包与 API 均由 spec mock。
   `CONTENT_DIR=tests/fixtures/content/waline pnpm content:sync` 把它编译进
-  `src/user/user-config.ts`，与内容仓配置覆盖走同一路径；之后运行
+  `config/user-config.ts`，与内容仓配置覆盖走同一路径；之后运行
   `tests/site/comments.spec.ts`、`tests/site/waline.spec.ts` 与 `tests/site/a11y.spec.ts`，
-  结束后用 `git restore src/user/user-config.ts` 还原覆盖层并删除 `content.lock.json`
+  结束后用 `git restore config/user-config.ts` 还原覆盖层并删除 `content.lock.json`
   （`content:clean` 会连同挂载目录里未跟踪的内容一起清理，不适合这里）。
 - **Twikoo 开启态夹具**：`tests/fixtures/content/twikoo/config/comment.yaml` 的 `envId` 与
   `scriptUrl` 对应 `tests/site/comments.spec.ts` 中的 mock，用法与还原方式同上，开启后运行
@@ -258,7 +258,7 @@ const commentsUiEnabled = resolveCommentOptions(commentConfig) !== null;
 test("...", async ({ page }) => {
 	test.skip(
 		!commentsUiEnabled,
-		"评论默认关闭，请在 src/config/commentConfig.ts 开启后运行 UI 测试",
+		"评论默认关闭，请在 themes/kinex/core-config/commentConfig.ts 开启后运行 UI 测试",
 	);
 	// ...
 });

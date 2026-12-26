@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { renderMotionCss } from "../src/motion.ts";
+import { renderMotionCss } from "../motion.ts";
 
 test("动效令牌渲染为 CSS 变量", () => {
 	const css = renderMotionCss({ enabled: true, durationMs: 240, easing: "linear", intensity: 0.6 });

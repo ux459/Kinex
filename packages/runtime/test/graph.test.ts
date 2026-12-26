@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { definePlugin, type PluginDefinition, type PluginManifest } from "../../sdk/src/index.ts";
-import { resolveGraph } from "../src/graph.ts";
+import { definePlugin, type PluginDefinition, type PluginManifest } from "../../sdk/index.ts";
+import { resolveGraph } from "../graph.ts";
 
 function plugin(
 	id: string,

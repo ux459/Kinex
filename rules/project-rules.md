@@ -53,7 +53,7 @@ content/（Markdown 正文，仅 pages 引用）
 2. **token 对齐**：颜色用 `--primary` / `--surface-container-*` / `--shape-corner-*`，字体用 `--m3e-type-*`，动效用 `--m3e-duration-*` + `--m3e-easing-*`；
 3. **交互反馈**：hover/focus/pressed 叠色统一用 `.m3-state-layer`，不自造 `:hover { background: ... }`；
 4. **演示页 + 测试**：补 `*Demo.svelte`（演示页不入库）+ `tests/atoms/*.spec.ts`，并加入 a11y 扫描清单（Tier C 组件不做测试）；※ 当前 atoms 级测试体系已移除（2026-08，测试页/spec 删除、组件保留），落地组件时按 `docs/m3e-standard.md` §9 约定重建；
-5. **清单登记 + 文档标注**：在 `src/components/atoms/manifest.json` 登记 `{name,file,category,tier,source,landed,note}`，并在 `docs/m3e-standard.md` §4 清单标注「移植 / 原创」来源；
+5. **清单登记 + 文档标注**：在 `themes/kinex/core-components/atoms-manifest.json` 登记 `{name,file,category,tier,source,landed,note}`，并在 `docs/m3e-standard.md` §4 清单标注「移植 / 原创」来源；
 6. **官方对齐**：移植官方 M3/Compose/Material Web 时，行为/视觉对齐官方 token（参考 `research/material-web/tokens/versions/v0_192`）；
 7. **形状契约**：按钮/卡片/输入框/浮层圆角遵循 `docs/m3e-standard.md` §3.2 形状契约表。
 
@@ -64,7 +64,7 @@ content/（Markdown 正文，仅 pages 引用）
 ## 5. 提交约定
 
 - **提交信息风格**：`fix(scope):` / `feat(scope):` / `test(scope):` / `docs(scope):` / `refactor(scope):`，body 用**英语**，不带专项字母（如 E/F）。
-- **绝不提交演示页**：`src/components/atoms/*Demo.svelte`、`src/pages/atoms-*-test.astro`、`BlogDemo/DisplayDemo` 仅本地验证用。
+- **绝不提交演示页**：`themes/kinex/*Demo.svelte`、`themes/kinex/atoms-*-test.astro`、`BlogDemo/DisplayDemo` 仅本地验证用。
 - **提交命令**：`git add -u`（只暂存已跟踪文件）+ 显式 `git add <新原子文件>`，绝不 `git add -A`（会把演示页/临时文件带进去）。
 - **提交前确认**：提交前先向用户确认，不擅自提交。
 - 提交信息用英语；含引号等特殊字符时写临时文件 `git commit -F`（见 `rules/pitfalls.md` §6.1）。
@@ -144,24 +144,24 @@ npx.cmd playwright test      # site 级全量测试
 
 ## 12. npm 包模式（kinex integration）同步义务
 
-Kinex 以两种形态运行：**源码模式**（本仓库 checkout，`astro.config.mjs` 只有 `integrations: [kinex()]` 一行，integration 的 in-repo 检测把 config/data/content 指回 `src/` 自身）与 **npm 包模式**（发布为 `kinex`，同一个 integration 在用户项目里重建配置并注入路由）。两种形态共用唯一的配置驱动 `src/integration/index.ts`——**改主题源码时务必检查该文件与 `src/config/integrationsConfig.ts` 是否也要跟上**。
+Kinex 以两种形态运行：**源码模式**（本仓库 checkout，`astro.config.mjs` 只有 `integrations: [kinex()]` 一行，integration 的 in-repo 检测把 config/data/content 指回 `src/` 自身）与 **npm 包模式**（发布为 `kinex`，同一个 integration 在用户项目里重建配置并注入路由）。两种形态共用唯一的配置驱动 `packages/astro-driver/integration/index.ts`——**改主题源码时务必检查该文件与 `themes/kinex/core-config/integrationsConfig.ts` 是否也要跟上**。
 
 **必读**：`docs/npm-package-mode.md`、`docs/packaging-contract.md`。
 
 同步检查清单（改动哪项就查哪项）：
 
-1. **新增接线一律进 `src/integration/index.ts`，新增选项值进 `src/config/integrationsConfig.ts`**（`astro.config.mjs` 不再承载任何配置）：
+1. **新增接线一律进 `packages/astro-driver/integration/index.ts`，新增选项值进 `themes/kinex/core-config/integrationsConfig.ts`**（`astro.config.mjs` 不再承载任何配置）：
    - 新增 `vite.resolve.alias` → 同步进 `createAliases()`；
    - 新增 integrations → 同步进 `createBundledIntegrations()`；
    - 新增 vite 插件 → 同步进 `updateConfig` 的 `vite.plugins` 数组（按 `paths.isThemeRepo` 判断是否两种模式都需要）；
    - svelte `compilerOptions`（cssHash / warningFilter 等）→ 同步；
-   - `markdown.processor` 来自 `src/utils/markdown-processor.mjs`，两种模式共用，改插件顺序/集合会自动生效。
-2. **路径别名单一来源**：`@/`、`@components/` 等别名只写在 `src/integration/aliases.ts#THEME_ALIASES`，`createAliases`、Vite overlay、Node-side esbuild 镜像和 dev 预打包排除都从它派生；新增/改名只改这一处。
+   - `markdown.processor` 来自 `themes/kinex/core-utils/markdown-processor.mjs`，两种模式共用，改插件顺序/集合会自动生效。
+2. **路径别名单一来源**：`@/`、`@components/` 等别名只写在 `packages/astro-driver/integration/aliases.ts#THEME_ALIASES`，`createAliases`、Vite overlay、Node-side esbuild 镜像和 dev 预打包排除都从它派生；新增/改名只改这一处。
 3. **禁用 `process.cwd()` 读主题自有文件**：包模式下 cwd 是用户项目根，读不到 `src/`。主题自有文件用 bundler 内联（`import.meta.glob(..., { query: "?raw" })`、`?url`）或基于 `import.meta.url`/`findPackageRoot()` 定位；只有「读取用户项目内容」的代码才允许 `process.cwd()`。
-4. **新增组件/config/layout 要遵守 overlay 规则**（`src/integration/vite/overlay.ts`）：`src/components/**`、`src/layouts/**`、`src/config/*`、`src/data/*` 允许用户同路径覆写；`index.*` barrel 不可覆写。
-5. **新增 Markdown 语法要登记 manifest**：`src/plugins/markdown/manifest.json` 的 `syntaxes` 与 `stylesheetPacks` 都要加；packs 引用的样式必须是 `src/styles/**/*.css`（`markdown-assets.ts` 只 glob `*.css`，`.styl` 会让构建抛错）。
-6. **示例文章里的仓库路径**：`@[code-tree](/src/config)`、`@include: src/content/...` 等源码态路径，在包模式要由 `kinex` 仓库的 `prepare-templates.mjs` rewrite 成 `kinex/...`；新增此类示例时在 `kinex` 仓库同步加 rewrite。
+4. **新增组件/config/layout 要遵守 overlay 规则**（`packages/astro-driver/integration/vite/overlay.ts`）：`themes/kinex/**`、`themes/kinex/core-layout/**`、`themes/kinex/core-config/*`、`data/*` 允许用户同路径覆写；`index.*` barrel 不可覆写。
+5. **新增 Markdown 语法要登记 manifest**：`themes/kinex/core-markdown/manifest.json` 的 `syntaxes` 与 `stylesheetPacks` 都要加；packs 引用的样式必须是 `themes/kinex/core-styles/**/*.css`（`markdown-assets.ts` 只 glob `*.css`，`.styl` 会让构建抛错）。
+6. **示例文章里的仓库路径**：`@[code-tree](/src/config)`、`@include: content/...` 等源码态路径，在包模式要由 `kinex` 仓库的 `prepare-templates.mjs` rewrite 成 `kinex/...`；新增此类示例时在 `kinex` 仓库同步加 rewrite。
 7. **新增依赖**：主题运行时依赖必须进 `package.json` dependencies（发布会内联进 tarball），不能只装 devDependencies。
-8. **新增 `src/` 顶层目录自动进包**：`kinex` 仓库的 `scripts/config.mjs#PACKAGE_SRC_EXCLUDES` 现在是排除集（排除 `content`、`integration`），其余顶层目录一律自动复制，新增目录无需改动（先例：上游 `7ca4118` 引入 `src/user/user-config.ts`，当年还是白名单 `PACKAGE_SRC_DIRS` 漏加，导致包模式 `astro:config:setup` 解析失败；改为排除集后该问题不再可能）。仅当新增目录属于 `content/`（用户内容，走模板）或 `integration/`（主题接线，kinex 会重建）时才需额外处理。
+8. **新增 `src/` 顶层目录自动进包**：`kinex` 仓库的 `scripts/config.mjs#PACKAGE_SRC_EXCLUDES` 现在是排除集（排除 `content`、`integration`），其余顶层目录一律自动复制，新增目录无需改动（先例：上游 `7ca4118` 引入 `config/user-config.ts`，当年还是白名单 `PACKAGE_SRC_DIRS` 漏加，导致包模式 `astro:config:setup` 解析失败；改为排除集后该问题不再可能）。仅当新增目录属于 `content/`（用户内容，走模板）或 `integration/`（主题接线，kinex 会重建）时才需额外处理。
 
 > 参考先例：上游 `feb8803` 给 `astro.config.mjs` 加了 `@kinex/iconify-offline*` 两个 alias 并改写 `Icon.svelte` 的 import，导致包模式一度解析失败；修复是镜像 alias 到 `createAliases()`（`createRequire` 定位包内 dist）。

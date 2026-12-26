@@ -9,22 +9,29 @@
 		"ignoreUnknown": false,
 		"includes": [
 			"**",
-			"!**/src/**/*.css",
 			"!**/*.md",
-			"!**/src/public/**/*",
-			"!**/src/generated/**/*",
-			"!**/src/user/user-config.ts",
+			"!**/themes/kinex/**/*.css",
+			"!**/public/**/*",
+			"!**/assets/**/*",
+			"!**/config/user-config.ts",
 			"!**/dist/**/*",
 			"!**/node_modules/**/*",
 			"!**/.content-src/**/*",
-			"!**/content.lock.json"
+			"!**/content.lock.json",
+			"!**/.astro/**/*"
 		]
 	},
 	"formatter": {
 		"enabled": true,
 		"indentStyle": "tab"
 	},
-	"assist": { "actions": { "source": { "organizeImports": "on" } } },
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	},
 	"linter": {
 		"enabled": true,
 		"rules": {
@@ -50,7 +57,11 @@
 	},
 	"overrides": [
 		{
-			"includes": ["**/*.svelte", "**/*.astro", "**/*.vue"],
+			"includes": [
+				"**/*.svelte",
+				"**/*.astro",
+				"**/*.vue"
+			],
 			"linter": {
 				"rules": {
 					"style": {

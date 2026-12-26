@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 import {
 	collectMetingSongText,
 	metingTextSource,
-} from "../src/integration/meting-text.ts";
+} from "../packages/astro-driver/integration/meting-text.ts";
 
 const songs = [
 	{ name: "夜曲", artist: "周杰伦" },

@@ -1,0 +1,29 @@
+---
+import ProtectedPost from "./ProtectedPost.svelte";
+import { encryptProtectedContent } from "../core-utils/password-protection.ts";
+import type { ProtectedPayload } from "@kinex/theme/core-types/protectedContent.ts";
+
+interface Props {
+	password: string;
+	scope: string;
+	hint?: string;
+}
+
+const { password, scope, hint = "" } = Astro.props;
+
+const rawHtml = await Astro.slots.render("default");
+
+const payload: ProtectedPayload = await encryptProtectedContent(
+	rawHtml,
+	password,
+	scope,
+	"text/html",
+);
+---
+
+<ProtectedPost
+	payload={payload}
+	scope={scope}
+	hint={hint}
+	client:only="svelte"
+/>

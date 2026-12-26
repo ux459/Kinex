@@ -8,7 +8,7 @@ import {
 	findEmoji,
 	parseEmojiText,
 	serializeEmojiText,
-} from "../../src/utils/emoji-tokens.ts";
+} from "@kinex/theme/core-utils/emoji-tokens.ts";
 
 const weibo = {
 	name: "Weibo",

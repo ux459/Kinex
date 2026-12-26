@@ -4,10 +4,13 @@
 	"type": "module",
 	"license": "MIT",
 	"exports": {
-		".": "./src/index.ts"
+		".": "./index.ts",
+		"./integration": "./integration/index.ts"
 	},
 	"dependencies": {
-		"@kinex/build": "workspace:*"
+		"@kinex/build": "workspace:*",
+		"@kinex/sdk": "workspace:*",
+		"@kinex/theme": "workspace:*"
 	},
 	"peerDependencies": {
 		"astro": ">=7.4.2"

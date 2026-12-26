@@ -1,0 +1,15 @@
+import { KINEX_VERSION, definePlugin, type PluginDefinition } from "../../../packages/sdk/index.ts";
+
+const plugin: PluginDefinition = definePlugin({
+	manifest: {
+		id: "feature-encryption",
+		version: "0.1.0",
+		scope: "tenant",
+		isolation: "in-process",
+		kinex: KINEX_VERSION,
+		provides: ["feature:encryption"],
+		requires: ["core-config@0.1.0", "core-i18n@0.1.0", "core-styles@0.1.0", "core-types@0.1.0", "core-utils@0.1.0", "feature-albums@0.1.0", "feature-article@0.1.0", "markdown-pipeline@0.1.0", "ui-atom-button@0.1.0", "ui-atom-icon-button@0.1.0", "ui-atom-text-field@0.1.0", "ui-molecule-moment-card@0.1.0"],
+	},
+});
+
+export default plugin;

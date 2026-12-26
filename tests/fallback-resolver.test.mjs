@@ -6,7 +6,7 @@ import test, { after } from "node:test";
 import {
 	isGenuineResolution,
 	kinexFallbackResolver,
-} from "../src/integration/vite/fallback-resolver.ts";
+} from "../packages/astro-driver/integration/vite/fallback-resolver.ts";
 
 // A throwaway "theme package" whose own node_modules holds the dependency the
 // user's project cannot see (pnpm strict layout).

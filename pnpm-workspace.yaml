@@ -26,7 +26,7 @@ overrides:
 packages:
   - "."
   - "packages/*"
-  - "plugins/*"
+  - "themes/kinex"
 
 # pnpm 11 rejects any package published within this window, which blocks a
 # freshly-released patch or major from being picked up. Stated explicitly here

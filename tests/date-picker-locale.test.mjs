@@ -54,11 +54,11 @@ test("DatePicker and DateRangePicker labels match the Gregorian Latin-numbered g
 
 	try {
 		const DatePicker = await loadServerComponent(
-			"src/components/atoms/input/DatePicker.svelte",
+			"themes/kinex/ui-atom-date-picker/DatePicker.svelte",
 			tempDir,
 		);
 		const DateRangePicker = await loadServerComponent(
-			"src/components/atoms/input/DateRangePicker.svelte",
+			"themes/kinex/ui-atom-date-range-picker/DateRangePicker.svelte",
 			tempDir,
 		);
 		const date = new Date(2026, 0, 1);

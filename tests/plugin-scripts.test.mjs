@@ -21,9 +21,9 @@ import {
 	resolveInjectedRoutes,
 	runPlugins,
 	toLoadedPlugin,
-} from "../src/integration/plugins.ts";
-import { resolvePaths } from "../src/integration/resolve/paths.ts";
-import { remarkFeatureProbes } from "../src/plugins/remark-feature-probes.mjs";
+} from "../packages/astro-driver/integration/plugins.ts";
+import { resolvePaths } from "../packages/astro-driver/integration/resolve/paths.ts";
+import { remarkFeatureProbes } from "@kinex/theme/markdown-feature-probes/remark-feature-probes.mjs";
 import {
 	assertMarkdownExtensionsVisible,
 	extendMarkdownPlugins,
@@ -31,13 +31,13 @@ import {
 	publishMarkdownExtensions,
 	readMarkdownExtensions,
 	remarkPluginScriptsDigest,
-} from "../src/utils/markdown-extensions.mjs";
+} from "@kinex/theme/core-markdown/markdown-extensions.mjs";
 import {
 	createSiteMarkdownProcessor,
 	siteMarkdownProcessor,
 	siteRehypePlugins,
 	siteRemarkPlugins,
-} from "../src/utils/markdown-processor.mjs";
+} from "@kinex/theme/markdown-pipeline/markdown-processor.mjs";
 
 const scratch = [];
 after(() => {
@@ -57,7 +57,7 @@ function project() {
 	scratch.push(themeRoot, siteRoot);
 	write(join(themeRoot, "package.json"), '{"name":"kinex"}');
 	write(
-		join(themeRoot, "src/config/siteConfig.ts"),
+		join(themeRoot, "themes/kinex/core-config/siteConfig.ts"),
 		'export const siteConfig = { title: "theme default" };\n',
 	);
 	const paths = resolvePaths(
@@ -646,8 +646,8 @@ test("where the theme injects no routes, add still works and the rest only warns
 		{ pattern: "/reading", entrypoint: "/site/reading.astro" },
 	]);
 	assert.deepEqual(logger.lines.warn, [
-		'[plugins] "p": routes.remove("/anime") is ignored: the theme\'s pages are files under src/pages/ here; edit them directly',
-		'[plugins] "q": routes.replace("/devices") is ignored: the theme\'s pages are files under src/pages/ here; edit them directly',
+		'[plugins] "p": routes.remove("/anime") is ignored: the theme\'s pages are files under themes/kinex/ here; edit them directly',
+		'[plugins] "q": routes.replace("/devices") is ignored: the theme\'s pages are files under themes/kinex/ here; edit them directly',
 	]);
 });
 
@@ -1021,8 +1021,8 @@ test("scripts are bundled like config modules: TypeScript, helpers, theme aliase
 	write(
 		join(dir, "10-typed.ts"),
 		[
-			'import type { KinexPlugin } from "@/types/plugin";',
-			'import { siteConfig } from "@/config/siteConfig";',
+			'import type { KinexPlugin } from "@kinex/theme/core-types/plugin.ts";',
+			'import { siteConfig } from "@kinex/theme/core-config/siteConfig.ts";',
 			'import { suffix } from "./lib/suffix.ts";',
 			"const label: string = `${siteConfig.title}${suffix}`;",
 			"export default {",
@@ -1060,7 +1060,7 @@ test("a script reads the project's own config, not the theme default", async () 
 	);
 	write(
 		join(fixture.paths.scriptsDir, "title.ts"),
-		'import { siteConfig } from "@/config/siteConfig";\n' +
+		'import { siteConfig } from "@kinex/theme/core-config/siteConfig.ts";\n' +
 			"export default (api) => api.fonts.keep(siteConfig.title);\n",
 	);
 	const result = await run(await loadPluginScripts(fixture.paths), {
@@ -1181,7 +1181,7 @@ test("the fallback is for scripts only: a config module resolves as before", asy
 		'import { origin } from "theme-only-dep";\nexport const siteConfig = { title: origin };\n',
 	);
 	const { loadConfigModule } = await import(
-		"../src/integration/resolve/load-config.ts"
+		"../packages/astro-driver/integration/resolve/load-config.ts"
 	);
 	await assert.rejects(
 		loadConfigModule(fixture.paths, "siteConfig"),

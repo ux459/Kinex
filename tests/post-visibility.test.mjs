@@ -7,7 +7,7 @@ import {
 	isListedPost,
 	navigationForPost,
 	selectListedPosts,
-} from "../src/utils/post-visibility.ts";
+} from "@kinex/theme/core-utils/post-visibility.ts";
 
 /** 已按站内顺序（新 → 旧）排列的文章：a 最新，c 最旧 */
 const posts = [

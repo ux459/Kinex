@@ -51,10 +51,10 @@ function createFixture() {
 	const content = join(base, "content");
 
 	// 代码仓：主题自带的 demo 内容、主题自有资产与构建期生成物。
-	write(repo, "src/content/posts/legacy-demo.md", "# legacy");
-	write(repo, "src/content/spec/about.md", "# about");
-	write(repo, "src/data/projects.ts", "export const projectsData = [];");
-	write(repo, "src/assets/fonts/Theme-Font.ttf", "font");
+	write(repo, "content/posts/legacy-demo.md", "# legacy");
+	write(repo, "content/spec/about.md", "# about");
+	write(repo, "data/projects.ts", "export const projectsData = [];");
+	write(repo, "assets/fonts/Theme-Font.ttf", "font");
 	write(repo, "public/favicon/icon.svg", "<svg />");
 	write(repo, "public/assets/banner/desktop/legacy.webp", "old-banner");
 	write(repo, "public/assets/moments/thumbnails/demo-192.webp", "generated");
@@ -122,7 +122,7 @@ describe("content sync", () => {
 			assert.equal(stdout, "");
 			assert.ok(!exists(fixture, "content.lock.json"));
 			// 主题自带内容必须原封不动。
-			assert.ok(exists(fixture, "src/content/posts/legacy-demo.md"));
+			assert.ok(exists(fixture, "content/posts/legacy-demo.md"));
 		} finally {
 			rmSync(fixture.base, { recursive: true, force: true });
 		}
@@ -135,7 +135,7 @@ describe("content sync", () => {
 				env: { KINEX_CONTENT_SYNC: "0" },
 			});
 			assert.equal(stdout, "");
-			assert.ok(exists(fixture, "src/content/posts/legacy-demo.md"));
+			assert.ok(exists(fixture, "content/posts/legacy-demo.md"));
 		} finally {
 			rmSync(fixture.base, { recursive: true, force: true });
 		}
@@ -145,16 +145,16 @@ describe("content sync", () => {
 		const fixture = createFixture();
 		try {
 			runSync(fixture);
-			assert.equal(read(fixture, "src/content/posts/hello.md"), "# hello");
+			assert.equal(read(fixture, "content/posts/hello.md"), "# hello");
 			assert.equal(
-				read(fixture, "src/content/moments/2026-01-01-note.md"),
+				read(fixture, "content/moments/2026-01-01-note.md"),
 				"# note",
 			);
 			assert.equal(
-				read(fixture, "src/data/projects.ts"),
+				read(fixture, "data/projects.ts"),
 				"export const projectsData = [1];",
 			);
-			assert.equal(read(fixture, "src/assets/images/avatar.webp"), "avatar");
+			assert.equal(read(fixture, "assets/images/avatar.webp"), "avatar");
 			assert.equal(read(fixture, "public/images/moments/photo.webp"), "photo");
 		} finally {
 			rmSync(fixture.base, { recursive: true, force: true });
@@ -167,11 +167,11 @@ describe("content sync", () => {
 			runSync(fixture);
 
 			// 内容仓提供了 posts/，因此旧的 demo 文章被清理。
-			assert.ok(!exists(fixture, "src/content/posts/legacy-demo.md"));
+			assert.ok(!exists(fixture, "content/posts/legacy-demo.md"));
 			// 内容仓没有 spec/，该目录不属于它，必须保留。
-			assert.ok(exists(fixture, "src/content/spec/about.md"));
+			assert.ok(exists(fixture, "content/spec/about.md"));
 			// 主题自有字体与 favicon 同理保留。
-			assert.ok(exists(fixture, "src/assets/fonts/Theme-Font.ttf"));
+			assert.ok(exists(fixture, "assets/fonts/Theme-Font.ttf"));
 			assert.ok(exists(fixture, "public/favicon/icon.svg"));
 			// 内容仓提供了 public/assets/banner/，旧横幅被清理。
 			assert.ok(!exists(fixture, "public/assets/banner/desktop/legacy.webp"));
@@ -203,7 +203,7 @@ describe("content sync", () => {
 		try {
 			runSync(fixture);
 			const first = readLock(fixture);
-			assert.ok(first.mounts["src/content"].copied > 0);
+			assert.ok(first.mounts["content"].copied > 0);
 
 			runSync(fixture);
 			const second = readLock(fixture);
@@ -220,8 +220,8 @@ describe("content sync", () => {
 		const fixture = createFixture();
 		try {
 			runSync(fixture, { args: ["--dry-run"] });
-			assert.ok(!exists(fixture, "src/content/posts/hello.md"));
-			assert.ok(exists(fixture, "src/content/posts/legacy-demo.md"));
+			assert.ok(!exists(fixture, "content/posts/hello.md"));
+			assert.ok(exists(fixture, "content/posts/legacy-demo.md"));
 			assert.ok(!exists(fixture, "content.lock.json"));
 		} finally {
 			rmSync(fixture.base, { recursive: true, force: true });
@@ -232,8 +232,8 @@ describe("content sync", () => {
 		const fixture = createFixture();
 		try {
 			runSync(fixture, { args: ["--no-prune"] });
-			assert.ok(exists(fixture, "src/content/posts/legacy-demo.md"));
-			assert.ok(exists(fixture, "src/content/posts/hello.md"));
+			assert.ok(exists(fixture, "content/posts/legacy-demo.md"));
+			assert.ok(exists(fixture, "content/posts/hello.md"));
 		} finally {
 			rmSync(fixture.base, { recursive: true, force: true });
 		}
@@ -272,7 +272,7 @@ describe("content sync", () => {
 			// 快照路径刻意不在 PROTECTED_PATHS 内：同步方向允许内容仓提供（基线 / 纯静态数据源），
 			// 导出侧永不回写； anime:sync 成功抓取后才会覆盖 <provider>.json。
 			assert.equal(
-				read(fixture, "src/data/anime-snapshots/bilibili.json"),
+				read(fixture, "data/anime-snapshots/bilibili.json"),
 				snapshot,
 			);
 		} finally {
@@ -286,7 +286,7 @@ describe("content sync", () => {
 			write(
 				fixture.repo,
 				"kinex.content.json",
-				JSON.stringify({ schemaVersion: 1, keep: ["src/data/projects.ts"] }),
+				JSON.stringify({ schemaVersion: 1, keep: ["data/projects.ts"] }),
 			);
 			const { stderr } = runSync(fixture, { expectFailure: true });
 			assert.match(stderr, /keep/);
@@ -314,10 +314,10 @@ describe("content sync", () => {
 		const fixture = createFixture();
 		try {
 			for (const mounts of [
-				{ "../outside": "src/content" },
+				{ "../outside": "content" },
 				{ "content/../data": "custom/data" },
 				{ extra: "scripts/content" },
-				{ extra: "src/content/posts" },
+				{ extra: "content/posts" },
 				{ "content/posts": "public/duplicate" },
 				{
 					content: false,
@@ -417,7 +417,7 @@ describe("content sync", () => {
 			const workingCopy = join(fixture.repo, ".content-src");
 			assert.equal(git(workingCopy, ["remote", "get-url", "origin"]), second);
 			assert.equal(
-				read(fixture, "src/content/posts/from-second.md"),
+				read(fixture, "content/posts/from-second.md"),
 				"# second",
 			);
 		} finally {
@@ -431,7 +431,7 @@ describe("content sync", () => {
 		try {
 			write(
 				tracked.repo,
-				"src/config/FooterConfig.html",
+				"config/FooterConfig.html",
 				"<!-- theme footer -->",
 			);
 			initRepo(tracked.repo);
@@ -439,13 +439,13 @@ describe("content sync", () => {
 			write(tracked.content, "config/footer.html", "<p>external</p>");
 			runSync(tracked);
 			assert.equal(
-				read(tracked, "src/config/FooterConfig.html"),
+				read(tracked, "config/FooterConfig.html"),
 				"<p>external</p>",
 			);
 			rmSync(join(tracked.content, "config/footer.html"));
 			runSync(tracked);
 			assert.equal(
-				read(tracked, "src/config/FooterConfig.html"),
+				read(tracked, "config/FooterConfig.html"),
 				"<!-- theme footer -->",
 			);
 
@@ -453,7 +453,7 @@ describe("content sync", () => {
 			runSync(ejected);
 			rmSync(join(ejected.content, "config/footer.html"));
 			runSync(ejected);
-			assert.ok(!exists(ejected, "src/config/FooterConfig.html"));
+			assert.ok(!exists(ejected, "config/FooterConfig.html"));
 		} finally {
 			rmSync(tracked.base, { recursive: true, force: true });
 			rmSync(ejected.base, { recursive: true, force: true });
@@ -470,12 +470,12 @@ describe("content sync", () => {
 			assert.equal(lock.source.commit, null);
 			assert.equal(lock.prune, true);
 			assert.deepEqual(Object.keys(lock.mounts).sort(), [
+				"assets",
+				"content",
+				"data",
 				"public",
-				"src/assets",
-				"src/content",
-				"src/data",
 			]);
-			assert.equal(lock.mounts["src/content"].files, 2);
+			assert.equal(lock.mounts["content"].files, 2);
 		} finally {
 			rmSync(fixture.base, { recursive: true, force: true });
 		}

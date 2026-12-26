@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { scanDirectAstroBuilds } from "../src/guard.ts";
+import { scanDirectAstroBuilds } from "../guard.ts";
 
 function withPackage(scripts: Record<string, string>): string {
 	const dir = mkdtempSync(path.join(os.tmpdir(), "kinex-guard-"));
@@ -31,7 +31,7 @@ test("astro dev / preview / kinex build 不算违规", () => {
 	const dir = withPackage({
 		dev: "astro dev",
 		preview: "astro preview",
-		build: "node packages/cli/src/bin.ts build",
+		build: "node packages/cli/bin.ts build",
 	});
 	try {
 		assert.deepEqual(scanDirectAstroBuilds(dir), []);

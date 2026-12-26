@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { indexPagefindDirectory } from "../src/integration/pagefind.ts";
+import { indexPagefindDirectory } from "../packages/astro-driver/integration/pagefind.ts";
 
 for (const { name, url, options, expected } of [
 	{

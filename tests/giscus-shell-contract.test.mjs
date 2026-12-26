@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import stylus from "stylus";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const GISCUS_COMPONENT = "src/components/organisms/comment/Giscus.astro";
+const GISCUS_COMPONENT = "themes/kinex/feature-comment/Giscus.astro";
 
 async function compiledGiscusShellCss() {
 	const source = await readFile(join(ROOT, GISCUS_COMPONENT), "utf8");

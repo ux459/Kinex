@@ -6,7 +6,7 @@ import {
 	generateLlmsTxt,
 	toAbsoluteUrl,
 	truncateDescription,
-} from "../../src/utils/llms-utils.ts";
+} from "@kinex/theme/core-config/llms-utils.ts";
 
 test("cleanMarkdownForLLM preserves code blocks while resolving llm tags and removing noise", () => {
 	const raw = `

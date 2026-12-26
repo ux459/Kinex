@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 // Created only by this spec and removed afterwards; never ship test/demo routes.
 const directory = new URL(
-	"../../src/pages/pagination-regression/",
+	"../../themes/kinex/pagination-regression/",
 	import.meta.url,
 );
 let owned = false;
@@ -21,7 +21,7 @@ export async function createPaginationPages() {
 	]) {
 		const source = [
 			"---",
-			'import MainGridLayout from "@layouts/MainGridLayout.astro";',
+			'import MainGridLayout from "@kinex/theme/core-layout/MainGridLayout.astro";',
 			'import Section from "@components/organisms/' +
 				(anime ? "Anime" : "Friend") +
 				'Section.svelte";',

@@ -1,6 +1,6 @@
 # 全站字体使用与配置指南
 
-Kinex 提供了一套全自动、类型安全且高性能的自托管字体系统。修改字体**无需改动任何 CSS、布局或组件**，只需要编辑单一配置文件：`src/config/fontConfig.ts`。本地 TTF/OTF 可以作为构建期子集化输入，但生产站点只允许交付优化后的 WOFF2。
+Kinex 提供了一套全自动、类型安全且高性能的自托管字体系统。修改字体**无需改动任何 CSS、布局或组件**，只需要编辑单一配置文件：`themes/kinex/core-config/fontConfig.ts`。本地 TTF/OTF 可以作为构建期子集化输入，但生产站点只允许交付优化后的 WOFF2。
 
 ---
 
@@ -39,7 +39,7 @@ Kinex 提供了一套全自动、类型安全且高性能的自托管字体系�
 
 ## 二、常见使用场景与示例
 
-打开配置文件：`src/config/fontConfig.ts`。
+打开配置文件：`themes/kinex/core-config/fontConfig.ts`。
 
 ### 场景 1：完全使用系统默认字体（零打包，最省流量）
 
@@ -73,7 +73,7 @@ export const fontConfig: FontConfig = {
 
 ### 场景 2：更换中文字体（使用本地 .woff2 文件）
 
-1. 准备你的中文字体 `.woff2` 格式文件（例如 `MiSans-Normal.woff2`），放入 `src/assets/fonts/` 目录；
+1. 准备你的中文字体 `.woff2` 格式文件（例如 `MiSans-Normal.woff2`），放入 `assets/fonts/` 目录；
 2. 在 `fontFamilies` 中找到 `role: "cjk"` 的配置项进行替换：
 
 ```ts
@@ -84,7 +84,7 @@ export const fontConfig: FontConfig = {
     source: "local",
     variants: [
         {
-            file: "src/assets/fonts/MiSans-Normal.woff2",
+            file: "assets/fonts/MiSans-Normal.woff2",
             weight: 400,
             style: "normal",
         },
@@ -99,7 +99,7 @@ export const fontConfig: FontConfig = {
 
 ### 场景 3：更换正文英文字体（使用本地 .woff2 文件）
 
-1. 将西文字体（例如 `Inter-Regular.woff2`、`Inter-Bold.woff2`）放入 `src/assets/fonts/`；
+1. 将西文字体（例如 `Inter-Regular.woff2`、`Inter-Bold.woff2`）放入 `assets/fonts/`；
 2. 修改 `role: "body"` 的配置：
 
 ```ts
@@ -110,12 +110,12 @@ export const fontConfig: FontConfig = {
     source: "local",
     variants: [
         {
-            file: "src/assets/fonts/Inter-Regular.woff2",
+            file: "assets/fonts/Inter-Regular.woff2",
             weight: 400,
             style: "normal",
         },
         {
-            file: "src/assets/fonts/Inter-Bold.woff2",
+            file: "assets/fonts/Inter-Bold.woff2",
             weight: 700,
             style: "normal",
         },
@@ -159,7 +159,7 @@ Fontsource 提供了大量开源西文字体，无需手动下载 `.woff2` 文�
 
 如果你想使用 Fira Code 或其他等宽字体：
 
-1. 安装字体包（或将 `.woff2` 放入 `src/assets/fonts/`）：
+1. 安装字体包（或将 `.woff2` 放入 `assets/fonts/`）：
    ```powershell
    pnpm.cmd add @fontsource/fira-code
    ```
@@ -184,7 +184,7 @@ Fontsource 提供了大量开源西文字体，无需手动下载 `.woff2` 文�
 
 如果 `mono` 字体不含汉字（多数西文等宽字体都是如此），可以额外声明 `mono-cjk`：
 
-1. 把 CJK 等宽字体放入 `src/assets/fonts/`（或使用 Fontsource 包）；
+1. 把 CJK 等宽字体放入 `assets/fonts/`（或使用 Fontsource 包）；
 2. 在 `fontFamilies` 中新增一条：
 
 ```ts
@@ -194,7 +194,7 @@ Fontsource 提供了大量开源西文字体，无需手动下载 `.woff2` 文�
     role: "mono-cjk",
     source: "local",
     variants: [
-        { file: "src/assets/fonts/MonoCjk.woff2", weight: 400, style: "normal" },
+        { file: "assets/fonts/MonoCjk.woff2", weight: 400, style: "normal" },
     ],
     fallback: ["system-ui", "sans-serif"],
     display: "swap",
@@ -259,10 +259,10 @@ pnpm.cmd fonts:check
 
 ### 2. 涵盖所有音乐模式的文字采集
 文字采集器（`scripts/fonts/text-collector.mjs`）能自动识别 `musicConfig.provider`：
-- **`local` 本地模式**：自动扫描 `src/data/music.ts` 中所有的曲目名与艺术家；
+- **`local` 本地模式**：自动扫描 `data/music.ts` 中所有的曲目名与艺术家；
 - **`custom` 自定义列表**：扫描 `musicConfig.tracks` 中的所有曲目文字；
 - **`meting` / `mixed` 云端歌单与混合模式**：自动请求 Meting 远端歌单接口，将远端歌单中的所有歌曲标题、歌手与专辑文字一并纳入子集提取池中，**彻底杜绝远端歌单歌名缺字**！
-  `pnpm build` 走的是集成内的同一套采集（`src/integration/fonts.ts`）：接口请求失败或返回空歌单时，会退回上一次成功取到的歌单文字（`src/assets/fonts/.subset/meting-text.cache`，同一歌单才复用：按 `server`、`type`、`id`、`api` 判定，改 `preload` 不会作废这份记录），没有这份记录时才只用本地文字。单独执行的 `pnpm fonts:subset` 没有这层兜底。
+  `pnpm build` 走的是集成内的同一套采集（`packages/astro-driver/integration/fonts.ts`）：接口请求失败或返回空歌单时，会退回上一次成功取到的歌单文字（`assets/fonts/.subset/meting-text.cache`，同一歌单才复用：按 `server`、`type`、`id`、`api` 判定，改 `preload` 不会作废这份记录），没有这份记录时才只用本地文字。单独执行的 `pnpm fonts:subset` 没有这层兜底。
   双仓部署示例在构建前恢复最近的歌单缓存，构建成功后单独保存，不跟随图片缓存键。npm 包模式的对应文件是 `.kinex/fonts/meting-text.cache`。
 
 ### 3. 单独执行子集化命令
@@ -290,6 +290,6 @@ pnpm.cmd fonts:subset
    - 很多国内制作的艺术中文字体**完全没有绘制日文平假名与片假名**。
    - 如果你的博客包含日文歌曲或番剧页面，请务必确认字体包含 Hiragana (U+3040-U+309F) 与 Katakana (U+30A0-U+30FF) 字形。
 3. **本地字体可以使用 `.ttf` 或 `.otf` 吗？**
-   - 可以作为 `subsetting.enable: true` 时的构建输入，但必须放在 `src/assets/fonts/`，并由生产构建转换为 `.subset.woff2`。如果关闭子集化，建议直接提供优化后的 `.woff2`；无论配置如何，生产 `dist/` 都不允许包含或引用原始 `.ttf` / `.otf`。
+   - 可以作为 `subsetting.enable: true` 时的构建输入，但必须放在 `assets/fonts/`，并由生产构建转换为 `.subset.woff2`。如果关闭子集化，建议直接提供优化后的 `.woff2`；无论配置如何，生产 `dist/` 都不允许包含或引用原始 `.ttf` / `.otf`。
 4. **修改后页面字体没有刷新？**
    - 运行 `pnpm.cmd build` 重新编译，或在开发模式下刷新浏览器缓存（Ctrl + F5）。

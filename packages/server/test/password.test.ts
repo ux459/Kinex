@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import test from "node:test";
-import { hashPassword, verifyPassword } from "../src/password.ts";
-import { verifyWebhookSignature } from "../src/index.ts";
+import { hashPassword, verifyPassword } from "../password.ts";
+import { verifyWebhookSignature } from "../index.ts";
 
 test("scrypt 哈希可验证且不可逆", () => {
 	const stored = hashPassword("correct horse");

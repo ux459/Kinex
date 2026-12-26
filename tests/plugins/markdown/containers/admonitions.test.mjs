@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { rewriteAdmonitionContainers } from "../../../../src/plugins/markdown/remark-admonitions.mjs";
-import { siteMarkdownProcessor } from "../../../../src/utils/markdown-processor.mjs";
+import { rewriteAdmonitionContainers } from "@kinex/theme/markdown-admonitions/remark-admonitions.mjs";
+import { siteMarkdownProcessor } from "@kinex/theme/markdown-pipeline/markdown-processor.mjs";
 
 const renderer = await siteMarkdownProcessor.createRenderer({});
 

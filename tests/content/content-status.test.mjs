@@ -54,7 +54,7 @@ function createFixture({ gitSource = true } = {}) {
 	const base = mkdtempSync(join(tmpdir(), "kinex-content-status-"));
 	const repo = join(base, "repo");
 	const content = join(base, "content");
-	write(repo, "src/user/user-config.ts", EMPTY_MODULE);
+	write(repo, "config/user-config.ts", EMPTY_MODULE);
 	write(content, "content/posts/hello.md", "# hello\n");
 	write(content, "content/posts/cover.webp", "image");
 	write(content, "content/moments/note.mdx", "# moment\n");
@@ -135,7 +135,7 @@ describe("content status", () => {
 		try {
 			write(
 				fixture.repo,
-				"src/user/user-config.ts",
+				"config/user-config.ts",
 				"// custom comments\nexport const userConfigOverrides = {};\nexport const userConfigSources = [ ];\n",
 			);
 			const result = runScript(STATUS_SCRIPT, fixture.repo, [], {
@@ -214,7 +214,7 @@ describe("content status", () => {
 	it("物化目标的多余文件受实际 prune 策略约束", () => {
 		const fixture = createFixture();
 		try {
-			write(fixture.repo, "src/content/posts/retained.md", "# retained\n");
+			write(fixture.repo, "content/posts/retained.md", "# retained\n");
 			let sync = runScript(SYNC_SCRIPT, fixture.repo, ["--no-prune"], {
 				CONTENT_DIR: fixture.content,
 			});
@@ -232,7 +232,7 @@ describe("content status", () => {
 				CONTENT_DIR: fixture.content,
 			});
 			assert.equal(sync.status, 0, sync.output);
-			write(fixture.repo, "src/content/posts/extra.md", "# extra\n");
+			write(fixture.repo, "content/posts/extra.md", "# extra\n");
 			result = statusPath(fixture);
 			assert.equal(result.status, 1);
 			assert.match(result.stdout, /posts\/extra\.md/);
@@ -299,13 +299,13 @@ describe("content status", () => {
 						module: "ESNext",
 						moduleResolution: "Bundler",
 						baseUrl: ".",
-						paths: { "@/*": ["src/*"] },
+						paths: { "@kinex/theme/*": ["themes/kinex/*"] },
 					},
 				}),
 			);
 			write(
 				fixture.repo,
-				"src/types/config.ts",
+				"themes/kinex/core-types/config.ts",
 				"export interface SiteConfig { title: string }\n",
 			);
 			result = statusPath(fixture);
@@ -327,7 +327,7 @@ describe("content status", () => {
 			assert.match(result.stdout, /Content provenance lock .*Invalid/i);
 
 			syncPath(fixture);
-			rmSync(join(fixture.repo, "src/user/user-config.ts"));
+			rmSync(join(fixture.repo, "config/user-config.ts"));
 			result = statusPath(fixture);
 			assert.equal(result.status, 1);
 			assert.match(result.stdout, /Missing \(project config modules will fail to import\)/i);

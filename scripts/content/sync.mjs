@@ -3,7 +3,7 @@
  *
  * 设计要点见 `docs/content-separation/README.md`：
  * - `local` 模式下本脚本是空操作，主题自带内容的行为不受任何影响；
- * - 采用「物化」而非让 Astro 直读内容仓，是因为 `import.meta.glob` 的静态基准是 `src/`，
+ * - 采用「物化」而非让 Astro 直读内容仓，是因为 `import.meta.glob` 的静态基准是仓库根目录，
  *   且 `astro.config.mjs` 会在 Vite 插件链生效前同步 import 配置；
  * - 裁剪按「顶层段」限定，只清理内容仓确实拥有的那部分目录，
  *   避免误删主题自有资产（如 `public/favicon/`）与构建期生成物。
@@ -49,7 +49,7 @@ const SKIPPED_DIRECTORIES = new Set([".git", "node_modules"]);
 /**
  * 内容仓根目录下允许存在、但不走挂载表的目录名（不产生告警）。
  *
- * `config/` 不是普通拷贝：它会被编译成 `src/user/user-config.ts`，见 config-overlay.mjs。
+ * `config/` 不是普通拷贝：它会被编译成 `config/user-config.ts`，见 config-overlay.mjs。
  */
 const NON_CONTENT_DIRECTORIES = new Set([
 	".git",
@@ -451,7 +451,7 @@ function runSync() {
 		totalRemoved += stats.removed;
 	}
 
-	// 配置覆盖必须在挂载之后：类型校验会读到内容仓刚物化过来的 src/data/*.ts。
+	// 配置覆盖必须在挂载之后：类型校验会读到内容仓刚物化过来的 data/*.ts。
 	const config = syncUserConfig({
 		root: ROOT,
 		sourceRoot,

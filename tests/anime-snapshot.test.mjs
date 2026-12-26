@@ -61,10 +61,10 @@ function commit(
 	root,
 	{ jsonContent = EMPTY_SNAPSHOT, itemCount = 0, keepLastValid = true } = {},
 ) {
-	const targetFile = join(root, "src/data/anime-snapshots/bilibili.json");
+	const targetFile = join(root, "data/anime-snapshots/bilibili.json");
 	const tempFile = join(
 		root,
-		"src/data/anime-snapshots/.temp-bilibili-test.json",
+		"data/anime-snapshots/.temp-bilibili-test.json",
 	);
 	return commitSnapshot({
 		targetFile,
@@ -81,7 +81,7 @@ describe("anime snapshot commitSnapshot", () => {
 		try {
 			const targetFile = writeSnapshot(
 				root,
-				"src/data/anime-snapshots/bilibili.json",
+				"data/anime-snapshots/bilibili.json",
 				NON_EMPTY_SNAPSHOT,
 			);
 
@@ -101,7 +101,7 @@ describe("anime snapshot commitSnapshot", () => {
 
 			assert.equal(outcome, "written");
 			assert.equal(
-				readSnapshot(root, "src/data/anime-snapshots/bilibili.json"),
+				readSnapshot(root, "data/anime-snapshots/bilibili.json"),
 				EMPTY_SNAPSHOT,
 			);
 		} finally {
@@ -114,7 +114,7 @@ describe("anime snapshot commitSnapshot", () => {
 		try {
 			writeSnapshot(
 				root,
-				"src/data/anime-snapshots/bilibili.json",
+				"data/anime-snapshots/bilibili.json",
 				NON_EMPTY_SNAPSHOT,
 			);
 
@@ -122,7 +122,7 @@ describe("anime snapshot commitSnapshot", () => {
 
 			assert.equal(outcome, "written");
 			assert.equal(
-				readSnapshot(root, "src/data/anime-snapshots/bilibili.json"),
+				readSnapshot(root, "data/anime-snapshots/bilibili.json"),
 				EMPTY_SNAPSHOT,
 			);
 		} finally {
@@ -133,13 +133,13 @@ describe("anime snapshot commitSnapshot", () => {
 	it("空结果 + 旧档损坏 → 旧档不构成有效快照，允许覆盖", () => {
 		const root = tempDir();
 		try {
-			writeSnapshot(root, "src/data/anime-snapshots/bilibili.json", "{oops");
+			writeSnapshot(root, "data/anime-snapshots/bilibili.json", "{oops");
 
 			const outcome = commit(root, { itemCount: 0, keepLastValid: true });
 
 			assert.equal(outcome, "written");
 			assert.equal(
-				readSnapshot(root, "src/data/anime-snapshots/bilibili.json"),
+				readSnapshot(root, "data/anime-snapshots/bilibili.json"),
 				EMPTY_SNAPSHOT,
 			);
 		} finally {
@@ -152,7 +152,7 @@ describe("anime snapshot commitSnapshot", () => {
 		try {
 			writeSnapshot(
 				root,
-				"src/data/anime-snapshots/bilibili.json",
+				"data/anime-snapshots/bilibili.json",
 				EMPTY_SNAPSHOT,
 			);
 
@@ -164,7 +164,7 @@ describe("anime snapshot commitSnapshot", () => {
 
 			assert.equal(outcome, "written");
 			assert.equal(
-				readSnapshot(root, "src/data/anime-snapshots/bilibili.json"),
+				readSnapshot(root, "data/anime-snapshots/bilibili.json"),
 				NON_EMPTY_SNAPSHOT,
 			);
 		} finally {
@@ -177,7 +177,7 @@ describe("anime snapshot commitSnapshot", () => {
 		try {
 			writeSnapshot(
 				root,
-				"src/data/anime-snapshots/bilibili.json",
+				"data/anime-snapshots/bilibili.json",
 				NON_EMPTY_SNAPSHOT,
 			);
 
@@ -185,7 +185,7 @@ describe("anime snapshot commitSnapshot", () => {
 
 			assert.equal(
 				existsSync(
-					join(root, "src/data/anime-snapshots/.temp-bilibili-test.json"),
+					join(root, "data/anime-snapshots/.temp-bilibili-test.json"),
 				),
 				false,
 			);
@@ -310,13 +310,13 @@ describe("anime snapshot isSnapshotStale", () => {
 describe("anime sync --if-stale CLI", () => {
 	it("快照新鲜时跳过同步（不触达 provider）", (t) => {
 		const projectRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-		if (!existsSync(join(projectRoot, "src/user/user-config.ts"))) {
+		if (!existsSync(join(projectRoot, "config/user-config.ts"))) {
 			t.skip(
-				"src/user/user-config.ts 尚未生成（先运行 astro check / content:sync）",
+				"config/user-config.ts 尚未生成（先运行 astro check / content:sync）",
 			);
 			return;
 		}
-		const snapshotDir = join(projectRoot, "src/data/anime-snapshots");
+		const snapshotDir = join(projectRoot, "data/anime-snapshots");
 		const file = join(snapshotDir, "bilibili.json");
 		const backup = existsSync(file) ? readFileSync(file) : null;
 		try {

@@ -10,12 +10,13 @@ import {
 	findPackageRoot,
 	normalisePath,
 	resolvePaths,
-} from "../src/integration/resolve/paths.ts";
+} from "../packages/astro-driver/integration/resolve/paths.ts";
 
-// Two throwaway trees: the theme checkout (has `src/`) and a user's site.
+// Two throwaway trees: the theme checkout (has `themes/kinex`) and a user's site.
 const themeRoot = mkdtempSync(join(tmpdir(), "kinex-theme-"));
 const siteRoot = mkdtempSync(join(tmpdir(), "kinex-site-"));
-mkdirSync(join(themeRoot, "src", "integration"), { recursive: true });
+mkdirSync(join(themeRoot, "themes", "kinex", "core-utils"), { recursive: true });
+writeFileSync(join(themeRoot, "themes", "kinex", "theme.json"), '{}\n');
 writeFileSync(join(themeRoot, "package.json"), '{ "name": "kinex" }\n');
 writeFileSync(join(siteRoot, "package.json"), '{ "name": "my-blog" }\n');
 
@@ -37,16 +38,16 @@ test("detects the theme's own repository checkout", () => {
 	const paths = resolvePaths(
 		{},
 		rootUrl(themeRoot),
-		url(join(themeRoot, "src", "integration", "index.ts")),
+		url(join(themeRoot, "themes", "kinex", "core-utils", "index.ts")),
 	);
 	assert.equal(paths.isThemeRepo, true);
 	// The "user" directories point back at the repository's own layout.
-	assert.equal(paths.configDir, join(themeRoot, "src", "config"));
-	// Data modules sit *beside* `src/config/` in the repository, not under it.
+	assert.equal(paths.configDir, join(themeRoot, "config"));
+	// Data modules sit *beside* `themes/kinex/core-config/` in the repository, not under it.
 	// Reading the package-mode shape here silently pointed the font pipeline at
 	// a directory that does not exist.
-	assert.equal(paths.dataDir, join(themeRoot, "src", "data"));
-	assert.equal(paths.contentDir, join(themeRoot, "src", "content"));
+	assert.equal(paths.dataDir, join(themeRoot, "data"));
+	assert.equal(paths.contentDir, join(themeRoot, "content"));
 });
 
 test("detects an installed npm package", () => {
@@ -56,10 +57,10 @@ test("detects an installed npm package", () => {
 		url(join(installedRoot, "index.js")),
 	);
 	assert.equal(paths.isThemeRepo, false);
-	assert.equal(paths.configDir, join(siteRoot, "kinex", "config"));
+	assert.equal(paths.configDir, join(siteRoot, "config"));
 	// …where a scaffolded project nests them under the config directory.
-	assert.equal(paths.dataDir, join(siteRoot, "kinex", "config", "data"));
-	assert.equal(paths.contentDir, join(siteRoot, "kinex", "content"));
+	assert.equal(paths.dataDir, join(siteRoot, "data"));
+	assert.equal(paths.contentDir, join(siteRoot, "content"));
 });
 
 test("treats a linked install as a dependency, not as the repository", () => {
@@ -71,13 +72,13 @@ test("treats a linked install as a dependency, not as the repository", () => {
 	const paths = resolvePaths(
 		{},
 		rootUrl(siteRoot),
-		url(join(themeRoot, "src", "integration", "index.ts")),
+		url(join(themeRoot, "themes", "kinex", "core-utils", "index.ts")),
 	);
 	assert.equal(paths.isThemeRepo, false);
 	// …and it still gets the package-mode directory defaults, which is what
 	// makes "scaffold your config" and "inject the theme's routes" correct.
-	assert.equal(paths.configDir, join(siteRoot, "kinex", "config"));
-	assert.equal(paths.contentDir, join(siteRoot, "kinex", "content"));
+	assert.equal(paths.configDir, join(siteRoot, "config"));
+	assert.equal(paths.contentDir, join(siteRoot, "content"));
 });
 
 test("explicit paths options win in every mode", () => {
@@ -93,7 +94,7 @@ test("explicit paths options win in every mode", () => {
 		[
 			"theme repo",
 			themeRoot,
-			join(themeRoot, "src", "integration", "index.ts"),
+			join(themeRoot, "themes", "kinex", "core-utils", "index.ts"),
 		],
 		["installed", siteRoot, join(installedRoot, "index.js")],
 	]) {
@@ -111,20 +112,15 @@ test("a bare `root` option relocates config, data and content together", () => {
 		url(join(installedRoot, "index.js")),
 	);
 	assert.equal(paths.configDir, join(siteRoot, "blog", "config"));
-	assert.equal(paths.dataDir, join(siteRoot, "blog", "config", "data"));
+	assert.equal(paths.dataDir, join(siteRoot, "blog", "data"));
 	assert.equal(paths.contentDir, join(siteRoot, "blog", "content"));
 });
 
-test("packageSrc falls back to the package root when there is no src/", () => {
+test("findPackageRoot falls back to the package root for a flat package", () => {
 	const flat = mkdtempSync(join(tmpdir(), "kinex-flat-"));
 	writeFileSync(join(flat, "package.json"), "{}\n");
 	try {
-		const paths = resolvePaths(
-			{},
-			rootUrl(siteRoot),
-			url(join(flat, "index.js")),
-		);
-		assert.equal(paths.packageSrc, flat);
+		assert.equal(findPackageRoot(url(join(flat, "index.js"))), flat);
 	} finally {
 		rmSync(flat, { recursive: true, force: true });
 	}
@@ -194,7 +190,7 @@ test("normalises relative override keys with Windows case-insensitive semantics"
 });
 
 // ── The gate that used to misfire for a linked install ──────────────────────
-import { prebundleCandidates } from "../src/integration/index.ts";
+import { prebundleCandidates } from "../packages/astro-driver/integration/index.ts";
 
 // `@iconify/svelte` stands where `astro-icon` did before the theme generated
 // its own icon collection.
@@ -204,7 +200,7 @@ test("pre-bundles the theme's own dependencies inside its repository", () => {
 	const paths = resolvePaths(
 		{},
 		rootUrl(themeRoot),
-		url(join(themeRoot, "src", "integration", "index.ts")),
+		url(join(themeRoot, "themes", "kinex", "core-utils", "index.ts")),
 	);
 	assert.deepEqual(prebundleCandidates(paths, SPECIFIERS), SPECIFIERS);
 });
@@ -215,7 +211,7 @@ test("leaves the pre-bundle hint out of anything but the dev server", () => {
 	const paths = resolvePaths(
 		{},
 		rootUrl(themeRoot),
-		url(join(themeRoot, "src", "integration", "index.ts")),
+		url(join(themeRoot, "themes", "kinex", "core-utils", "index.ts")),
 	);
 	assert.deepEqual(prebundleCandidates(paths, SPECIFIERS, "dev"), SPECIFIERS);
 	assert.deepEqual(prebundleCandidates(paths, SPECIFIERS, "build"), []);
@@ -238,16 +234,16 @@ test("skips the pre-bundle hint for a linked install too", () => {
 	const paths = resolvePaths(
 		{},
 		rootUrl(siteRoot),
-		url(join(themeRoot, "src", "integration", "index.ts")),
+		url(join(themeRoot, "themes", "kinex", "core-utils", "index.ts")),
 	);
 	assert.deepEqual(prebundleCandidates(paths, SPECIFIERS), []);
 });
 
 // ── The exclusion that keeps the overlay out of the dep pre-bundle ──────────
-import { prebundleExclude } from "../src/integration/index.ts";
-import { THEME_ALIASES } from "../src/integration/aliases.ts";
+import { prebundleExclude } from "../packages/astro-driver/integration/index.ts";
+import { THEME_ALIASES } from "../packages/astro-driver/integration/aliases.ts";
 
-test("excludes the theme aliases from the package-mode pre-bundle", () => {
+test("no legacy aliases remain to exclude from the package-mode pre-bundle", () => {
 	// Vite's dep scanner resolves aliases without running plugins, so a
 	// pre-bundled `@/config/siteConfig` skips `kinex:overlay` and every
 	// hydration reads the package defaults (`lang: "en"`) instead of the
@@ -257,28 +253,20 @@ test("excludes the theme aliases from the package-mode pre-bundle", () => {
 		rootUrl(siteRoot),
 		url(join(installedRoot, "index.js")),
 	);
-	assert.deepEqual(prebundleExclude(paths), [
-		"@components",
-		"@utils",
-		"@layouts",
-		"@i18n",
-		"@constants",
-		"@assets",
-		"@",
-	]);
+	assert.deepEqual(prebundleExclude(paths), []);
 });
 
 test("leaves the theme repository's own aliases pre-bundlable", () => {
 	const paths = resolvePaths(
 		{},
 		rootUrl(themeRoot),
-		url(join(themeRoot, "src", "integration", "index.ts")),
+		url(join(themeRoot, "themes", "kinex", "core-utils", "index.ts")),
 	);
 	assert.deepEqual(prebundleExclude(paths), []);
 });
 
 test("alias sub-directories carry no trailing slash", () => {
-	// The alias table appends its own separator; `src/components//` builds, but
+	// The alias table appends its own separator; `themes/kinex//` builds, but
 	// misses Astro's compile-metadata cache and fails the CSS virtual module.
 	for (const [prefix, sub] of THEME_ALIASES) {
 		assert.ok(!sub.endsWith("/"), prefix);

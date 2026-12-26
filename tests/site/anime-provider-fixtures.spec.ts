@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { normalizeAnimeItem } from "../../src/utils/anime/normalize.ts";
+import { normalizeAnimeItem } from "@kinex/theme/core-utils/normalize.ts";
 
 test.describe("Anime Provider Fixtures 归一化校验", () => {
 	test("Bangumi 数据脱敏 fixture 归一化", () => {

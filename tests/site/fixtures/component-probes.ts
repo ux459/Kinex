@@ -1,10 +1,10 @@
 import { mount, tick } from "svelte";
-import Icon from "../../../src/components/atoms/display/Icon.svelte";
-import AnimeCard from "../../../src/components/molecules/AnimeCard.svelte";
-import CalendarView from "../../../src/components/molecules/CalendarView.svelte";
-import ListPagination from "../../../src/components/molecules/ListPagination.svelte";
-import { siteConfig } from "../../../src/config/siteConfig.ts";
-import type { AnimeItem } from "../../../src/data/anime.ts";
+import Icon from "@kinex/theme/ui-atom-icon/Icon.svelte";
+import AnimeCard from "@kinex/theme/ui-molecule-anime-card/AnimeCard.svelte";
+import CalendarView from "@kinex/theme/ui-molecule-calendar-view/CalendarView.svelte";
+import ListPagination from "@kinex/theme/ui-molecule-list-pagination/ListPagination.svelte";
+import { siteConfig } from "@kinex/theme/core-config/siteConfig.ts";
+import type { AnimeItem } from "../../../data/anime.ts";
 
 export function mountIconProbe(target: HTMLElement, dataIcon?: string) {
 	const props = {

@@ -45,7 +45,7 @@ Kinex 遵循 **「内容先行、布局稳定、平滑渐显、按需水合、�
       import: "default",
   });
   ```
-- **区分源文件与派生文件**：可编辑原图放在 `src/assets/` 或有稳定公开 URL 需求的 `public/images/`；可重复生成的缩略图统一放在 `public/assets/<domain>/`，忽略生成文件并保留 `.gitkeep`。禁止把临时图片写到仓库根目录或原图目录。
+- **区分源文件与派生文件**：可编辑原图放在 `assets/` 或有稳定公开 URL 需求的 `public/images/`；可重复生成的缩略图统一放在 `public/assets/<domain>/`，忽略生成文件并保留 `.gitkeep`。禁止把临时图片写到仓库根目录或原图目录。
 - **禁止持久化 Astro 内部 URL**：`/_image/`、`/@fs/` 和绝对磁盘路径只属于开发期图片服务，不得进入配置、内容或测试快照。
 - **原图与列表图分工**：列表、网格和缩略图条使用响应式派生图，查看器和下载入口保留原图。完整流程见 `docs/asset-pipeline.md`。
 
@@ -60,9 +60,9 @@ Kinex 遵循 **「内容先行、布局稳定、平滑渐显、按需水合、�
 
 ### 2.5 滚动条槽位与布局宽度稳定准则（切页不横移）
 
-- **槽位常驻预留**：`html` 必须保持 `scrollbar-gutter: stable`（`src/styles/main.css` 的 base 层）。文档级容器 `#main-layout` 是 `w-full` 的绝对定位元素，宽度等于初始包含块宽度；经典滚动条出现/消失会让整页横移一个滚动条宽度（Windows Chrome 15px）。Banner 模式因文档恒高于视口而滚动条常驻，纯色背景模式下短页没有滚动条，`#page-height-extend` 又会在切页两端临时开关滚动条，因此槽位预留是纯色模式切页不横移的前提。
+- **槽位常驻预留**：`html` 必须保持 `scrollbar-gutter: stable`（`themes/kinex/core-styles/main.css` 的 base 层）。文档级容器 `#main-layout` 是 `w-full` 的绝对定位元素，宽度等于初始包含块宽度；经典滚动条出现/消失会让整页横移一个滚动条宽度（Windows Chrome 15px）。Banner 模式因文档恒高于视口而滚动条常驻，纯色背景模式下短页没有滚动条，`#page-height-extend` 又会在切页两端临时开关滚动条，因此槽位预留是纯色模式切页不横移的前提。
 - **语义是「有内容可滚动才显示滚动条」**：Banner 模式与所有长页因此与今天逐像素一致；短页不显示滚动条，只留 15px 空槽位。不用 `overflow-y: scroll`（滚动条常显）是因为短页会多出无意义的一条滚动条——实测其轨道色与页面底色差 (2,11,3)，而空槽位本就显示页面底色，顶栏右上角 15×64px 的差异也只有这一量级（暗色实测 Δ≤0.5）。旧版 Safari（< 18.2）忽略该声明，退回原行为；macOS 默认覆盖式滚动条本来就不影响布局宽度。
-- **滚动锁必须实测再补偿**：任何以 `overflow: hidden` 锁定页面滚动的代码（如代码树全屏、Mermaid 全屏）必须走 `src/utils/scroll-lock.ts`，不得内联直接改 `body.style.overflow`。该工具用 `body` 的 border box 宽度锁定前后各测一次，只在布局真的变宽时补等量 `padding-inline-end`；槽位预留生效时滚动条消失但布局不变，补了反而会把顶部栏压窄 15px。补偿只覆盖 `body` 内容盒内的常规流元素（顶部栏等），`#main-layout` 由槽位预留兜底。
+- **滚动锁必须实测再补偿**：任何以 `overflow: hidden` 锁定页面滚动的代码（如代码树全屏、Mermaid 全屏）必须走 `themes/kinex/core-utils/scroll-lock.ts`，不得内联直接改 `body.style.overflow`。该工具用 `body` 的 border box 宽度锁定前后各测一次，只在布局真的变宽时补等量 `padding-inline-end`；槽位预留生效时滚动条消失但布局不变，补了反而会把顶部栏压窄 15px。补偿只覆盖 `body` 内容盒内的常规流元素（顶部栏等），`#main-layout` 由槽位预留兜底。
 - **回归锁定**：`tests/site/layout-stability.spec.ts` 覆盖槽位预留、长短页布局宽度一致、长/短页双向 Swup 导航、壁纸模式切换、页面滚动锁与无槽位时的补偿；该 spec 刻意关闭 Playwright 默认的 `--hide-scrollbars`，否则滚动条宽度恒为 0，契约不可观测。
 
 ### 2.6 构建管线与资源预算准则（包体瘦身与离线自律）
@@ -77,16 +77,16 @@ Kinex 遵循 **「内容先行、布局稳定、平滑渐显、按需水合、�
   完全不需要该行为时（例如只用本地曲目），把它设为 `false` 即可换回零网络构建。
 - **零额外负担落地**：第三方 widget（如评论、播放器）必须通过动态加载或条件构建插件接入。
 - **大型第三方库不重复打包**：Mermaid 使用它自带的浏览器构建，生产构建时原样复制到资源目录，
-  不经 Vite 打包压缩（`src/integration/vite/mermaid-vendor.ts`，说明见
+  不经 Vite 打包压缩（`packages/astro-driver/integration/vite/mermaid-vendor.ts`，说明见
   `docs/markdown-on-demand-loading.md`）。新增同量级的库时优先考虑同样的做法。
 - **首屏脚本只带当前站点用得到的部分**：
-  - 界面文案：生产构建只打包 `siteConfig.lang` 对应的那一份词典（`src/integration/vite/active-locale.ts`
-    在构建时替换 `src/i18n/active-locale.ts`）；`astro dev` 与非 Vite 环境仍可使用全部 10 份。
-    新增语言的步骤见 `src/i18n/AGENTS.md`。
-  - 配色引擎（`src/utils/mc-utils.ts`，约 88 KB）：不进首屏。站点默认配色由服务端写进 HTML；
+  - 界面文案：生产构建只打包 `siteConfig.lang` 对应的那一份词典（`packages/astro-driver/integration/vite/active-locale.ts`
+    在构建时替换 `themes/kinex/core-i18n/active-locale.ts`）；`astro dev` 与非 Vite 环境仍可使用全部 10 份。
+    新增语言的步骤见 `themes/kinex/core-i18n/AGENTS.md`。
+  - 配色引擎（`themes/kinex/core-utils/mc-utils.ts`，约 88 KB）：不进首屏。站点默认配色由服务端写进 HTML；
     访客自选的配色算好后存入 `localStorage` 的 `mc-scheme-cache`，下次由 `<head>` 里的内联脚本直接恢复；
     引擎只在第一次需要计算、或打开显示设置面板时才下载。会进首屏的模块只能从
-    `src/utils/mc-types.ts` 取名称与类型，不得静态导入 `mc-utils.ts`。
+    `themes/kinex/core-utils/mc-types.ts` 取名称与类型，不得静态导入 `mc-utils.ts`。
 
 ---
 

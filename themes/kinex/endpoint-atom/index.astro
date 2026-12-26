@@ -1,0 +1,10 @@
+---
+import FeedGuide from "@kinex/theme/feature-article/FeedGuide.astro";
+import I18nKey from "@kinex/theme/core-i18n/i18nKey.ts";
+import { i18n } from "@kinex/theme/core-config/translation.ts";
+import MainGridLayout from "@kinex/theme/core-layout/MainGridLayout.astro";
+---
+
+<MainGridLayout title={i18n(I18nKey.atom)} description={i18n(I18nKey.atomSubtitle)} page="atom">
+	<FeedGuide type="atom" />
+</MainGridLayout>

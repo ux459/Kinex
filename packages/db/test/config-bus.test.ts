@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ConfigBus } from "../src/config-bus.ts";
-import { TenantStore } from "../src/tenant.ts";
+import { ConfigBus } from "../config-bus.ts";
+import { TenantStore } from "../tenant.ts";
 
 test("TenantStore 按租户隔离读写", () => {
 	const store = new TenantStore<{ id: string; title: string }>("post");

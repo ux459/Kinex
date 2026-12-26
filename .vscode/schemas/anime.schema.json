@@ -341,7 +341,7 @@
       "properties": {
         "directory": {
           "type": "string",
-          "description": "快照保存目录（相对于项目根目录，默认 \"src/data/anime-snapshots\"）"
+          "description": "快照保存目录（相对于项目根目录，默认 \"data/anime-snapshots\"）"
         },
         "staleAfterDays": {
           "anyOf": [

@@ -1,0 +1,15 @@
+---
+import ArchivePanel from "@kinex/theme/feature-archive/ArchivePanel.svelte";
+import I18nKey from "@kinex/theme/core-i18n/i18nKey.ts";
+import { i18n } from "@kinex/theme/core-config/translation.ts";
+import MainGridLayout from "@kinex/theme/core-layout/MainGridLayout.astro";
+import { getListedPostsList } from "@kinex/theme/feature-article/content-utils.ts";
+
+const sortedPostsList = await getListedPostsList();
+const archiveSummary = `${sortedPostsList.length} ${i18n(I18nKey.postsCount)}`;
+---
+
+<MainGridLayout title={i18n(I18nKey.archive)} description={archiveSummary} page="archive">
+    <ArchivePanel sortedPosts={sortedPostsList} client:visible></ArchivePanel>
+</MainGridLayout>
+

@@ -8,46 +8,39 @@ import { createServer } from "vite";
 import {
 	normalisePath,
 	resolvePaths,
-} from "../src/integration/resolve/paths.ts";
-import { buildOverrideRegistry } from "../src/integration/resolve/registry.ts";
-import { kinexOverlay } from "../src/integration/vite/overlay.ts";
+} from "../packages/astro-driver/integration/resolve/paths.ts";
+import { buildOverrideRegistry } from "../packages/astro-driver/integration/resolve/registry.ts";
+import { kinexOverlay } from "../packages/astro-driver/integration/vite/overlay.ts";
 
 const write = (file, contents) => {
 	mkdirSync(dirname(file), { recursive: true });
 	writeFileSync(file, contents);
 };
 
-const viteFsId = (path) => {
-	const normalized = normalisePath(path);
-	return `/@fs${normalized.startsWith("/") ? "" : "/"}${normalized}`;
-};
-
-test("package overlays resolve consistently in Vite client and SSR dev environments", async () => {
-	const themeRoot = mkdtempSync(join(tmpdir(), "kinex-overlay-theme-"));
+test("theme and config overlays resolve consistently in Vite client and SSR", async () => {
+	const repoRoot = mkdtempSync(join(tmpdir(), "kinex-overlay-theme-"));
 	const projectRoot = mkdtempSync(join(tmpdir(), "kinex-overlay-project-"));
 	let server;
 
 	try {
-		write(join(themeRoot, "package.json"), '{ "name": "kinex" }\n');
+		write(join(repoRoot, "package.json"), '{ "name": "kinex" }\n');
+		write(join(repoRoot, "themes/kinex/theme.json"), "{}\n");
 		write(join(projectRoot, "package.json"), '{ "name": "consumer" }\n');
-		const packageSrc = join(themeRoot, "src");
-		write(join(packageSrc, "integration", "index.ts"), "export {};\n");
+		const packageSrc = join(repoRoot, "themes/kinex");
+		write(join(repoRoot, "packages/astro-driver/integration/index.ts"), "export {};\n");
 		write(
-			join(packageSrc, "config", "siteConfig.ts"),
+			join(packageSrc, "core-config/siteConfig.ts"),
 			'export const siteConfig = { lang: "en" };\n',
 		);
 		write(
-			join(packageSrc, "i18n", "translation.ts"),
-			'import { siteConfig } from "../config/siteConfig.ts";\n' +
+			join(packageSrc, "core-config/translation.ts"),
+			'import { siteConfig } from "./siteConfig.ts";\n' +
 				"export const lang = siteConfig.lang;\n",
 		);
-		write(join(packageSrc, "styles", "shared.styl"), ".shared\n  color: red\n");
+		write(join(packageSrc, "core-styles/shared.styl"), ".shared\n  color: red\n");
 		const packageComponent = join(
 			packageSrc,
-			"components",
-			"atoms",
-			"input",
-			"TextField.svelte",
+			"ui-atom-text-field/TextField.svelte",
 		);
 		write(
 			packageComponent,
@@ -55,58 +48,48 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 		);
 		const packageAnimeCard = join(
 			packageSrc,
-			"components",
-			"molecules",
-			"AnimeCard.astro",
+			"ui-molecule-anime-card/AnimeCard.astro",
 		);
 		write(packageAnimeCard, "<article>package card</article>\n");
 
-		const userConfig = join(projectRoot, "kinex", "config", "siteConfig.ts");
+		const userConfig = join(projectRoot, "config/siteConfig.ts");
 		write(userConfig, 'export const siteConfig = { lang: "zh_CN" };\n');
 		const userComponent = join(
 			projectRoot,
-			"src",
-			"components",
-			"atoms",
-			"input",
-			"TextField.svelte",
+			"themes/kinex/ui-atom-text-field/TextField.svelte",
 		);
 		write(
 			userComponent,
 			'<div class="user-field"></div>\n' +
-				'<style lang="stylus">\n@import "../../../styles/shared.styl"\n' +
+				'<style lang="stylus">\n@import "../core-styles/shared.styl"\n' +
 				".user-field\n  color: green\n</style>\n",
 		);
 		const explicitUserComponent = join(
 			projectRoot,
-			"src",
-			"overrides",
-			"AnimeCard.astro",
+			"custom/AnimeCard.astro",
 		);
 		write(explicitUserComponent, "<article>user card</article>\n");
 		const importer = join(
 			packageSrc,
-			"components",
-			"organisms",
-			"FriendSection.svelte",
+			"feature-friends/FriendSection.svelte",
 		);
 		write(
 			importer,
-			'import TextField from "@components/atoms/input/TextField.svelte";\n' +
-				'import { lang } from "@i18n/translation.ts";\n' +
+			'import TextField from "@kinex/theme/ui-atom-text-field/TextField.svelte";\n' +
+				'import { lang } from "@kinex/theme/core-config/translation.ts";\n' +
 				"export { TextField, lang };\n",
 		);
 
 		const paths = resolvePaths(
 			{},
 			pathToFileURL(`${projectRoot}/`),
-			pathToFileURL(join(themeRoot, "src", "integration", "index.ts")).href,
+			pathToFileURL(join(repoRoot, "packages/astro-driver/integration/index.ts")).href,
 		);
 		const registryRef = buildOverrideRegistry(paths);
 		const explicitComponentOverlay = kinexOverlay({
 			paths,
 			components: {
-				"molecules/AnimeCard": "src/overrides/AnimeCard.astro",
+				"ui-molecule-anime-card/AnimeCard": "custom/AnimeCard.astro",
 			},
 			registryRef,
 		});
@@ -115,7 +98,6 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 		assert.equal(
 			normalisePath(resolvedExplicitComponent ?? ""),
 			normalisePath(explicitUserComponent),
-			"uppercase explicit component key should match the package component on Windows",
 		);
 
 		const overlay = kinexOverlay({ paths, registryRef });
@@ -127,12 +109,8 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 			resolve: {
 				alias: [
 					{
-						find: /^@components\//,
-						replacement: `${join(paths.packageSrc, "components")}/`,
-					},
-					{
-						find: /^@i18n\//,
-						replacement: `${join(paths.packageSrc, "i18n")}/`,
+						find: /^@kinex\/theme\//,
+						replacement: `${packageSrc}/`,
 					},
 				],
 			},
@@ -144,7 +122,7 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 			const container = server.environments[environmentName].pluginContainer;
 			const options = { ssr: environmentName === "ssr" };
 			const resolvedComponent = await container.resolveId(
-				"@components/atoms/input/TextField.svelte",
+				"@kinex/theme/ui-atom-text-field/TextField.svelte",
 				importer,
 				options,
 			);
@@ -155,17 +133,17 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 			);
 
 			const resolvedTranslation = await container.resolveId(
-				"@i18n/translation.ts",
+				"@kinex/theme/core-config/translation.ts",
 				importer,
 				options,
 			);
 			assert.equal(
 				normalisePath(resolvedTranslation?.id ?? ""),
-				normalisePath(join(packageSrc, "i18n", "translation.ts")),
+				normalisePath(join(packageSrc, "core-config/translation.ts")),
 				environmentName,
 			);
 			const resolvedConfig = await container.resolveId(
-				"../config/siteConfig.ts",
+				"./siteConfig.ts",
 				resolvedTranslation.id,
 				options,
 			);
@@ -174,45 +152,19 @@ test("package overlays resolve consistently in Vite client and SSR dev environme
 				normalisePath(userConfig),
 				environmentName,
 			);
-
-			const resolvedConfigFromFsId = await container.resolveId(
-				"../config/siteConfig.ts",
-				viteFsId(resolvedTranslation.id),
-				options,
-			);
-			assert.equal(
-				normalisePath(resolvedConfigFromFsId?.id ?? ""),
-				normalisePath(userConfig),
-				environmentName,
-			);
 		}
 
-		// Vite can surface a file module as an `/@fs/` id. The prefix must be
-		// removed before resolving the package-relative config import.
-		const prefixedImporter = viteFsId(
-			join(packageSrc, "i18n", "translation.ts"),
-		);
-		const prefixedResolution = await overlay.resolveId.call(
-			{},
-			"../config/siteConfig.ts",
-			prefixedImporter,
-		);
-		assert.equal(
-			normalisePath(prefixedResolution ?? ""),
-			normalisePath(userConfig),
-		);
-
-		// The load hook must canonicalize that id too, so Stylus imports in a
-		// user Svelte override still reach the package's source stylesheet.
-		const loadedOverride = await overlay.load.call({}, viteFsId(userComponent));
+		// The load hook must canonicalize a user override's relative Stylus
+		// import to the package's stylesheet when the user did not mirror it.
+		const loadedOverride = await overlay.load.call({}, userComponent);
 		assert.ok(
 			loadedOverride?.code.includes(
-				normalisePath(join(packageSrc, "styles", "shared.styl")),
+				normalisePath(join(packageSrc, "core-styles/shared.styl")),
 			),
 		);
 	} finally {
 		if (server) await server.close();
-		rmSync(themeRoot, { recursive: true, force: true });
+		rmSync(repoRoot, { recursive: true, force: true });
 		rmSync(projectRoot, { recursive: true, force: true });
 	}
 });

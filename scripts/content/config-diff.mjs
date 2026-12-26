@@ -1,7 +1,7 @@
 /**
  * 配置反向差分：求出「用户必须写在内容仓 YAML 里的最小覆盖集」。
  *
- * 这是 `src/utils/config-overlay.ts` 里 `deepMerge` 的**精确逆运算**：
+ * 这是 `themes/kinex/core-config/config-overlay.ts` 里 `deepMerge` 的**精确逆运算**：
  *
  * ```text
  * deepMerge(defaults, diffConfig(defaults, effective)) ≡ effective

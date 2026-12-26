@@ -322,9 +322,9 @@ test("changed-path browser classifier handles Git paths and fails closed", {
 	const commentsOnly = { comments: "true", styles: "false" };
 	const none = { comments: "false", styles: "false" };
 	const cases = [
-		["Unicode content paths", ["src/content/posts/中文文章.md"], both],
-		["Unicode component paths", ["src/components/示例.svelte"], both],
-		["package integration source", ["src/integration/cli.mjs"], both],
+		["Unicode content paths", ["content/posts/中文文章.md"], both],
+		["Unicode component paths", ["themes/kinex/示例.svelte"], both],
+		["package integration source", ["packages/astro-driver/integration/cli.mjs"], both],
 		["TypeScript config", ["tsconfig.json"], both],
 		["additional TypeScript config", ["tsconfig.build.json"], both],
 		["npm install config", [".npmrc"], both],

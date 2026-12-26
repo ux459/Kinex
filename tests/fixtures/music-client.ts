@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import stylus from "stylus";
-import { musicSidebarStylus } from "../../src/components/organisms/music/musicSidebarStyles";
-import type { ResolvedMusicOptions } from "../../src/config/musicConfig";
+import { musicSidebarStylus } from "@kinex/theme/feature-music/musicSidebarStyles.ts";
+import type { ResolvedMusicOptions } from "@kinex/theme/core-config/musicConfig.ts";
 
 const musicSidebarStyles = new Promise<string>((resolve, reject) => {
 	stylus.render(musicSidebarStylus, (error, css) => {
@@ -129,7 +129,7 @@ export async function mountMusicClient(
 				value: TestAudio,
 			});
 
-			const runtimeUrl = "/src/utils/music/index.ts";
+			const runtimeUrl = "/themes/kinex/feature-music/index.ts";
 			const runtimeModule = await import(/* @vite-ignore */ runtimeUrl);
 			runtimeModule.destroyMusicRuntime();
 
@@ -196,7 +196,7 @@ export async function remountMusicClient(
 			if (!host) return;
 			host.innerHTML = "";
 
-			const runtimeUrl = "/src/utils/music/index.ts";
+			const runtimeUrl = "/themes/kinex/feature-music/index.ts";
 			const runtimeModule = await import(/* @vite-ignore */ runtimeUrl);
 			runtimeModule.destroyMusicRuntime();
 

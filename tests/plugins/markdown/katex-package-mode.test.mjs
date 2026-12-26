@@ -18,8 +18,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import {
 	invalidateConfigCache,
 	loadPackageModule,
-} from "../../../src/integration/resolve/load-config.ts";
-import { resolvePaths } from "../../../src/integration/resolve/paths.ts";
+} from "../../../packages/astro-driver/integration/resolve/load-config.ts";
+import { resolvePaths } from "../../../packages/astro-driver/integration/resolve/paths.ts";
 
 const projectRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const roots = [];

@@ -1,5 +1,5 @@
 /**
- * Fail when a bare specifier imported from `src/` is not a real dependency.
+ * Fail when a bare specifier imported from `themes/kinex/` is not a real dependency.
  *
  * A package-mode-only failure this catches: the theme imports a bare specifier
  * that is listed in `devDependencies` (or nowhere at all). Source mode works —
@@ -8,7 +8,7 @@
  * package does not ship that dependency.
  *
  * `@iconify-json/simple-icons` was exactly this bug: a `devDependency` imported
- * at runtime by `src/plugins/markdown/core/file-tree-icons.mjs`, listed by hand
+ * at runtime by `themes/kinex/markdown-trees/file-tree-icons.mjs`, listed by hand
  * in the packaging repo so users got a working build.
  *
  * The check runs here, in the theme, because that is where the import is
@@ -27,8 +27,8 @@ import jsoncParser from "jsonc-parser";
 // Anchored at the script so a call from any working directory inspects the
 // same theme root.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SRC = join(ROOT, "src");
-const MANIFEST = join(SRC, "integration", "package.manifest.json");
+const SRC = join(ROOT, "themes", "kinex");
+const MANIFEST = join(ROOT, "packages", "astro-driver", "integration", "package.manifest.json");
 
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 
@@ -88,9 +88,9 @@ const isBuiltin = (spec) =>
 //                          `astro:assets`, `astro:transitions`, …)
 //   - `virtual:*`          Vite virtual modules the theme registers; here
 //                          `virtual:kinex-music-sidebar`, declared as
-//                          MUSIC_SIDEBAR_VIRTUAL_ID in src/config/integrationsConfig.ts
+//                          MUSIC_SIDEBAR_VIRTUAL_ID in themes/kinex/core-config/integrationsConfig.ts
 //   - `#*`                 Node subpath imports
-//   - `kinex`           self-reference inside src/integration, which is the
+//   - `kinex`           self-reference inside the theme package, which is the
 //                          package's own public name and only appears in doc
 //                          comments, never as a real import
 const isVirtual = (spec) =>
@@ -111,7 +111,7 @@ const SCANNED = new Set([
 	".jsx",
 ]);
 
-/** Collect every file under `src/`, skipping generated and binary trees. */
+/** Collect every file under `themes/kinex/`, skipping generated and binary trees. */
 function walk(dir, acc = []) {
 	for (const entry of readdirSync(dir)) {
 		if (entry === "node_modules" || entry === "dist" || entry.startsWith("."))
@@ -209,7 +209,7 @@ for (const file of walk(SRC)) {
 	// A declaration file is never emitted and never executed, so a bare
 	// import in one cannot break an installed package — including a
 	// side-effect import like `import "@swup/scroll-plugin"` in
-	// `src/global.d.ts`, which the theme does not need at runtime because
+	// `global.d.ts`, which the theme does not need at runtime because
 	// `@swup/astro` registers its own scroll plugin.
 	if (file.endsWith(".d.ts")) continue;
 	const source = readFileSync(file, "utf8");
@@ -227,7 +227,7 @@ for (const file of walk(SRC)) {
 if (violations.size === 0) {
 	const files = walk(SRC).length;
 	console.log(
-		`[manifest] ✓ every bare import in ${files} src/ files resolves ` +
+		`[manifest] ✓ every bare import in ${files} theme files resolves ` +
 			`(${shippedByPackage.size} shipped by the package via the manifest)`,
 	);
 	process.exit(0);
@@ -243,7 +243,7 @@ for (const [name, files] of [...violations].sort()) {
 console.error(
 	"  Fix one of:\n" +
 		"    - add it to `dependencies` (or `peerDependencies`) in package.json\n" +
-		"    - add it to `extraDependencies` in src/integration/package.manifest.json\n" +
+		"    - add it to `extraDependencies` in packages/astro-driver/integration/package.manifest.json\n" +
 		"      if the packaging repo must ship it even though it is a devDependency\n" +
 		"    - add it to tsconfig.json `paths` if it is a theme path alias\n" +
 		"    - or import it by relative path\n",

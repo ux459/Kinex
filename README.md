@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/svg/kinex-logo.svg" width="96" height="96" alt="Kinex" />
+<img src="./docs/assets/svg/kinex-logo.svg" width="96" height="96" alt="Kinex" />
 
 # Kinex
 
@@ -10,7 +10,7 @@ Static-first · MySQL-backed · Motion-first · Astro inside, never in front
 
 </div>
 
-![divider](./assets/svg/divider-orbit.svg)
+![divider](./docs/assets/svg/divider-orbit.svg)
 
 ## What Kinex is
 
@@ -23,8 +23,9 @@ layer, Astro driver, theme, admin and build pipeline are all plugins.
   programmatic `build()`; running `astro build` directly fails on purpose.
 - **Static first, server optional.** `kinex build` emits `dist/<tenant>/`;
   `kinex build --server` and `kinex serve` are the dynamic path (port 3100).
-- **Configuration and content live in MySQL.** The schema is in place; the
-  Drizzle/mysql2 driver is the next milestone.
+- **Configuration and content can live in MySQL.** The schema and Drizzle/mysql2
+  driver are implemented; static builds record the live `configVersion` when the
+  database is reachable and fall back to the committed config modules when it is not.
 - **Motion is a first-class citizen.** Shared-container transitions are designed
   around the View Transitions API and a motion DSL with presets.
 
@@ -38,14 +39,14 @@ verification uses actual builds rather than fixtures.
 | P0 | bootstrapper, plugin runtime, SDK, CLI | done |
 | P1 | schema, tenant isolation, config bus, MySQL driver | done |
 | P2 | build plans, artifacts, Astro driver, build gates | done |
-| P3 | plugin-driven routing and rendering | in progress: 16 static routes injected via `kinex:routes`; home, post and series detail still file-based |
+| P3 | plugin-driven routing and rendering | done: 32 routes injected from theme page and endpoint plugins |
 | P4 | admin, auth, build queue, webhook | in progress: `kinex serve` (3100) with scrypt login, config editor, content pages, HMAC webhook and build trigger; queue pending |
 | P5 | site-wide shared-container transitions | partial: MySQL motion tokens drive CSS variables; View Transitions wiring pending |
 | P6 | remote plugin install, worker RPC | not started |
 
-Astro currently still renders the file-based pages in `src/pages/`;
-`plugins/kinex` registers the real routes, content types and motion
-presets in the plugin graph so the graph can be validated against them.
+Every page and endpoint comes from a plugin under `themes/kinex/`. The theme
+plugins register routes, content schemas and motion presets in the plugin graph;
+there is no root `src/` tree and no file-based page directory.
 
 ## Quick start
 
@@ -55,11 +56,11 @@ and for builds that record a real `configVersion`.
 ```bash
 pnpm install
 
-node packages/cli/src/bin.ts graph        # plugin graph and capability owners
-node packages/cli/src/bin.ts check        # manifests, site DSL, build entry points
-node packages/cli/src/bin.ts build --dry-run
-node packages/cli/src/bin.ts build        # real static build into dist/<tenant>
-node packages/cli/src/bin.ts db           # schema checks; `db sql` prints DDL
+node packages/cli/bin.ts graph        # plugin graph and capability owners
+node packages/cli/bin.ts check        # manifests, site DSL, build entry points
+node packages/cli/bin.ts build --dry-run
+node packages/cli/bin.ts build        # real static build into dist/<tenant>
+node packages/cli/bin.ts db           # schema checks; `db sql` prints DDL
 ```
 
 `pnpm build` is wired to `kinex build`; `pnpm kinex` forwards to the CLI.
@@ -78,13 +79,17 @@ packages/db                  schema, tenant store, config bus
 packages/build               build plans, graph hash, artifact manifest
 packages/astro-driver        the only programmatic Astro entry
 packages/cli                 kinex graph|check|build|serve|db
-plugins/kinex        real theme routes, content types, motion presets
-assets/svg                   animated logo, dividers, pipeline demo, icons
-src/                         Astro theme source (rendering target, being migrated)
-docs/                        architecture notes (upstream Kinex docs, migrating)
+themes/kinex                198 theme plugins: pages, endpoints, components, content and config
+content/                    posts, pages, spec, series and moments (user-owned)
+data/                       typed navigation and page data
+assets/                     local fonts and images
+config/                     generated user config overlay and footer
+content.config.ts           project-root content collections
+docs/                       architecture notes
+docs/assets/svg             animated logo, dividers, pipeline demo, icons
 ```
 
-![pipeline](./assets/svg/demo-pipeline.svg)
+![pipeline](./docs/assets/svg/demo-pipeline.svg)
 
 ## Plugin contract
 
@@ -123,4 +128,4 @@ Kinex is released under the MIT License and builds on open-source work including
 [Fuwari](https://github.com/saicaca/fuwari) by saicaca (MIT). Copyright notices
 for the project and upstream authors are preserved in [LICENSE](./LICENSE).
 
-![divider](./assets/svg/divider-flow.svg)
+![divider](./docs/assets/svg/divider-flow.svg)

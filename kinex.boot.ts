@@ -1,8 +1,8 @@
-import type { BootManifest } from "./packages/bootstrapper/src/index.ts";
+import type { BootManifest } from "./packages/bootstrapper/index.ts";
 
 const manifest: BootManifest = {
-	runtime: "./packages/runtime/src/start.ts",
-	plugins: ["./plugins/kinex/src/index.ts"],
+	runtime: "./packages/runtime/start.ts",
+	plugins: ["./themes/kinex"],
 };
 
 export default manifest;

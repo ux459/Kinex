@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
  * MomentCard（<article> 语义 + 置顶/心情徽标 + 构建期渲染正文）+
  * MomentGallery 两段式看图（网格瓦片 → 内联查看器 → Fancybox 灯箱）、
  * 筛选状态 URL 同步（?q= / ?tag=）。
- * 数据来自 src/content/moments/（getSortedMoments：置顶优先 + 时间倒序），
+ * 数据来自 content/moments/（getSortedMoments：置顶优先 + 时间倒序），
  * 断言基于默认示例数据集；站点默认语言为 en（siteConfig.lang），文案断言用英文。
  */
 

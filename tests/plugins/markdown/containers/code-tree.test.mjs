@@ -5,9 +5,9 @@ import path from "node:path";
 import { test } from "node:test";
 import { h } from "hastscript";
 
-import { scanLocalDirectory } from "../../../../src/plugins/markdown/code/remark-code-tree.mjs";
-import { CodeTreeComponent } from "../../../../src/plugins/markdown/containers/rehype-code-tree.mjs";
-import { siteMarkdownProcessor } from "../../../../src/utils/markdown-processor.mjs";
+import { scanLocalDirectory } from "@kinex/theme/markdown-trees/remark-code-tree.mjs";
+import { CodeTreeComponent } from "@kinex/theme/markdown-trees/rehype-code-tree.mjs";
+import { siteMarkdownProcessor } from "@kinex/theme/markdown-pipeline/markdown-processor.mjs";
 
 const renderer = await siteMarkdownProcessor.createRenderer({});
 
@@ -46,7 +46,7 @@ test("renders code tree container directive with foldable directory disclosures 
 <button class="m3-btn">{label}</button>
 \`\`\`
 
-\`\`\`stylus title="src/styles/button.styl"
+\`\`\`stylus title="themes/kinex/core-styles/button.styl"
 .m3-btn
   background: var(--primary)
 \`\`\`

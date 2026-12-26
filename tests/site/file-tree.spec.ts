@@ -85,7 +85,7 @@ test.describe("Markdown file trees", () => {
 		});
 		expect(styles.borderRadius).toBe("16px");
 		// `--font-mono` is owned by Astro Fonts whenever a custom mono role is
-		// enabled (see the comment in src/styles/font-faces.css), so the resolved
+		// enabled (see the comment in themes/kinex/core-styles/font-faces.css), so the resolved
 		// stack is the generated family rather than the `ui-monospace` fallback
 		// chain, which only applies when `--font-mono` is absent. Assert the family
 		// that actually applies and that it is not inheriting the body stack.

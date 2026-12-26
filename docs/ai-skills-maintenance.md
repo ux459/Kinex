@@ -66,7 +66,7 @@ pnpm.cmd skills:package -- --zip
 
 - `.agents/skills/` 是唯一技能源目录，没有重复副本。
 - README 索引、frontmatter 名称和目录名一致。
-- 技能引用的 `rules/`、`docs/`、`src/` 路径真实存在。
+- 技能引用的 `rules/`、`docs/`、`themes/kinex/` 路径真实存在。
 - `pnpm.cmd check:manifest` 通过。
 - 每个受影响技能的 `quick_validate.py` 通过。
 - ZIP 包含 `.codex-plugin/plugin.json` 和全部技能目录，并通过 `validate_plugin.py`。

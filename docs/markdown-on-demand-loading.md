@@ -41,7 +41,7 @@
 - 特征只能由 Markdown 处理链生成，不能信任作者手写的同名 frontmatter。
 - 只有语法成功解析并准备输出对应 DOM 后才能标记命中。非法输入或回退为普通 Markdown 的输入不得误报。
 - 负责确认语法成立的 remark/rehype 插件应同时负责记录特征；只有数学、普通代码块等稳定通用节点可以由集中探针收集。
-- `src/plugins/markdown/manifest.json` 是语法身份、样式、运行时和测试路径的单一索引。资源注册不得再维护第二份完整语法清单。
+- `themes/kinex/core-markdown/manifest.json` 是语法身份、样式、运行时和测试路径的单一索引。资源注册不得再维护第二份完整语法清单。
 
 ### 3.2 SSR 优先
 
@@ -70,9 +70,9 @@
 
 基础层当前由以下入口共同拥有：
 
-- `src/styles/markdown.css` 中的通用正文规则；
-- `src/styles/markdown-typography.css` 中的 Typography 桥接；
-- `src/styles/markdown-extend.styl` 中尚未迁出的遗留通用规则。
+- `themes/kinex/core-styles/markdown.css` 中的通用正文规则；
+- `themes/kinex/core-styles/markdown-typography.css` 中的 Typography 桥接；
+- `themes/kinex/core-styles/markdown-extend.styl` 中尚未迁出的遗留通用规则。
 
 迁移过程中必须先把“普通 Markdown 必需规则”和“自定义语法规则”分离，再从全局入口移除后者。不能先删除全局导入，再依赖客户端脚本补样式。
 
@@ -104,7 +104,7 @@ SSR 组件和首帧布局依赖的样式使用构建期特征决定条件 `<link
 
 ### C. 选择器驱动的动态运行时
 
-交互实现继续由 `src/utils/markdown-runtime.ts` 统一调度。每个运行时描述符至少包含：
+交互实现继续由 `themes/kinex/core-utils/markdown-runtime.ts` 统一调度。每个运行时描述符至少包含：
 
 - 能唯一确认最终 DOM 的稳定选择器；
 - 动态模块加载函数；
@@ -164,10 +164,10 @@ type MarkdownSyntaxSnapshot = {
 
 Mermaid 样式由 `stylesheetPacks.mermaid` 输出为 Swup 管理的可选 style block，离开 Mermaid 页面后随页面 head 生命周期移除；`mermaid.ts` 与交互模块仍仅在首次命中 Mermaid DOM 时加载。不得在运行时中手工遍历或删除 Vite 注入节点。
 
-Mermaid 库本身不经 Vite 打包。运行时唯一的入口是 `src/utils/mermaid-loader.ts`：
+Mermaid 库本身不经 Vite 打包。运行时唯一的入口是 `themes/kinex/markdown-mermaid/mermaid-loader.ts`：
 
 - `astro dev` 与非 Vite 环境：普通的 `import("mermaid")`，由 Vite 预打包。
-- 生产构建：`src/integration/vite/mermaid-vendor.ts` 把这个模块替换成按地址加载的版本，并在 `astro:build:done` 将 Mermaid 自带的浏览器构建（`dist/mermaid.esm.min.mjs` 与 `dist/chunks/mermaid.esm.min/*.mjs`，不含 source map）发布到 `<资源目录>/mermaid-<版本>/`，默认即 `dist/_astro/mermaid-<版本>/`。发布时将文件扩展名及相对模块导入统一改为 `.js`，避免静态托管将 `.mjs` 当成二进制文件而被浏览器拒绝加载。地址随 `base`、`build.assets`、`build.assetsPrefix` 变化。
+- 生产构建：`packages/astro-driver/integration/vite/mermaid-vendor.ts` 把这个模块替换成按地址加载的版本，并在 `astro:build:done` 将 Mermaid 自带的浏览器构建（`dist/mermaid.esm.min.mjs` 与 `dist/chunks/mermaid.esm.min/*.mjs`，不含 source map）发布到 `<资源目录>/mermaid-<版本>/`，默认即 `dist/_astro/mermaid-<版本>/`。发布时将文件扩展名及相对模块导入统一改为 `.js`，避免静态托管将 `.mjs` 当成二进制文件而被浏览器拒绝加载。地址随 `base`、`build.assets`、`build.assetsPrefix` 变化。
 - 原因：打包 Mermaid 意味着每次构建都重新打包并压缩约 5 MB 的库代码（示例站 `astro build` 约 20 秒中的 5 秒），不论站点有没有图表。
 - 约束：不得在别处再写 `import("mermaid")`（类型导入除外），否则库会回到打包产物里；`tests/mermaid-vendor.test.mjs` 会拦住。升级 Mermaid 后若其发布目录结构变化，同一个测试会失败——生产路径不在开发服务器的 Playwright 用例覆盖范围内，以它为准。
 
@@ -200,7 +200,7 @@ Mermaid 库本身不经 Vite 打包。运行时唯一的入口是 `src/utils/mer
 
 ## 9. Manifest 与注册表
 
-每项生产语法必须在 `src/plugins/markdown/manifest.json` 准确声明：
+每项生产语法必须在 `themes/kinex/core-markdown/manifest.json` 准确声明：
 
 - `styles`：实际拥有该语法视觉结果的源文件；
 - `runtime.mode`：`none`、`native`、`client-enhanced` 或受控遗留模式；

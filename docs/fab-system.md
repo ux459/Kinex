@@ -3,7 +3,7 @@
 > 本文档定义 Kinex M3E 博客主题的右下角悬浮操作体系（Floating Action Button, FAB）与移动端大纲目录系统（Floating TOC）：
 > 架构定位、原子化分层、细粒度设备受控矩阵、零额外负担原则、Swup 导航同步与无障碍标准。
 > 适用版本：Astro 7 + Svelte 5 + Tailwind CSS 4。
-> 配套文档：`docs/atomic-structure.md`（分层规范）、`docs/m3e-standard.md`（M3E 令牌与组件规范）、`docs/sidebar-system.md`（侧栏编排）、`src/config/README.md`（配置契约）。
+> 配套文档：`docs/atomic-structure.md`（分层规范）、`docs/m3e-standard.md`（M3E 令牌与组件规范）、`docs/sidebar-system.md`（侧栏编排）、`themes/kinex/core-config/README.md`（配置契约）。
 
 ---
 
@@ -29,26 +29,18 @@ Kinex 作为偏二次元现代风格的 **M3E（Material 3 Expressive 2025）** 
 
 ## 2. 原子化分层结构
 
-```
-src/
-├── components/
-│   ├── atoms/
-│   │   ├── action/FAB.svelte              # M3E 官方规范 FAB 按钮原子
-│   │   └── blog/TocList.astro             # 语义化 TOC 大纲列表原子
-│   ├── molecules/
-│   │   ├── FloatingActionButton.astro     # 响应式包装分子（设备受控 + 页面过滤）
-│   │   ├── FloatingTOCPanel.astro         # 移动端/平板 M3 浮动大纲面板卡片分子
-│   │   └── SidebarTOC.astro               # 桌面端侧边栏粘性大纲分子（含 custom element）
-│   └── organisms/
-│       ├── FloatingControls.astro         # 右下角悬浮控制流总编排有机体（挂载于持久外壳）
-│       └── BackToTop.astro                # 向下兼容历史引用 shim
-├── utils/
-│   ├── fab-responsive.ts                  # SSR 响应式设备类名纯函数编译器
-│   └── fab-controller.ts                  # 客户端滚动监听、Swup 钩子与 FAB 状态机
-├── types/
-│   └── fabConfig.ts                       # TypeScript 类型定义与配置契约
-└── config/
-    └── fabConfig.ts                       # 用户可配置的 FAB 行为与设备映射
+```text
+themes/kinex/
+├── ui-atom-fab/FAB.svelte                        # M3E 官方规范 FAB 按钮原子
+├── ui-molecule-floating-action-button/FloatingActionButton.astro
+├── ui-molecule-floating-tocpanel/FloatingTOCPanel.astro
+├── ui-molecule-sidebar-toc/SidebarTOC.astro
+├── feature-sidebar/FloatingControls.astro        # 悬浮控制流总编排
+├── feature-sidebar/BackToTop.astro               # 兼容引用 shim
+├── core-utils/fab-responsive.ts                  # SSR 响应式设备类名纯函数
+├── core-utils/fab-controller.ts                  # 滚动监听、Swup 钩子与 FAB 状态机
+├── core-types/fabConfig.ts                       # 类型契约
+└── core-config/fabConfig.ts                      # 主题默认配置（用户可用根 config/fabConfig.ts 覆盖）
 ```
 
 ---
@@ -65,7 +57,7 @@ Kinex 对齐 Tailwind CSS 4 响应式标准断点：
 | `"tablet"` | `768px ~ 1023px` (`md` ~ `lg`) | iPad / 平板 | 侧栏处于单栏折叠流，需悬浮目录辅助导航 |
 | `"desktop"` | `≥ 1024px` (`lg`+) | 桌面显示器 / 笔记本 | 侧栏处于双栏/三栏粘性呈现，自带侧栏目录，隐藏悬浮目录 |
 
-### 3.2 SSR 响应式类名编译 (`src/utils/fab-responsive.ts`)
+### 3.2 SSR 响应式类名编译 (`themes/kinex/core-utils/fab-responsive.ts`)
 
 通过纯函数 `resolveDeviceClasses(devices)` 将设备数组编译为原子 CSS 类，确保首屏零水合开销：
 

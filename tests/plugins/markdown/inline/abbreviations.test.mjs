@@ -4,8 +4,8 @@ import { test } from "node:test";
 import {
 	remarkAbbreviations,
 	rewriteAbbreviationDefinitions,
-} from "../../../../src/plugins/markdown/remark-abbreviations.mjs";
-import { siteMarkdownProcessor } from "../../../../src/utils/markdown-processor.mjs";
+} from "@kinex/theme/markdown-abbreviations/remark-abbreviations.mjs";
+import { siteMarkdownProcessor } from "@kinex/theme/markdown-pipeline/markdown-processor.mjs";
 
 const renderer = await siteMarkdownProcessor.createRenderer({});
 

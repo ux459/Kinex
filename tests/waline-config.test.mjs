@@ -5,7 +5,7 @@ import ts from "typescript";
 import {
 	commentConfig,
 	resolveCommentOptions,
-} from "../src/config/commentConfig.ts";
+} from "@kinex/theme/core-config/commentConfig.ts";
 import { customWalineOptions } from "./fixtures/waline-options.ts";
 
 const valid = {

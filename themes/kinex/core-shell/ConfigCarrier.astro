@@ -1,0 +1,17 @@
+---
+import { resolveTextureOptions, siteConfig } from "@kinex/theme/core-config/index.ts";
+
+const textureOptions = resolveTextureOptions();
+---
+
+<div
+	id="config-carrier"
+	data-wallpaper-mode={siteConfig.wallpaperMode.defaultMode}
+	{...(textureOptions.enable
+		? {
+				"data-texture-preset": textureOptions.defaultPreset,
+				"data-texture-opacity": textureOptions.defaultOpacity,
+			}
+		: {})}
+>
+</div>

@@ -412,7 +412,7 @@ The interface feels calm on a first visit and efficient on a repeat visit. A rea
 
 ## Colors
 
-The palette is a tonal surface system, not a fixed swatch collection. All colors are calculated algorithmically in HCT (Hue, Chroma, Tone) space and written to runtime CSS custom properties (`--mc-*`), with semantic tokens (`--primary`, `--surface-container-*`, `--outline-*`) mapped in `src/styles/variables.styl`.
+The palette is a tonal surface system, not a fixed swatch collection. All colors are calculated algorithmically in HCT (Hue, Chroma, Tone) space and written to runtime CSS custom properties (`--mc-*`), with semantic tokens (`--primary`, `--surface-container-*`, `--outline-*`) mapped in `themes/kinex/core-styles/variables.styl`.
 
 ### Accent Roles
 - **Primary**: High-emphasis actions, active page indicators, interactive links, reading progress, and focus outlines. Paired with **On-Primary** for text/icons on primary surfaces.

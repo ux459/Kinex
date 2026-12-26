@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/svg/kinex-logo.svg" width="96" height="96" alt="Kinex" />
+<img src="./docs/assets/svg/kinex-logo.svg" width="96" height="96" alt="Kinex" />
 
 # Kinex
 
@@ -18,7 +18,8 @@
 Kinex 唯一不是外掛的部分是引導器：讀取 `kinex.boot.ts`、載入執行階段、呼叫
 `start()`。載入器、外掛註冊表、設定匯流排、資料庫層、Astro 驅動、主題、後台與
 建置管線皆為外掛。`kinex build` 產出 `dist/<tenant>/`，直接執行 `astro build`
-會被守衛拒絕。目前 Astro 仍按檔案路由出頁，外掛接管路由屬於下一階段。
+會被守衛拒絕。主題由 `themes/kinex/` 內的 198 個外掛組成，各頁面／端點外掛在 `astroSetup` 宣告的
+32 條路由由 `kinexTheme()` 注入；倉庫根目錄已無 `src/` 或檔案路由頁面目錄。
 
 ## 上游與授權
 

@@ -1,0 +1,35 @@
+import { KINEX_VERSION, definePlugin, type PluginDefinition } from "../../../packages/sdk/index.ts";
+import { fileURLToPath } from "node:url";
+const pageFile = (file: string) => () => Promise.resolve({ file: fileURLToPath(new URL(file, import.meta.url)) });
+
+const plugin: PluginDefinition = definePlugin({
+	manifest: {
+		id: "page-404",
+		version: "0.1.0",
+		scope: "tenant",
+		isolation: "in-process",
+		kinex: KINEX_VERSION,
+		provides: ["page:/404"],
+		requires: ["core-config@0.1.0", "core-i18n@0.1.0", "core-layout@0.1.0", "ui-atom-button@0.1.0", "ui-atom-card@0.1.0", "ui-atom-page-header@0.1.0"],
+	},
+	astroSetup: async (api) => {
+		const patterns = (plugin.manifest.provides ?? []).filter((item) => item.startsWith("page:"));
+		const loaders = Object.values(plugin.pages ?? {});
+		for (let index = 0; index < patterns.length; index += 1) {
+			const loader = loaders[index];
+			if (!loader) {
+				throw new Error(`[kinex] ${plugin.manifest.id} has no page loader for ${patterns[index]}`);
+			}
+			const page = (await loader()) as { file?: string };
+			if (!page?.file) {
+				throw new Error(`[kinex] ${plugin.manifest.id} page loader for ${patterns[index]} returned no file`);
+			}
+			api.routes.add({ pattern: patterns[index].slice("page:".length), entrypoint: page.file });
+		}
+	},
+	pages: {
+		NotFound: pageFile("./index.astro"),
+	},
+});
+
+export default plugin;

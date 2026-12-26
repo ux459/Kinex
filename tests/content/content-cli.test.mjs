@@ -67,7 +67,7 @@ describe("content CLI 总入口与帮助指令", () => {
 	it("子命令分发：status 诊断输出", () => {
 		const root = mkdtempSync(join(tmpdir(), "kinex-content-cli-"));
 		try {
-			const userDirectory = join(root, "src/user");
+			const userDirectory = join(root, "config");
 			mkdirSync(userDirectory, { recursive: true });
 			writeFileSync(
 				join(userDirectory, "user-config.ts"),

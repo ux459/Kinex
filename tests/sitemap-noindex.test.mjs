@@ -6,7 +6,7 @@ import { after, describe, it } from "node:test";
 import {
 	excludeNoIndexPagesFromSitemap,
 	htmlDeclaresNoIndex,
-} from "../src/integration/sitemap.ts";
+} from "../packages/astro-driver/integration/sitemap.ts";
 
 const NOINDEX_HTML = `<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><title>x</title></head><body></body></html>`;
 const INDEXABLE_HTML =

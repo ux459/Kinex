@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ConfigBus } from "../src/config-bus.ts";
-import { createDbHandle } from "../src/connection.ts";
-import { runMigrations } from "../src/migrate.ts";
-import { MysqlConfigStore } from "../src/mysql-config-store.ts";
+import { ConfigBus } from "../config-bus.ts";
+import { createDbHandle } from "../connection.ts";
+import { runMigrations } from "../migrate.ts";
+import { MysqlConfigStore } from "../mysql-config-store.ts";
 import {
 	DEFAULT_TENANT_ID,
 	readConfigVersion,
 	resolveTenant,
 	seedDefaultTenant,
 	setConfig,
-} from "../src/seed.ts";
+} from "../seed.ts";
 
 const url = process.env.KINEX_TEST_DATABASE_URL;
 

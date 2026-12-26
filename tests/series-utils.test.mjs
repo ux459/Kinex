@@ -7,7 +7,7 @@ import {
 	normaliseSeriesSlug,
 	orderSeriesMembers,
 	resolveSeriesPostCategory,
-} from "../src/utils/series-utils.ts";
+} from "@kinex/theme/core-utils/series-utils.ts";
 
 const member = (slug, published, seriesOrder) => ({
 	slug,

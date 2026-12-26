@@ -8,14 +8,14 @@
 
 ## 1. 定位
 
-`SideBar.astro`（`src/components/organisms/`）是**纯编排容器**，不做任何业务：
+`SideBar.astro`（`themes/kinex/organisms/`）是**纯编排容器**，不做任何业务：
 
 - 过滤：只渲染 `enable: true` 的 widget；
 - 分栏：按 `column` 标签把 widget 分给主栏 / 副栏（各挂一个 SideBar 实例）；
 - 分停靠位：栏内再按 `slot` 分 top（固定顶部）/ sticky（跟随滚动）；
 - 渲染：经中央注册表 `componentMap` 把 widget 配置整份透传。
 
-所有行为由 `src/config/sidebarConfig.ts` 驱动，类型定义在 `src/types/sidebarConfig.ts`。
+所有行为由 `themes/kinex/core-config/sidebarConfig.ts` 驱动，类型定义在 `themes/kinex/core-types/sidebarConfig.ts`。
 
 ## 2. 编排模型
 
@@ -84,7 +84,7 @@ widget 的专属配置（如分类的折叠阈值 `collapseAfter`）只存在于
 1. 每个页面通过 `MainGridLayout` 的 `page` prop 声明自身类型；
 2. SSR 全量渲染所有 widget，包装层打 `data-sidebar-pages`（pages 列表序列化）
    与 `hidden` 初始标记（不匹配当前页面的先隐藏）——判定逻辑在
-   `src/utils/sidebar-page.ts`，SSR 与客户端共用；
+   `themes/kinex/core-utils/sidebar-page.ts`，SSR 与客户端共用；
 3. 侧栏静态渲染在 Swup 容器外，站内导航后不重渲染：`page` 同时输出到
    `#swup-container` 的 `data-current-page`，Swup 替换容器时同步该属性，
    SideBar 的脚本监听 `content:replace` 按新页面重新切换各 widget 与
@@ -128,9 +128,9 @@ widget 的专属配置（如分类的折叠阈值 `collapseAfter`）只存在于
 
 ## 4. 页框与 TOC 联动
 
-- **页框宽度自动解析**：`--page-width` 由 `resolvePageWidth()`（`src/utils/responsive-utils.ts`）按编排注入——`single` → 85rem，`dual`（三列生效时）→ 96rem。导航栏 / 主面板 / TOC 容器的 `max-w-[var(--page-width)]` 全部自动跟随，无需手改。
+- **页框宽度自动解析**：`--page-width` 由 `resolvePageWidth()`（`themes/kinex/core-utils/responsive-utils.ts`）按编排注入——`single` → 85rem，`dual`（三列生效时）→ 96rem。导航栏 / 主面板 / TOC 容器的 `max-w-[var(--page-width)]` 全部自动跟随，无需手改。
 - **TOC 让位**：三列生效时右侧悬浮目录轨（`min-[1700px]` rail）自动隐藏，避免与副栏抢右侧视口余量；空的 `#toc` 元素保留（它是 swup 的替换容器，删除会破坏切页）。
-- 调整默认宽度：`src/constants/constants.ts` 的 `PAGE_WIDTH` / `PAGE_WIDTH_DUAL`。
+- 调整默认宽度：`themes/kinex/core-constants/constants.ts` 的 `PAGE_WIDTH` / `PAGE_WIDTH_DUAL`。
 
 ## 5. 配置示例
 
@@ -172,7 +172,7 @@ export const sidebarConfig: SidebarConfig = {
 
 完整 checklist 见 `common-components.md` §3.1。核心五步：
 
-1. `src/types/sidebarConfig.ts` 扩展 `SidebarWidget` 联合分支（专属配置放分支内）；
+1. `themes/kinex/core-types/sidebarConfig.ts` 扩展 `SidebarWidget` 联合分支（专属配置放分支内）；
 2. 实现组件（molecules 优先；带取数/业务放 organisms），接收 `widget` prop；
 3. `SideBar.astro` 的 `componentMap` 注册——`satisfies Record<SidebarWidget["type"], unknown>` 保证漏注册时编译期报错；
 4. `sidebarConfig.components` 加默认条目（**新 widget 默认 `enable: false`**，保证存量站点零变化）；

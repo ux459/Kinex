@@ -20,23 +20,23 @@ The enhancement is rendered only when `contextMenuConfig.enable` is true. Consum
 
 | Responsibility | Source |
 | --- | --- |
-| Public configuration | `src/config/contextMenuConfig.ts` |
-| Action id contract | `src/types/contextMenuConfig.ts` |
-| Menu organism and event lifecycle | `src/components/organisms/ContextMenu.svelte` |
-| Layout mounting and `client:load` boundary | `src/layouts/MainGridLayout.astro` |
-| Shared page-link copy behavior | `src/utils/copy-page-link.ts` |
-| User-facing labels | `src/i18n/i18nKey.ts` and all ten locale modules |
-| Markdown feature registry | `src/plugins/markdown/manifest.json` |
+| Public configuration | `themes/kinex/core-config/contextMenuConfig.ts` |
+| Action id contract | `themes/kinex/core-types/contextMenuConfig.ts` |
+| Menu organism and event lifecycle | `themes/kinex/feature-navigation/ContextMenu.svelte` |
+| Layout mounting and `client:load` boundary | `themes/kinex/core-layout/MainGridLayout.astro` |
+| Shared page-link copy behavior | `themes/kinex/core-utils/copy-page-link.ts` |
+| User-facing labels | `themes/kinex/core-i18n/i18nKey.ts` and all ten locale modules |
+| Markdown feature registry | `themes/kinex/core-markdown/manifest.json` |
 | Markdown runtime loading | `docs/markdown-on-demand-loading.md` |
 
 ## Adding A Menu Action
 
 Add an action in this order:
 
-1. Extend `ContextMenuAction` in `src/types/contextMenuConfig.ts`.
+1. Extend `ContextMenuAction` in `themes/kinex/core-types/contextMenuConfig.ts`.
 2. Add the default id to `contextMenuConfig.actions` only when the action is part of the product default. Keep the array as the user-controlled display order.
 3. Add one i18n key and translations in all ten locale modules. The menu must never contain literal UI copy.
-4. Add the icon to the `icons` map in `ContextMenu.svelte`. Use an icon name from one of the bundled sets (see `ICON_PREFIXES` in `src/integration/vite/icon/collections.ts`). The icon collection is regenerated automatically when the file is saved; an unknown name is reported as a warning and renders as nothing.
+4. Add the icon to the `icons` map in `ContextMenu.svelte`. Use an icon name from one of the bundled sets (see `ICON_PREFIXES` in `packages/astro-driver/integration/vite/icon/collections.ts`). The icon collection is regenerated automatically when the file is saved; an unknown name is reported as a warning and renders as nothing.
 5. Add the action's eligibility rule to `availableActions()`. An action that has no valid target must not render a disabled-looking row.
 6. Add the smallest handler branch in `run()`. Keep route state, browser APIs, and Swup lifecycle work in the organism or an explicitly named utility.
 7. Add a focused Playwright assertion for order, visibility, keyboard behavior, effect, and the disabled configuration. Run `npx.cmd astro check` and the relevant site tests.

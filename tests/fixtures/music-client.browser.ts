@@ -1,6 +1,6 @@
 import type { ComponentProps } from "svelte";
 import { mount } from "svelte";
-import MusicSidebarClient from "../../src/components/organisms/music/MusicSidebarClient.svelte";
+import MusicSidebarClient from "@kinex/theme/feature-music/MusicSidebarClient.svelte";
 
 type MusicSidebarClientProps = ComponentProps<typeof MusicSidebarClient>;
 

@@ -5,7 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const SRC = join(ROOT, "src");
+const SRC = join(ROOT, "themes", "kinex");
 
 function sourceFiles(dir) {
 	const found = [];
@@ -75,7 +75,7 @@ for (const file of files) {
 }
 
 const ICON_DTS = readFileSync(
-	join(ROOT, "src", "components", "atoms", "display", "Icon.svelte.d.ts"),
+	join(ROOT, "themes", "kinex", "ui-atom-icon", "Icon.svelte.d.ts"),
 	"utf8",
 );
 

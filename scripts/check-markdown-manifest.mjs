@@ -6,7 +6,7 @@ import { isAbsolute, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const manifestPath = join(root, "src", "plugins", "markdown", "manifest.json");
+const manifestPath = join(root, "themes", "kinex", "core-markdown", "manifest.json");
 const VALID_STATUSES = new Set(["stable", "legacy", "deprecated"]);
 const VALID_CATEGORIES = new Set([
 	"container",

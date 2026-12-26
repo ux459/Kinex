@@ -2,7 +2,7 @@
 
 > 本文介绍 Kinex 博客主题的「代码仓」与「内容仓」分离解耦架构、目录映射规范、同步机制与日常开发指南。  
 > 详细子模块：[配置覆盖机制与合并规则](config-overlay.md) · [CLI 工具链与核心工作流](cli-workflows.md) · [双仓自动化构建部署与迁移指南](dual-repo-ci.md)  
-> 静态资源分类与构建期处理见 `docs/asset-pipeline.md`；原生配置定义见 `src/config/README.md`。
+> 静态资源分类与构建期处理见 `docs/asset-pipeline.md`；原生配置定义见 `themes/kinex/core-config/README.md`。
 
 ---
 
@@ -51,20 +51,20 @@
 ```text
 kinex-content/
 ├── kinex.content.json        # 可选：内容仓自定义元数据与挂载配置
-├── config/                     # 站点配置覆盖（编译为 src/user/user-config.ts）
+├── config/                     # 站点配置覆盖（编译为 config/user-config.ts）
 │   ├── site.yaml  profile.yaml  sidebar.yaml  nav-bar.yaml  ...
-│   └── footer.html             # 自定义页脚注入 HTML（映射至 src/config/FooterConfig.html）
-├── content/                    # 核心内容区（映射至 src/content/）
+│   └── footer.html             # 自定义页脚注入 HTML（映射至 themes/kinex/core-config/FooterConfig.html）
+├── content/                    # 核心内容区（映射至 content/）
 │   ├── posts/                  # 博客文章与配图
 │   ├── moments/                # 说说动态
 │   ├── series/                 # 系列实体（每个 <slug>.md = 一个系列；须平铺，slug 即路由段）
 │   └── spec/                   # 特殊页面
-├── data/                       # 结构化数据（映射至 src/data/）
+├── data/                       # 结构化数据（映射至 data/）
 │   ├── projects.ts  skills.ts  timeline.ts  devices.ts
 │   ├── friends.ts   compass.ts music.ts     anime.ts
 │   ├── games.ts
 │   └── anime-snapshots/        # 番剧数据快照基线（可选；anime:sync 会覆盖 <provider>.json）
-├── assets/                     # 高清原始图片（映射至 src/assets/，参与构建期压缩转码）
+├── assets/                     # 高清原始图片（映射至 assets/，参与构建期压缩转码）
 │   └── images/
 └── public/                     # 原样静态资源（映射至 public/，原样发布不转码）
     ├── images/
@@ -85,7 +85,7 @@ kinex-content/
 
 同步工具在清理旧文件（裁剪）时，**仅在内容仓确实提供的子目录内发生**：
 - 如果你在内容仓更新了 `content/posts/`，同步时只会更新文章，不会波及其他目录；
-- 主题自带的核心字体（`src/assets/fonts/`）、默认图标（`public/favicon/`）等系统文件完全独立存在，永远不会被误删；
+- 主题自带的核心字体（`assets/fonts/`）、默认图标（`public/favicon/`）等系统文件完全独立存在，永远不会被误删；
 - 这种机制确保了“主题自带静态资源”与“博主个人内容”可以安全共存。
 
 ### 2. 构建期派生资源豁免保护
@@ -93,9 +93,9 @@ kinex-content/
 以下由博客系统在构建期自动生成的派生产物受系统严格保护，既不会被误删，也不允许被内容仓同名文件覆盖：
 - `public/assets/moments/thumbnails/**`（说说动态生成的缩略图缓存）
 - `public/assets/anime/covers/**`（追番页面自动下载的番剧封面）
-- `src/assets/fonts/.subset/**`（中文字体子集抽取产物）
+- `assets/fonts/.subset/**`（中文字体子集抽取产物）
 
-**特例——番剧快照（`src/data/anime-snapshots/**`）**：它刻意不在上方「禁止覆盖」清单内，同步方向**允许**内容仓提供并物化。快照的语义是「基线（last-known-good）」：
+**特例——番剧快照（`data/anime-snapshots/**`）**：它刻意不在上方「禁止覆盖」清单内，同步方向**允许**内容仓提供并物化。快照的语义是「基线（last-known-good）」：
 - `<provider>.json`（如 `bilibili.json`）由 `anime:sync` 生成与覆盖；抓取失败或返回空列表时默认保留上一次有效快照（`snapshot.keepLastValid`，默认 `true`；跳过覆盖时打印警告且命令以退出码 0 结束）；
 - 自定义 `source.file`（如 `manual.json`）是使用者的纯静态 JSON 输入（不填 provider 即完全不发起外部请求），`anime:sync` 永不写入；
 - 反向导出永不回写快照，`content:clean` 也不备份、不删除它。
@@ -106,7 +106,7 @@ kinex-content/
 
 ```json
 {
-  "keep": ["src/data/my-special-data.ts"]
+  "keep": ["data/my-special-data.ts"]
 }
 ```
 

@@ -5,7 +5,7 @@ import {
 	formatInstantDateInTimeZone,
 	formatInstantDateTimeInTimeZone,
 	validatePublicationMetadata,
-} from "../../src/utils/content-date";
+} from "@kinex/theme/core-config/content-date.ts";
 
 test.describe("content date semantics", () => {
 	test("keeps calendar dates independent of the executing machine time zone", () => {

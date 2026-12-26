@@ -5,12 +5,12 @@ description: Configuring a Kinex blog site - site identity, theme colors, naviga
 
 # Kinex 站点配置
 
-配置的唯一入口是 `src/config/`(类型在 `src/types/`),**注释就是文档**——每个字段的语义、默认值和可选值都写在配置文件注释里。完整契约见 `src/config/README.md`。
+配置的唯一入口是 `themes/kinex/core-config/`(类型在 `themes/kinex/core-types/`),**注释就是文档**——每个字段的语义、默认值和可选值都写在配置文件注释里。完整契约见 `themes/kinex/core-config/README.md`。
 
 ## 分层原则:配置管行为,数据管内容
 
-- `src/config/*Config.ts`:页面开关 `enable`、分类顺序 `categories`、单项禁用 `disabledKeys`、排序 `order`、数据源与凭据;
-- `src/data/*.ts`:具体内容实体(`projects.ts`、`skills.ts`、`timeline.ts`、`devices.ts`、`games.ts`、`friends.ts`、`compass.ts`、`anime.ts`、`music.ts`);
+- `themes/kinex/core-config/*Config.ts`:页面开关 `enable`、分类顺序 `categories`、单项禁用 `disabledKeys`、排序 `order`、数据源与凭据;
+- `data/*.ts`:具体内容实体(`projects.ts`、`skills.ts`、`timeline.ts`、`devices.ts`、`games.ts`、`friends.ts`、`compass.ts`、`anime.ts`、`music.ts`);
 - 消费方统一从 `@/config` barrel 导入(个别循环依赖模块例外,见配置目录 README)。
 
 ## 常用配置速查
@@ -29,7 +29,7 @@ description: Configuring a Kinex blog site - site identity, theme colors, naviga
 | `animeConfig.ts` | 追番页数据源:本地 / Bangumi 快照 / Bilibili 快照 |
 | `fontConfig.ts` | 字体(构建期 TTF→WOFF2 子集化) |
 | `llmsConfig.ts` | 生成 AI 友好的 `/llms.txt` 与 `/llms-full.txt` |
-| `skillsConfig.ts` 等页面配置 | 技能/项目/时间线/设备/游戏页开关与分类,内容在对应 `src/data/*.ts`；友链、罗盘、番剧和音乐数据也在该目录维护 |
+| `skillsConfig.ts` 等页面配置 | 技能/项目/时间线/设备/游戏页开关与分类,内容在对应 `data/*.ts`；友链、罗盘、番剧和音乐数据也在该目录维护 |
 | `seriesConfig.ts` | 系列连载（`/series/` 索引与详情页、文章内系列卡位置 `cardPosition`、默认开启，关闭时入口与页面同步隐藏） |
 | `fabConfig.ts` | 右下角悬浮控制流 |
 | `footerConfig.ts` / `FooterConfig.html` | 可选页脚 HTML 注入(默认关闭) |
@@ -49,11 +49,11 @@ description: Configuring a Kinex blog site - site identity, theme colors, naviga
 1. 在对应 `*Config.ts` 置 `enable: true` 并填写凭据（如 Twikoo 的 `envId`、Giscus 的 `repo` / `repoId` / `categoryId` 三必填，或 Waline 的 `serverURL`）;
 2. 部分功能需同时满足多条件,如侧栏音乐要求:`musicConfig.enable` + 数据源有有效曲目 + `sidebarConfig.components` 中 music 条目 `enable: true`;
 3. 侧栏 widget 的显隐/分栏/页面范围在 `sidebarConfig.ts` 编排;
-4. 页面级开关(如 skills/projects)关闭时导航入口同步隐藏;系列功能还提供 `LinkPresets.Series`(`/series/`)预设但不在默认导航列表中,需用户自行加入 `src/config/navBarConfig.ts`,其内容仓覆盖文件为 `config/series.yaml`(领域键 `series`)。
+4. 页面级开关(如 skills/projects)关闭时导航入口同步隐藏;系列功能还提供 `LinkPresets.Series`(`/series/`)预设但不在默认导航列表中,需用户自行加入 `themes/kinex/core-config/navBarConfig.ts`,其内容仓覆盖文件为 `config/` 下的 `series.yaml`（领域键 `series`，可选覆盖文件）(领域键 `series`)。
 
 ## Umami 数据统计
 
-当用户询问访问统计、Umami、页面浏览量或访客追踪时，只修改 `src/config/umamiConfig.ts`。字段注释是配置契约的单一真源，完整说明见 `docs/umami-guide.md`。
+当用户询问访问统计、Umami、页面浏览量或访客追踪时，只修改 `themes/kinex/core-config/umamiConfig.ts`。字段注释是配置契约的单一真源，完整说明见 `docs/umami-guide.md`。
 
 1. **公开统计读取**：设置 `enable: true` 并填写有效的 `shareUrl`（Umami `share/<shareId>` 格式），启用站点与文章统计 UI。
 2. **官方访问采集**：只有在站点所有者明确要求上报访问数据时，才同时填写 `websiteId` 和 `scriptUrl`。任一字段为空，都不得加载官方 Umami 脚本。
@@ -65,7 +65,7 @@ description: Configuring a Kinex blog site - site identity, theme colors, naviga
 
 标准流程(详见 `INDEX.md`):
 
-1. 确认 `src/config/siteConfig.ts` 与 `astro.config.mjs` 的 `site`/`base`;
+1. 确认 `themes/kinex/core-config/siteConfig.ts` 与 `astro.config.mjs` 的 `site`/`base`;
 2. 发布前检查:`npx.cmd astro check`、`pnpm.cmd check:manifest`、`pnpm.cmd type-check`;
 3. 构建:`pnpm.cmd build`(含图标、缩略图、字体子集化、Pagefind 索引);
 4. 托管平台:Install `pnpm.cmd install --frozen-lockfile`,Build `pnpm.cmd build`,Output `dist`;
@@ -75,13 +75,13 @@ description: Configuring a Kinex blog site - site identity, theme colors, naviga
 
 ## 必读文档
 
-- `src/config/README.md` — 配置契约、config/data 判别表、导入规则
+- `themes/kinex/core-config/README.md` — 配置契约、config/data 判别表、导入规则
 - `docs/umami-guide.md` — Umami share URL、访问采集、客户端 API 与零负担说明
 - `INDEX.md` — 部署分层与标准部署流程
 - `README.md` — Quick Start 与主配置表
-- `src/config/` 各文件 — 字段级注释文档
-- `src/data/` — 内容实体数据文件
+- `themes/kinex/core-config/` 各文件 — 字段级注释文档
+- `data/` — 内容实体数据文件
 
 ## npm 包模式配置
 
-运行 `npx.cmd kinex init` 后，用户配置位于 `kinex/config/`，内容位于 `kinex/content/`。不要编辑 `node_modules/kinex/src/`；包模式的路径和覆盖规则以 `docs/npm-package-mode.md`、`docs/packaging-contract.md` 为准。修改主题默认值时遵循 `rules/project-rules.md` 第 12 节，并同时验证源码模式和包模式。
+运行 `npx.cmd kinex init` 后，用户配置位于项目根 `config/`，内容位于项目根 `content/`。主题源码位于 `themes/kinex/`；不要编辑 `node_modules` 内的包文件；包模式的路径和覆盖规则以 `docs/npm-package-mode.md`、`docs/packaging-contract.md` 为准。修改主题默认值时遵循 `rules/project-rules.md` 第 12 节，并同时验证源码模式和包模式。

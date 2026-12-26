@@ -5,7 +5,7 @@ import {
 	createMarkdownSyntaxSnapshot,
 	hasMarkdownSyntax,
 	mergeMarkdownSyntaxSnapshots,
-} from "../../src/utils/markdown-syntaxes.mjs";
+} from "@kinex/theme/core-markdown/markdown-syntaxes.mjs";
 
 test("creates deterministic snapshots from manifest-declared syntax IDs", () => {
 	const snapshot = createMarkdownSyntaxSnapshot([

@@ -1,0 +1,35 @@
+---
+/** 技能页：配置层规则在构建期结合数据层传入交互岛，路由负责开关与编排。 */
+import SkillSection from "@kinex/theme/feature-skills/SkillSection.svelte";
+import I18nKey from "@kinex/theme/core-i18n/i18nKey.ts";
+import MainGridLayout from "@kinex/theme/core-layout/MainGridLayout.astro";
+import { resolveI18nText } from "@kinex/theme/core-config/i18n-utils.ts";
+import { skillsConfig } from "@kinex/theme/core-config/skillsConfig.ts";
+import { resolveSkillsData } from "@kinex/theme/core-config/feature-data.ts";
+
+if (!skillsConfig.enable) {
+	return Astro.redirect("/404/");
+}
+
+const pageTitle = resolveI18nText(skillsConfig.title, I18nKey.skills);
+const pageDescription = resolveI18nText(
+	skillsConfig.description,
+	I18nKey.skillsBanner,
+);
+
+const items = resolveSkillsData(skillsConfig);
+---
+
+<MainGridLayout
+	title={pageTitle}
+	description={pageDescription}
+	page="skills"
+>
+	<SkillSection
+		categories={skillsConfig.categories}
+		items={items}
+		title={pageTitle}
+		subtitle={pageDescription}
+		client:visible
+	/>
+</MainGridLayout>

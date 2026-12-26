@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { resolveAnimeOptions } from "../../src/config/animeConfig.ts";
-import { type AnimeItem, animeData } from "../../src/data/anime.ts";
+import { resolveAnimeOptions } from "@kinex/theme/core-config/animeConfig.ts";
+import { type AnimeItem, animeData } from "../../data/anime.ts";
 import {
 	normalizeAnimeItem,
 	sortAnimeList,
-} from "../../src/utils/anime/normalize.ts";
-import { getAnimeList } from "../../src/utils/anime-data.ts";
+} from "@kinex/theme/core-utils/normalize.ts";
+import { getAnimeList } from "@kinex/theme/feature-anime/anime-data.ts";
 
 test.describe("Bangumi 与 Bilibili 多场景配置契约与落地验证", () => {
 	test("场景 1：本地模式 (Local Mode) 默认零外部依赖", async () => {
@@ -18,7 +18,7 @@ test.describe("Bangumi 与 Bilibili 多场景配置契约与落地验证", () =>
 				bilibili: { enable: false, vmid: "" },
 			},
 			snapshot: {
-				directory: "src/data/anime-snapshots",
+				directory: "data/anime-snapshots",
 				staleAfterDays: 30,
 				keepLastValid: true,
 			},
@@ -137,7 +137,7 @@ test.describe("Bangumi 与 Bilibili 多场景配置契约与落地验证", () =>
 				bilibili: { enable: false, vmid: "" },
 			},
 			snapshot: {
-				directory: "src/data/anime-snapshots",
+				directory: "data/anime-snapshots",
 				staleAfterDays: 30,
 				keepLastValid: true,
 			},
@@ -156,7 +156,7 @@ test.describe("Bangumi 与 Bilibili 多场景配置契约与落地验证", () =>
 				bilibili: { enable: false, vmid: "" },
 			},
 			snapshot: {
-				directory: "src/data/anime-snapshots",
+				directory: "data/anime-snapshots",
 				staleAfterDays: 30,
 				keepLastValid: true,
 			},
@@ -180,7 +180,7 @@ test.describe("Bangumi 与 Bilibili 多场景配置契约与落地验证", () =>
 				bilibili: { enable: true, vmid: "123" },
 			},
 			snapshot: {
-				directory: "src/data/anime-snapshots",
+				directory: "data/anime-snapshots",
 				staleAfterDays: 30,
 				keepLastValid: true,
 			},

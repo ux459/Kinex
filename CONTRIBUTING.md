@@ -44,7 +44,7 @@ atoms -> molecules -> organisms -> layouts -> pages
 
 Dependencies should follow this direction. Reusable UI belongs in the lower layers, while route state, content queries, browser persistence, and other application behavior belong in organisms, utilities, layouts, or pages.
 
-Use `@components/<layer>/<file>` for cross-layer imports. When adding, moving, or removing an atom, update `src/components/atoms/manifest.json` in the same change.
+Use `@components/<layer>/<file>` for cross-layer imports. When adding, moving, or removing an atom, update `themes/kinex/core-components/atoms-manifest.json` in the same change.
 
 See [`docs/atomic-structure.md`](./docs/atomic-structure.md) and [`rules/component-api.md`](./rules/component-api.md) for the complete component guidelines.
 
@@ -70,17 +70,17 @@ Accessibility guidance is available in [`rules/a11y.md`](./rules/a11y.md).
 
 ### Text and translations
 
-User-facing interface text must use the i18n system instead of being written directly in a component. Add new keys to `src/i18n/i18nKey.ts` and provide translations in every locale module under `src/i18n/languages/`. Keep placeholder names consistent across languages.
+User-facing interface text must use the i18n system instead of being written directly in a component. Add new keys to `themes/kinex/core-i18n/i18nKey.ts` and provide translations in every locale module under `themes/kinex/core-i18n/languages/`. Keep placeholder names consistent across languages.
 
 Documentation translations should preserve commands, paths, links, and technical meaning while reading naturally in the target language.
 
 ### Configuration and optional features
 
-Configuration values live in `src/config/`, with their shared types under `src/types/`. New optional fields should have backward-compatible defaults so existing sites and posts continue to build without migration work.
+Configuration values live in `themes/kinex/core-config/`, with their shared types under `themes/kinex/core-types/`. New optional fields should have backward-compatible defaults so existing sites and posts continue to build without migration work.
 
 Optional integrations must remain lightweight when disabled. A disabled feature should not render empty containers, request third-party resources, shift the layout, or add its SDK to the main bundle. Load external code only after the feature has been enabled and its configuration is valid.
 
-Read [`src/config/README.md`](./src/config/README.md) before changing configuration, and [`docs/on-demand-loading.md`](./docs/on-demand-loading.md) before adding an optional integration.
+Read [`themes/kinex/core-config/README.md`](./themes/kinex/core-config/README.md) before changing configuration, and [`docs/on-demand-loading.md`](./docs/on-demand-loading.md) before adding an optional integration.
 
 ## Testing and Formatting Your Changes
 
@@ -97,26 +97,26 @@ pnpm format
 To verify formatting in CI or pre-commit checks without writing files:
 
 ```bash
-pnpm exec biome ci ./src
+pnpm exec biome ci .
 ```
 
 ### 2. Quality Checks & Diagnostics
 
-Run Astro diagnostics:
+Run the Kinex graph and manifest gates, then the TypeScript and blocking test suites:
 
 ```bash
-npx astro check
+node packages/cli/bin.ts check
+pnpm type-check
+node --test packages/runtime/test/*.test.ts packages/db/test/*.test.ts packages/build/test/*.test.ts packages/server/test/*.test.ts
 ```
-
-It must complete with zero errors. On Windows PowerShell, run `npx.cmd astro check`.
 
 Choose the additional checks that match your change:
 
 | Check / Task | Command | Note |
 | --- | --- | --- |
 | **Code Formatting** | `pnpm format` | **Mandatory before committing** |
-| **Format Verification** | `pnpm exec biome ci ./src` | Read-only check for CI |
-| **Astro Diagnostics** | `npx astro check` | **Must report 0 errors** |
+| **Format Verification** | `pnpm exec biome ci .` | Read-only check for CI |
+| **Kinex Check** | `node packages/cli/bin.ts check` | **Plugin graph, manifests and build entry points** |
 | **TypeScript Checks** | `pnpm type-check` | For TypeScript or shared APIs |
 | **Atom Manifest** | `pnpm check:manifest` | When atoms are added, moved, or deleted |
 | **Playwright Tests** | `npx playwright test tests/site/<spec>.spec.ts` | For page or component behavior |
@@ -130,7 +130,7 @@ UI changes should be checked at relevant desktop and mobile sizes in both light 
 
 Before committing, make sure:
 1. All files are formatted using `pnpm format`;
-2. `npx astro check` reports 0 errors;
+2. `node packages/cli/bin.ts check` reports 0 errors;
 3. Relevant tests pass.
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) with a concise English subject:
@@ -152,7 +152,7 @@ Before opening a pull request:
 1. Format all modified files with `pnpm format`.
 2. Rebase or update your branch against the current default branch.
 3. Review the complete diff and remove unrelated changes.
-4. Run `npx astro check` and confirm zero errors.
+4. Run `node packages/cli/bin.ts check` and confirm zero errors.
 5. Run the checks relevant to your work.
 6. Confirm that existing configuration and content remain compatible.
 

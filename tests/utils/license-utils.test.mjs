@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { resolveLicenseConfig } from "../../src/utils/license-utils.ts";
+import { resolveLicenseConfig } from "@kinex/theme/core-utils/license-utils.ts";
 
 const base = {
 	enable: true,

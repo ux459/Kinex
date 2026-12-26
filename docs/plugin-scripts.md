@@ -19,7 +19,7 @@
 
 不能做，也不打算在这一层做：
 
-- **改配置值。** 配置已经有入口：在 `kinex/config/`（源码模式是 `src/config/`）放同名文件。配置会被打进浏览器端代码，而脚本只在 Astro 进程里运行，让脚本改配置就要多一条把函数结果序列化到两端的通道，不值得。脚本可以**读**配置：`import { siteConfig } from "@/config/siteConfig"`，读到的是项目自己的那一份。
+- **改配置值。** 配置已经有入口：在项目根 `config/`（源码模式在仓库根 `config/`）放同名文件。配置会被打进浏览器端代码，而脚本只在 Astro 进程里运行，让脚本改配置就要多一条把函数结果序列化到两端的通道，不值得。脚本可以**读**配置：`import { siteConfig } from "@kinex/theme/core-config/siteConfig.ts"`，读到的是项目自己的那一份。
 - **往页面里插内容、加侧栏组件类型、替换主题内部模块。** 组件和布局按同路径文件覆写（见 [npm-package-mode.md](./npm-package-mode.md)）。
 - **加 Astro integration 或 Vite 插件。** 写在 `astro.config.mjs` 里。
 
@@ -27,15 +27,13 @@
 
 ```ts
 // kinex/scripts/reading-list.ts
-import type { KinexPlugin } from "@/types/plugin";
-
 export default {
 	name: "reading-list",
 	setup(api) {
-		api.routes.add({ pattern: "/reading", entrypoint: "src/reading.astro" });
+		api.routes.add({ pattern: "/reading", entrypoint: "pages/reading.astro" });
 		api.fonts.keep("㊙");
 	},
-} satisfies KinexPlugin;
+};
 ```
 
 也可以直接导出一个函数，等价于只有 `setup` 的对象，名字取文件名：
@@ -43,7 +41,7 @@ export default {
 ```js
 // kinex/scripts/10-routes.mjs
 export default (api) => {
-	api.routes.add({ pattern: "/reading", entrypoint: "src/reading.astro" });
+	api.routes.add({ pattern: "/reading", entrypoint: "pages/reading.astro" });
 };
 ```
 
@@ -68,7 +66,7 @@ export default (api) => {
 
 ## 3. API
 
-`setup(api)` 收到的对象，类型定义在 `src/types/plugin.ts`。
+`setup(api)` 收到的对象，类型定义在 `themes/kinex/core-types/plugin.ts`。
 
 ### 3.1 基本信息
 
@@ -116,18 +114,18 @@ api.markdown.directive("card", (properties, children) =>
 
 **作用范围。** 登记的插件对所有经过主题 Markdown 处理器的内容生效：文章、独立页面、动态（moments）。下面几处不经过这个处理器，插件不生效，主题自带的 directive 在这些地方同样不渲染：
 
-- RSS / Atom 的正文（`src/utils/feed.ts` 用另一个解析器渲染原始 Markdown）；
+- RSS / Atom 的正文（`themes/kinex/core-utils/feed.ts` 用另一个解析器渲染原始 Markdown）；
 - `llms-full.txt`（原始 Markdown）；
 - 列表卡片上的摘要和阅读时间（在两个 remark 插入点之前就算好了）。
 
-**样式。** 插件只产出 HTML。新 directive 需要的 CSS 自己加载，例如放进全局样式或覆写的布局里。主题的按需样式包（`src/plugins/markdown/manifest.json`）不认识插件登记的 directive。
+**样式。** 插件只产出 HTML。新 directive 需要的 CSS 自己加载，例如放进全局样式或覆写的布局里。主题的按需样式包（`themes/kinex/core-markdown/manifest.json`）不认识插件登记的 directive。
 
 ### 3.3 路由
 
 ```ts
-api.routes.add({ pattern: "/reading", entrypoint: "src/reading.astro" });
+api.routes.add({ pattern: "/reading", entrypoint: "pages/reading.astro" });
 api.routes.remove("/anime");
-api.routes.replace("/devices", "src/my-devices.astro");
+api.routes.replace("/devices", "pages/my-devices.astro");
 ```
 
 - `entrypoint` 是绝对路径，或相对项目根的路径；文件不存在时启动报错。
@@ -135,7 +133,7 @@ api.routes.replace("/devices", "src/my-devices.astro");
 - `add` 的路由和主题仍在注入的路由相同时报错，提示改用 `replace`。两个插件 `add` 同一路由也报错。先 `remove` 再 `add` 同一个 pattern 是允许的。
 - `remove`、`replace` 指向主题没有注入的路由时只警告，不让构建失败：主题升级后改名或删掉了某个页面，不应该让你的站点构建不了。
 
-**两种模式的差别，只有这一处。** 包模式下主题的页面是 integration 注入的，`remove`、`replace` 改的就是这张注入表。源码模式下主题的页面是 `src/pages/` 里的文件，Astro 自己发现它们，没有注入表可改；这时 `remove`、`replace` 打印警告并被忽略，要改页面请直接改文件。`kinex({ injectRoutes: false })` 时同理。`add` 在两种模式下都生效。
+**两种模式行为一致。** 主题页面统一由插件声明并经 integration 注入，`remove`、`replace` 改的就是这张注入表。`kinex({ injectRoutes: false })` 时没有主题路由可改，此时 `remove`、`replace` 会被忽略；`add` 仍生效。
 
 ### 3.4 图标
 
@@ -174,16 +172,16 @@ api.onBuildDone(async ({ dir, logger }) => {
 所有错误都带插件名和文件路径：
 
 ```
-[kinex] plugin "reading-list" (/…/kinex/scripts/reading-list.ts): routes.add() points at /…/src/reading.astro, which does not exist
+[kinex] plugin "reading-list" (/…/kinex/scripts/reading-list.ts): routes.add() points at /…/pages/reading.astro, which does not exist
 ```
 
 参数不对、文件不存在、插件重名、路由冲突、`setup` 抛错，都是启动失败，不是警告。只有"主题里没有这个路由"和"替换了另一个插件的 directive"是警告。
 
 ## 6. 实现说明（给维护者）
 
-- 加载与 API：`src/integration/plugins.ts`。接线：`src/integration/index.ts` 的"2.5 Plugin scripts"。
+- 加载与 API：`packages/astro-driver/integration/plugins.ts`。接线：`packages/astro-driver/integration/index.ts` 的插件加载段。
 - 没有脚本时，Markdown 处理链就是 `siteRemarkPlugins`、`siteRehypePlugins` 这两个数组本身，不多一个插件，不多一次拷贝。
-- **Markdown 扩展要跨两个运行环境。** Astro 用 integration 传给它的处理器渲染内容；动态页正文则由站点自己的代码（`content-utils.ts`）通过 Vite 加载的 `markdown-processor.mjs` 渲染。两边是同一个 Node 进程里的两份模块实例，所以登记结果放在 `globalThis[Symbol.for("kinex.markdown-extensions")]` 上共享（`src/utils/markdown-extensions.mjs`）。
+- **Markdown 扩展要跨两个运行环境。** Astro 用 integration 传给它的处理器渲染内容；动态页正文则由站点自己的代码（`content-utils.ts`）通过 Vite 加载的 `markdown-processor.mjs` 渲染。两边是同一个 Node 进程里的两份模块实例，所以登记结果放在 `globalThis[Symbol.for("kinex.markdown-extensions")]` 上共享（`themes/kinex/core-markdown/markdown-extensions.mjs`）。
 - **共享失败不能悄悄发生。** integration 把登记内容的摘要编译进站点代码（`__KINEX_MARKDOWN_DIGEST__`），站点渲染动态前比对摘要和它实际看到的扩展，不一致就抛错。否则文章用了插件、动态没用，页面看起来只是"有点不对"。
 - **内容缓存。** Astro 用配置的 JSON 判断是否丢弃内容缓存，函数在 JSON 里不出现，所以改脚本不会改变这份 JSON。处理链末尾因此加了一个什么也不做的 remark 插件，它的选项就是脚本摘要。
 - **dev 重启。** Astro 只在变更路径与 `addWatchFile` 登记的路径完全相等时重启，登记目录对目录里的文件无效。integration 因此登记目录本身，并在 `astro:server:setup` 里把目录内的增、删、改转发成该目录的一次 `change`。

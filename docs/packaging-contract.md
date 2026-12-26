@@ -8,6 +8,13 @@ deliberately when writing the code, or discovered later as a broken release.
 Read this alongside [npm-package-mode.md](./npm-package-mode.md), which explains
 *how* the two modes coexist. This document is the checklist.
 
+> **Migration note:** the source layout is now `themes/kinex/` with root-level
+> `config/`, `data/`, `content/`, `assets/`, `public/` and `content.config.ts`.
+> The package publisher and the current `kinex init` CLI still assume the older
+> `src/` template layout and have not yet been migrated; treat the publish/CLI
+> instructions below as the legacy pipeline contract, not as proof that package
+> mode is finished.
+
 ## The one rule everything else follows from
 
 > In package mode the theme lives in `node_modules/kinex/`, and
@@ -21,8 +28,8 @@ derived from the module's own location addresses the theme.
 **Do not** locate theme-owned files through `process.cwd()`:
 
 ```ts
-// ✗ breaks in package mode: the user's project has no src/styles/
-const css = await readFile(resolve(process.cwd(), "src/styles/markdown/trees.css"), "utf8");
+// ✗ breaks in package mode: the user's project has no themes/kinex/core-styles/
+const css = await readFile(resolve(process.cwd(), "themes/kinex/core-markdown/trees.css"), "utf8");
 ```
 
 Let the bundler inline the content instead. It is correct in both modes, and it
@@ -40,7 +47,7 @@ emitted chunk's location rather than the source file's.
 > **"Server" in a static site.** Kinex ships as SSG — every page is HTML on
 > disk and there is no server at runtime. But Astro still *renders* those pages
 > by executing components in Node at build time, and Vite calls that build the
-> SSR build (hence `src/integration/vite/ssr-node-shims.ts`). So build-time Node
+> SSR build (hence `packages/astro-driver/integration/vite/ssr-node-shims.ts`). So build-time Node
 > concerns — `__dirname`, `require`, filesystem reads — are real here even
 > though nothing runs on a server in production.
 
@@ -58,27 +65,16 @@ Pagefind APIs on any host.
 
 ### Files that exist in both places
 
-Config-adjacent files that ship in the template land in `kinex/config/` in a
-user's project but sit in `src/config/` in the source repository. Probe both,
-user location first:
-
-```ts
-const found = [
-  path.join(process.cwd(), "kinex", "config", "FooterConfig.html"),
-  path.join(process.cwd(), "src", "config", "FooterConfig.html"),
-].find((candidate) => fs.existsSync(candidate));
-```
-
-The same applies to any default path written into a config file — it will be
-resolved against the user's project. `animeConfig.ts` defaults its snapshot
-cache to `"src/data/anime-snapshots"`, which is why the pipeline rewrites that
-literal to `kinex/config/data/anime-snapshots` when it scaffolds the
-template. A new default of this kind needs either a rewrite rule in
-`prepare-templates.mjs` or a path that is already correct in both layouts.
+Config-adjacent files land in the user's root `config/` in both modes, while
+the theme defaults live in `themes/kinex/core-config/`. Resolve user files from
+the project root and theme files from `paths.themeRoot`; do not hardcode a
+`kinex/config/` or `src/config/` prefix. Default paths written into a config
+file are resolved against the user's project and should use the root layout
+(`data/…`, `assets/…`, `content/…`).
 
 ## Tailwind
 
-`src/styles/main.css` must keep its `@source` directive immediately after the
+`themes/kinex/core-styles/main.css` must keep its `@source` directive immediately after the
 import:
 
 ```css
@@ -131,13 +127,13 @@ archive, especially when its source directory is excluded from the package
 payload. A missing sibling is discovered only after a successful install, when
 `kinex init` fails with `ERR_MODULE_NOT_FOUND`.
 
-`src/integration/version-range.mjs` is shared with `verify-peers.ts` so peer
+`packages/astro-driver/integration/version-range.mjs` is shared with `verify-peers.ts` so peer
 validation and `init --update` use the same range logic. The integration bundle
 can inline that import; the standalone CLI still needs the sibling at its
 published relative path. External runtime imports need the same explicit
 packaging contract: `jsonc-parser` is loaded lazily with `import()` only when
 `init` edits an existing JSONC tsconfig, and is shipped through
-`extraDependencies` in `src/integration/package.manifest.json`. The lazy import
+`extraDependencies` in `packages/astro-driver/integration/package.manifest.json`. The lazy import
 keeps `help` and `info` usable before project setup; `scripts/check-package-manifest.mjs`
 recognizes dynamic imports and must fail if that shipped dependency is removed.
 
@@ -153,7 +149,7 @@ the runtime files and dependencies.
 
 ### What the range engine does and does not decide
 
-`src/integration/version-range.mjs` is a deliberate SemVer **subset**, shared by
+`packages/astro-driver/integration/version-range.mjs` is a deliberate SemVer **subset**, shared by
 `verify-peers.ts` and `cli.mjs` so the two cannot drift. It reads full and
 partial versions (for example `^7`, `^8`, `~7.3`, and `7.3.x`), caret and tilde
 ranges including both 0.x caret boundaries, and comparator sets as
@@ -187,7 +183,7 @@ not claim it is. Do not describe the check as full SemVer validation.
 ## The peer dependency list
 
 The shortest possible one, and each entry has a verified reason in
-`src/integration/verify-peers.ts`. Three distinct mechanisms force a package
+`packages/astro-driver/integration/verify-peers.ts`. Three distinct mechanisms force a package
 onto the user's project:
 
 | Mechanism | Packages | Why bundling fails |
@@ -221,7 +217,7 @@ one extra step behind — the theme now owns icon rendering, including the
 `@iconify/svelte` alias is mirrored in `tsconfig.json` so TypeScript resolves
 the theme's `Icon.svelte` rather than the real package's deprecated types.
 
-`src/integration/verify-peers.ts` is the single source of truth for that list,
+`packages/astro-driver/integration/verify-peers.ts` is the single source of truth for that list,
 and `astro:config:setup` enforces it before anything expensive runs. Adding a
 package there means adding it to `PEER_REQUIREMENTS`, choosing its tier, and
 writing down the mechanism — the reason string is user-visible, so it is the
@@ -233,13 +229,13 @@ tooling-only cases.
 
 | You add | What to do |
 | --- | --- |
-| A route in `src/pages/` | Nothing. `routes.ts` discovers it and `injectRoute`s it. Non-HTML endpoints (`*.txt.ts`, `*.xml.ts`) are handled. |
-| A config module in `src/config/` | Nothing, if it follows the existing shape — the template picks it up and its relative imports are rewritten. Keep it exporting through the `src/config/index.ts` barrel. |
-| An integration option (swup, expressive-code, svelte, mdx, or the shared `vite.build` keys) | Put it in `src/config/integrationsConfig.ts`, not in the wiring. The integration — the single Astro config entry point for source mode and package mode alike — reads it, so one edit covers both. Do **not** export it through the barrel and do **not** route it through `withUserConfig` — package mode bundles this file at build time, so it has no user-overlay layer. Wiring (aliases, `preprocess`, `optimizeDeps`, `vite.plugins`, expressive-code `themes`/`plugins`) stays in `src/integration/index.ts`, where per-mode branches are commented. |
-| A content collection | Three things, all in this repo. Export its schema from `src/integration/collections.ts` (name it `<singular>Schema`), declare it in `src/content.config.ts` with `glob({ base: "./src/content/<key>", … })`, and add one entry to `src/integration/collections.manifest.json`. `tests/collections-manifest.test.mjs` fails if those three disagree. The pipeline reads that manifest to generate a package-mode user's `content.config.ts`, and copies `src/content/` recursively, so **kinex needs no change**. |
-| A data module in `src/data/` | Nothing. It is scaffolded to `kinex/config/data/`. Remember imports of `../config/x` become `../x` there. |
-| A component or layout | Nothing for it to work; it becomes overridable automatically. |
-| A new top-level `src/` directory | Nothing, except for `content/` and `integration/`. The kinex pipeline copies every top-level `src/` directory not in `PACKAGE_SRC_EXCLUDES` (`scripts/config.mjs`, currently `content` and `integration`). `content/` is user-owned and ships through the template; `integration/` is the theme's own wiring that kinex rebuilds for npm mode. (This used to be a whitelist, `PACKAGE_SRC_DIRS` — `src/user/` was added upstream and missed it, breaking the packaged build. That failure mode is gone.) |
+| A route in `themes/kinex/` | Declare it in the plugin's `astroSetup`; `kinexTheme()` collects plugin routes and injects them. Non-HTML endpoints (`*.txt.ts`, `*.xml.ts`) are handled. |
+| A config module in `themes/kinex/core-config/` | Nothing, if it follows the existing shape; the loader overlays user `config/` files. Keep package-owned barrels (`themes/kinex/core-config/index.ts`) unshadowed. |
+| An integration option (swup, expressive-code, svelte, mdx, or the shared `vite.build` keys) | Put it in `themes/kinex/core-config/integrationsConfig.ts`, not in the wiring. The integration — the single Astro config entry point for source mode and package mode alike — reads it, so one edit covers both. Do **not** export it through the barrel and do **not** route it through `withUserConfig` — package mode bundles this file at build time, so it has no user-overlay layer. Wiring (aliases, `preprocess`, `optimizeDeps`, `vite.plugins`, expressive-code `themes`/`plugins`) stays in `packages/astro-driver/integration/index.ts`, where per-mode branches are commented. |
+| A content collection | Add the schema in the owning `themes/kinex/<plugin>/schema.ts`, re-export it from `packages/astro-driver/integration/collections.ts` (name it `<singular>Schema`), declare it in root `content.config.ts` with `glob({ base: "./content/<key>", … })`, and add one entry to `packages/astro-driver/integration/collections.manifest.json`. `tests/collections-manifest.test.mjs` fails if those sources disagree. |
+| A data module in `data/` | Nothing. User modules live at the project root `data/`; import theme types through `@kinex/theme/…`. |
+| A component or layout | Place it in its `themes/kinex/<plugin>/` directory; it becomes overridable automatically under the mirrored user `themes/kinex/` path. |
+| A new top-level tree | Keep user-owned trees at the project root (`content/`, `data/`, `assets/`, `public/`, `config/`) and theme code only under `themes/kinex/`. The legacy `src/` template rules no longer describe this repository. |
 | A file that is neither source nor content (`.html`, `.json`, an asset read at runtime) | Decide who owns it. Theme-owned → import it through the bundler. User-owned → ship it in the template and probe both locations. |
 
 ## Before merging into the packaged branch

@@ -1,9 +1,9 @@
 /**
- * 配置覆盖层生成：把内容仓 `config/*.yaml` 编译成 `src/user/user-config.ts`。
+ * 配置覆盖层生成：把内容仓 `config/*.yaml` 编译成 `config/user-config.ts`。
  *
  * 校验策略见 `config-domains.mjs`：不另立 schema，而是给生成物打上
  * `DeepPartial<SiteConfig>` 之类的类型标注，再用一份只含该文件的 tsconfig 跑 `tsc`。
- * `src/types/*Config.ts` 因此同时是运行时契约和用户配置的校验规则，不存在两套定义漂移的问题，
+ * `themes/kinex/core-types/*Config.ts` 因此同时是运行时契约和用户配置的校验规则，不存在两套定义漂移的问题，
  * 拼错的键还能拿到 TypeScript 的「Did you mean ...?」建议。
  *
  * 生成物本身不含默认值，只含用户显式写下的键；合并发生在运行时的 `withUserConfig()`。
@@ -49,18 +49,18 @@ const VALIDATION_STAMP = "node_modules/.cache/kinex/user-config.ok";
 /**
  * 没有任何用户覆盖时生成物的内容。
  *
- * 与仓库中已提交的 `src/user/user-config.ts` 逐字节相同：`local` 模式下重新生成
+ * 与仓库中已提交的 `config/user-config.ts` 逐字节相同：`local` 模式下重新生成
  * 不会弄脏 `git status`，这是内容分离对主题使用者的基本承诺。
  */
 export const EMPTY_MODULE = `/**
  * 用户配置覆盖层（由 \`pnpm content:sync\` 生成，请勿手工编辑）。
  *
- * \`local\` 模式下本文件保持为空对象，全站行为完全由 \`src/config/*Config.ts\` 的默认值决定。
+ * \`local\` 模式下本文件保持为空对象，全站行为完全由 \`themes/kinex/core-config/*Config.ts\` 的默认值决定。
  * \`external\` 模式下 \`scripts/content/config-overlay.mjs\` 会把内容仓 \`config/*.yaml\`
  * 校验、归一化之后写进 \`userConfigOverrides\`，再由 \`withUserConfig()\` 在各配置文件里深合并。
  *
- * 放在 \`src/user/\` 而不是 \`src/generated/\` 是有意为之：
- * \`src/integration/vite/icon/collections.ts\` 会跳过 \`src/generated/\`，
+ * 放在 \`config/\` 而不是 \`src/generated/\` 是有意为之：
+ * \`packages/astro-driver/integration/vite/icon/collections.ts\` 会跳过 \`src/generated/\`，
  * 只在用户配置里出现的图标（如 \`profile.links[].icon\`）会因此漏扫。
  *
  * 契约见 \`docs/content-separation/config-overlay.md\`。
@@ -277,7 +277,7 @@ function emitValue(value, depth, path, prefix, lines) {
 }
 
 /**
- * 生成 `src/user/user-config.ts` 的源码。
+ * 生成 `config/user-config.ts` 的源码。
  *
  * @returns {{source: string, lineOwners: ({file: string, path: string}|null)[]}}
  *   `lineOwners[i]` 是第 i+1 行归属的 YAML 文件与配置路径。
@@ -391,7 +391,7 @@ const DIAGNOSTIC_PATTERN = /^(.+?)\((\d+),(\d+)\): error TS\d+: (.+)$/;
 /**
  * 用一份只含生成物的 tsconfig 跑 `tsc`，把类型错误翻译回内容仓的 YAML 文件与键路径。
  *
- * 只编译一个文件加上 `src/types/` 依赖图，通常 2~3 秒；且仅在生成物内容变化时才会触发。
+ * 只编译一个文件加上 `themes/kinex/core-types/` 依赖图，通常 2~3 秒；且仅在生成物内容变化时才会触发。
  */
 export function typeCheckModule(root, lineOwners) {
 	const tsc = join(root, "node_modules", "typescript", "bin", "tsc");

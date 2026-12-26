@@ -1,6 +1,13 @@
 {
 	"extends": "astro/tsconfigs/strict",
-	"include": ["src/**/*"],
+	"include": [
+		"themes/**/*",
+		"config/**/*",
+		"scripts/**/*",
+		"content.config.ts",
+		"kinex.*.ts",
+		"*.d.ts"
+	],
 	"compilerOptions": {
 		"ignoreDeprecations": "6.0",
 		"strictNullChecks": true,
@@ -13,15 +20,11 @@
 			}
 		],
 		"paths": {
-			"@/*": ["src/*"],
-			"@components/*": ["src/components/*"],
-			"@utils/*": ["src/utils/*"],
-			"@layouts/*": ["src/layouts/*"],
-			"@i18n/*": ["src/i18n/*"],
-			"@constants/*": ["src/constants/*"],
-			"@assets/*": ["src/assets/*"],
-			"@iconify/svelte": [
-				"src/components/atoms/display/Icon.svelte"
+			"@kinex/theme/*": [
+				"./themes/kinex/*"
+			],
+			"@kinex/theme": [
+				"./themes/kinex/theme.json"
 			],
 			"@kinex/iconify-offline": [
 				"node_modules/@iconify/svelte/dist/OfflineIcon.svelte"
@@ -30,5 +33,11 @@
 				"node_modules/@iconify/svelte/dist/offline-functions.js"
 			]
 		}
-	}
+	},
+	"exclude": [
+		"node_modules",
+		"dist",
+		"**/node_modules",
+		"**/dist"
+	]
 }

@@ -18,7 +18,7 @@ import { parseFrontmatter } from "astro/markdown";
  * `scripts/new-post.js` 的时区契约。
  *
  * 脚手架必须把 `published` 与 `publishedAt` 都算在 `siteConfig.timeZone` 下：
- * `validatePublicationMetadata()`（src/utils/content-date.ts）会按站点时区把
+ * `validatePublicationMetadata()`（themes/kinex/core-utils/content-date.ts）会按站点时区把
  * `publishedAt` 映射成日历日期再与 `published` 比对，不一致即构建失败。
  * 这些用例覆盖「机器时区 ≠ 站点时区」的场景（UTC 机器、内容仓覆盖、显式覆盖）。
  */
@@ -43,17 +43,17 @@ function dateInTimeZone(instant, timeZone) {
 
 function makeProject({ siteTimeZone, overlayTimeZone } = {}) {
 	const root = mkdtempSync(join(tmpdir(), "kinex-new-post-"));
-	mkdirSync(join(root, "src", "config"), { recursive: true });
+	mkdirSync(join(root, "themes", "kinex", "core-config"), { recursive: true });
 	if (siteTimeZone) {
 		writeFileSync(
-			join(root, "src", "config", "siteConfig.ts"),
+			join(root, "themes", "kinex", "core-config", "siteConfig.ts"),
 			`export const siteConfig = {\n\ttimeZone: ${JSON.stringify(siteTimeZone)},\n};\n`,
 		);
 	}
 	if (overlayTimeZone) {
-		mkdirSync(join(root, "src", "user"), { recursive: true });
+		mkdirSync(join(root, "config"), { recursive: true });
 		writeFileSync(
-			join(root, "src", "user", "user-config.ts"),
+			join(root, "config", "user-config.ts"),
 			`const site: DeepPartial<SiteConfig> = {\n\ttimeZone: ${JSON.stringify(overlayTimeZone)},\n};\n\nexport const userConfigOverrides: Readonly<Record<string, unknown>> = {\n\tsite,\n};\n`,
 		);
 	}
@@ -69,7 +69,7 @@ function scaffold(root, { name = "post", env = {} } = {}) {
 		stdio: "pipe",
 	});
 	const markdown = readFileSync(
-		join(root, "src", "content", "posts", `${name}.md`),
+		join(root, "content", "posts", `${name}.md`),
 		"utf8",
 	);
 	const body = markdown.split("---")[1] ?? "";
@@ -129,7 +129,7 @@ describe("scripts/new-post.js 的时区契约", () => {
 		});
 	});
 
-	it("内容仓覆盖层（src/user/user-config.ts）优先于 siteConfig.ts", () => {
+	it("内容仓覆盖层（config/user-config.ts）优先于 siteConfig.ts", () => {
 		withProject(
 			{
 				siteTimeZone: "Asia/Shanghai",
@@ -185,7 +185,7 @@ describe("scripts/new-post.js 的时区契约", () => {
 				/invalid time zone "Not\/AZone"/,
 			);
 			assert.equal(
-				existsSync(join(root, "src", "content", "posts", "bad-tz.md")),
+				existsSync(join(root, "content", "posts", "bad-tz.md")),
 				false,
 			);
 		});

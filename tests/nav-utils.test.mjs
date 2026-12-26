@@ -3,7 +3,7 @@ import test from "node:test";
 import {
 	pruneUnavailableNavLinks,
 	resolvePageKey,
-} from "../src/utils/nav-utils.ts";
+} from "@kinex/theme/core-config/nav-utils.ts";
 
 /** 用最小字段构造导航链接列表，便于断言裁剪结果。 */
 const resolve = (links, unavailable) =>

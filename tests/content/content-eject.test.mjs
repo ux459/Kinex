@@ -39,12 +39,12 @@ function createFixture() {
 	mkdirSync(repo, { recursive: true });
 
 	write(repo, ".gitignore", "dist/\n");
-	write(repo, "src/content/posts/hello.md", "# hello");
-	write(repo, "src/content/spec/about.md", "# about");
-	write(repo, "src/data/projects.ts", "export const projectsData = [];");
-	write(repo, "src/data/anime-snapshots/.gitkeep", "");
-	write(repo, "src/assets/images/demo-avatar.webp", "avatar");
-	write(repo, "src/assets/fonts/Theme-Font.ttf", "font");
+	write(repo, "content/posts/hello.md", "# hello");
+	write(repo, "content/spec/about.md", "# about");
+	write(repo, "data/projects.ts", "export const projectsData = [];");
+	write(repo, "data/anime-snapshots/.gitkeep", "");
+	write(repo, "assets/images/demo-avatar.webp", "avatar");
+	write(repo, "assets/fonts/Theme-Font.ttf", "font");
 	write(repo, "public/favicon/icon.svg", "<svg />");
 	write(repo, "public/images/moments/photo.webp", "photo");
 	write(repo, "public/assets/banner/desktop/1.webp", "banner");
@@ -187,18 +187,18 @@ describe("content eject", () => {
 			runEject(fixture, ["--yes", "--out", fixture.out]);
 
 			const tracked = git(fixture.repo, ["ls-files"]).split("\n");
-			assert.ok(!tracked.includes("src/content/posts/hello.md"));
-			assert.ok(!tracked.includes("src/data/projects.ts"));
+			assert.ok(!tracked.includes("content/posts/hello.md"));
+			assert.ok(!tracked.includes("data/projects.ts"));
 			assert.ok(!tracked.includes("public/images/moments/photo.webp"));
 			// 主题自有文件仍然跟踪。
-			assert.ok(tracked.includes("src/assets/fonts/Theme-Font.ttf"));
+			assert.ok(tracked.includes("assets/fonts/Theme-Font.ttf"));
 			assert.ok(tracked.includes("public/favicon/icon.svg"));
 
 			// 文件本身保留，物化后的首次 sync 因此是空操作。
-			assert.ok(existsSync(join(fixture.repo, "src/content/posts/hello.md")));
+			assert.ok(existsSync(join(fixture.repo, "content/posts/hello.md")));
 
 			const gitignore = readFileSync(join(fixture.repo, ".gitignore"), "utf8");
-			assert.match(gitignore, /^\/src\/content\/$/m);
+			assert.match(gitignore, /^\/content\/$/m);
 			assert.match(gitignore, /^\/public\/assets\/anime\/\*\.webp$/m);
 			// 原有规则不被破坏。
 			assert.match(gitignore, /^dist\/$/m);
@@ -225,7 +225,7 @@ describe("content eject", () => {
 	it("工作区不干净时拒绝执行", () => {
 		const fixture = createFixture();
 		try {
-			write(fixture.repo, "src/content/posts/dirty.md", "# dirty");
+			write(fixture.repo, "content/posts/dirty.md", "# dirty");
 			assert.throws(
 				() => runEject(fixture, ["--yes", "--out", fixture.out]),
 				/uncommitted changes|status 1/i,

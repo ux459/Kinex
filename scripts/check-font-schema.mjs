@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const TYPES = join(ROOT, "src/types/fontConfig.ts");
+const TYPES = join(ROOT, "themes/kinex/core-types/fontConfig.ts");
 const SCHEMA = join(ROOT, ".vscode/schemas/font.schema.json");
 
 const source = await readFile(TYPES, "utf8");
@@ -11,7 +11,7 @@ const match = source.match(
 	/export const FONT_ROLES = \[([\s\S]*?)\] as const;/,
 );
 if (!match) {
-	throw new Error("FONT_ROLES is missing from src/types/fontConfig.ts");
+	throw new Error("FONT_ROLES is missing from themes/kinex/core-types/fontConfig.ts");
 }
 
 const roles = [...match[1].matchAll(/"([^"]+)"/g)].map((entry) => entry[1]);

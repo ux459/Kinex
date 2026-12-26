@@ -30,7 +30,12 @@ function parseFrontmatter(content) {
 // 正文反引号 token 中，以仓库顶层目录开头的才视为路径引用并校验存在性；
 // 别名导入（@/...）、站点路由（/...）、枚举值列表等一律跳过。
 const REPO_ROOT_SEGMENTS = new Set([
-	"src",
+	"themes",
+	"packages",
+	"content",
+	"data",
+	"config",
+	"assets",
 	"docs",
 	"rules",
 	"tests",

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildLinearWavePath } from "../src/utils/wavy-progress.ts";
+import { buildLinearWavePath } from "@kinex/theme/core-utils/wavy-progress.ts";
 
 test("buildLinearWavePath() with default startX starts at 0", () => {
 	const path = buildLinearWavePath(120, 40, 10, 4, 1);

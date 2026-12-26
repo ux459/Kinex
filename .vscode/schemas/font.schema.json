@@ -87,7 +87,7 @@
               "properties": {
                 "file": {
                   "type": "string",
-                  "description": "字体文件路径或导入标识：\n- 若 source 为 \"local\"：填写以 \"src/assets/fonts/\" 开头的 .woff2 路径，例如 \"src/assets/fonts/ZenMaruGothic-Medium.woff2\"。\n- 若 source 为 \"fontsource\"：填写已安装的 npm 包 css 路径，例如 \"@fontsource/roboto/400.css\"。"
+                  "description": "字体文件路径或导入标识：\n- 若 source 为 \"local\"：填写以 \"assets/fonts/\" 开头的 .woff2 路径，例如 \"assets/fonts/ZenMaruGothic-Medium.woff2\"。\n- 若 source 为 \"fontsource\"：填写已安装的 npm 包 css 路径，例如 \"@fontsource/roboto/400.css\"。"
                 },
                 "weight": {
                   "anyOf": [
@@ -181,7 +181,7 @@
                 "type": "string"
               }
             ],
-            "description": "本地自托管字体的开源许可证说明文件路径（可选，推荐随字体一同存放，如 \"src/assets/fonts/LICENSE.txt\"）"
+            "description": "本地自托管字体的开源许可证说明文件路径（可选，推荐随字体一同存放，如 \"assets/fonts/LICENSE.txt\"）"
           }
         },
         "additionalProperties": false
